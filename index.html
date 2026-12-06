@@ -3,15 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Technical Writing Portfolio — Tamar Auber</title>
+    <title>AI Enablement Portfolio — Tamar Auber</title>
     <meta
       name="description"
-      content="Technical Writing Portfolio — Tamar Auber. API documentation, enterprise knowledge bases, and AI self-service systems."
+      content="Tamar Auber helps teams adopt AI in ways that hold up: governed agents, training that changes how people work, and documentation that both people and models can use."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -24,554 +22,731 @@
       }
 
       :root {
-        --bg: #fafafa;
-        --surface: #ffffff;
-        --text: #0f172a;
-        --text-mid: #334155;
-        --text-soft: #64748b;
-        --rule: #e2e8f0;
-        --accent: #2563eb;
-        --accent-soft: #eff6ff;
-        --chip-bg: #f1f5f9;
-        --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b0f17;
-          --surface: #111827;
-          --text: #e5e7eb;
-          --text-mid: #cbd5e1;
-          --text-soft: #94a3b8;
-          --rule: #1f2937;
-          --accent: #60a5fa;
-          --accent-soft: rgba(96, 165, 250, 0.1);
-          --chip-bg: #1f2937;
-        }
-      }
-
-      html {
-        font-size: 16px;
+        --bg: #080d1a;
+        --surface: #0f1628;
+        --rule: rgba(255, 255, 255, 0.08);
+        --blue: #6b9fff;
+        --green: #4ecfa0;
+        --amber: #ffb347;
+        --purple: #a678ff;
+        --teal: #4fd1e0;
+        --muted: rgba(255, 255, 255, 0.55);
       }
 
       body {
-        font-family: var(--sans);
         background: var(--bg);
-        color: var(--text);
-        line-height: 1.65;
-        min-height: 100vh;
-        padding: 0 24px;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      .skip-link {
-        position: absolute;
-        top: -999px;
-        left: 16px;
-        background: var(--accent);
         color: #fff;
-        padding: 8px 16px;
-        border-radius: 6px;
-        font-family: var(--mono);
-        font-size: 13px;
-        text-decoration: none;
-        z-index: 100;
-      }
-      .skip-link:focus {
-        top: 16px;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
       }
 
-      .page {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 72px 0 80px;
+      a {
+        color: inherit;
       }
 
-      /* ── Header ── */
-      .header {
-        margin-bottom: 48px;
-        padding-bottom: 32px;
+      /* ---------- Header ---------- */
+      header {
+        padding: 3rem 4rem 2.5rem;
         border-bottom: 1px solid var(--rule);
       }
 
-      .header-label {
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--accent);
-        margin-bottom: 14px;
-        display: block;
-      }
-      .header-label::before {
-        content: '$ ';
-        color: var(--text-soft);
+      .eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 0.5rem;
       }
 
-      .header h1 {
-        font-size: clamp(30px, 4.5vw, 42px);
-        font-weight: 700;
-        color: var(--text);
-        letter-spacing: -0.03em;
-        line-height: 1.15;
-        margin-bottom: 12px;
+      header h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1;
       }
 
-      .header-sub {
-        font-size: 16px;
-        color: var(--text-mid);
+      .intro {
         max-width: 640px;
-        margin-bottom: 20px;
+        margin-top: 1.25rem;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.75);
       }
 
-      .header a {
+      .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1.75rem;
+      }
+
+      .button {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--text);
+        gap: 0.6rem;
+        background: var(--blue);
+        color: var(--bg);
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
         text-decoration: none;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 6px;
-        padding: 6px 12px;
-        transition:
-          border-color 0.15s,
-          color 0.15s;
-      }
-      .header a:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+        transition: background 0.2s ease;
       }
 
-      /* ── How I Work ── */
-      .approach {
-        margin-bottom: 48px;
-        padding: 28px 32px;
-        background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 10px;
+      .button:hover {
+        background: #8ab5ff;
       }
 
-      .approach-heading {
-        font-family: var(--mono);
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--text-soft);
-        margin-bottom: 10px;
+      .button.ghost {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .button.ghost:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .button svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .contact-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+
+      .contact-links a {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .contact-links a:hover {
+        color: var(--blue);
+      }
+
+      /* ---------- Sections ---------- */
+      section {
+        padding: 3rem 4rem 0;
+      }
+
+      .section-label {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      /* ---------- Featured project ---------- */
+      .featured {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-top: 3px solid var(--blue);
+      }
+
+      .featured-media {
+        background: #0b1222;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .featured-media img {
+        width: 100%;
+        height: auto;
         display: block;
       }
-      .approach-heading::before {
-        content: '// ';
-      }
 
-      .approach h2 {
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--text);
-        letter-spacing: -0.01em;
-        line-height: 1.4;
-        margin-bottom: 16px;
-      }
-
-      .approach-body {
+      .featured-body {
+        padding: 2rem 2.25rem;
         display: flex;
         flex-direction: column;
-        gap: 14px;
       }
 
-      .approach-intro {
-        font-size: 15px;
-        color: var(--text-mid);
+      .tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+        color: var(--blue);
+        font-weight: 600;
       }
 
-      .approach-list {
+      .featured-title {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1rem;
+      }
+
+      .featured-title span {
+        color: var(--blue);
+      }
+
+      .featured-desc {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 1.25rem;
+      }
+
+      .look-for-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+      }
+
+      .look-for {
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 0.55rem;
+        margin-bottom: 1.75rem;
       }
 
-      .approach-list li {
-        font-size: 14.5px;
-        color: var(--text-mid);
-        padding-left: 22px;
+      .look-for li {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.8);
+        padding-left: 1.1rem;
         position: relative;
-        line-height: 1.6;
       }
 
-      .approach-list li::before {
-        content: '>';
+      .look-for li::before {
+        content: '';
         position: absolute;
         left: 0;
-        top: 0;
-        font-family: var(--mono);
-        font-weight: 600;
-        color: var(--accent);
+        top: 0.55em;
+        width: 6px;
+        height: 6px;
+        background: var(--blue);
       }
 
-      /* ── Cards ── */
-      .cards {
+      .featured-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: auto;
+      }
+
+      .featured-note {
+        margin-top: 0.85rem;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ---------- Principles ---------- */
+      .principles {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.06);
       }
 
-      .card {
+      .principle {
         background: var(--surface);
-        border: 1px solid var(--rule);
-        border-radius: 10px;
-        padding: 24px;
+        padding: 1.5rem 1.35rem;
         display: flex;
         flex-direction: column;
-        transition:
-          border-color 0.15s,
-          transform 0.15s;
+        gap: 0.75rem;
       }
 
-      .card:hover {
-        border-color: var(--accent);
-        transform: translateY(-2px);
-      }
-
-      .card-num {
-        align-self: flex-start;
-        font-family: var(--mono);
-        font-size: 11.5px;
-        font-weight: 500;
-        color: var(--text-soft);
-        background: var(--chip-bg);
-        border-radius: 4px;
-        padding: 3px 8px;
-        margin-bottom: 14px;
-        display: inline-block;
-      }
-
-      .card h2 {
-        font-size: 17px;
+      .principle-text {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.2rem;
         font-weight: 600;
-        color: var(--text);
-        letter-spacing: -0.01em;
-        line-height: 1.35;
-        margin-bottom: 10px;
-      }
-
-      .card p {
-        font-size: 14px;
-        color: var(--text-mid);
-        line-height: 1.65;
-        margin-bottom: 20px;
+        line-height: 1.25;
+        color: #fff;
         flex: 1;
       }
 
-      .card-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 500;
-        color: var(--accent);
+      .principle-source {
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .principle-source a {
+        color: var(--blue);
         text-decoration: none;
-        margin-top: auto;
-      }
-      .card-link:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .card-link svg {
-        flex-shrink: 0;
-        transition: transform 0.15s;
-      }
-      .card-link:hover svg {
-        transform: translate(2px, -2px);
       }
 
-      .card-note {
-        font-size: 12.5px;
-        color: var(--text-soft);
-        line-height: 1.55;
-        border-left: 2px solid var(--rule);
-        padding-left: 10px;
-        margin: -6px 0 18px;
+      .principle-source a:hover {
+        text-decoration: underline;
       }
-      .card-note a {
+
+      /* ---------- Cards ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+      }
+
+      .card:hover .card-thumb {
+        filter: brightness(1.1);
+      }
+
+      .card-thumb {
+        width: 100%;
+        aspect-ratio: 16/9;
+        transition: filter 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .thumb-svg {
+        width: 64px;
+        height: 64px;
+        opacity: 0.55;
+      }
+
+      .grid.two .card-thumb {
+        aspect-ratio: 3/1;
+      }
+
+      .card-body {
+        padding: 1.25rem 1.5rem 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-top: 3px solid var(--accent);
+      }
+
+      .card .tag {
         color: var(--accent);
       }
 
-      /* ── Footer ── */
-      footer {
-        margin-top: 48px;
-        padding-top: 20px;
-        border-top: 1px solid var(--rule);
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--text-soft);
+      .card-title {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
       }
 
-      @media (max-width: 820px) {
-        .cards {
+      .card-desc {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.6);
+        flex: 1;
+        margin-bottom: 1.25rem;
+      }
+
+      .card-cta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        transition:
+          color 0.2s ease,
+          gap 0.2s ease;
+      }
+
+      .card:hover .card-cta {
+        color: rgba(255, 255, 255, 0.9);
+        gap: 0.75rem;
+      }
+
+      .card-cta svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .accent-green { --accent: var(--green); }
+      .accent-amber { --accent: var(--amber); }
+      .accent-purple { --accent: var(--purple); }
+      .accent-teal { --accent: var(--teal); }
+      .accent-blue { --accent: var(--blue); }
+
+      .thumb-packet { background: linear-gradient(135deg, #04262b 0%, #074652 50%, #0b6f7e 100%); }
+      .thumb-automation { background: linear-gradient(135deg, #0a2a1a 0%, #0d4a2a 50%, #126e3a 100%); }
+      .thumb-lab { background: linear-gradient(135deg, #2a1a00 0%, #4a3000 50%, #7a5200 100%); }
+      .thumb-casestudy { background: linear-gradient(135deg, #0c2a4a 0%, #0d3d6e 50%, #1a5fa8 100%); }
+      .thumb-agents { background: linear-gradient(135deg, #160a2e 0%, #2d1555 50%, #4e2a8f 100%); }
+
+      /* ---------- More writing + footer ---------- */
+      .more {
+        padding: 2.5rem 4rem 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .more a {
+        color: var(--blue);
+        text-decoration: none;
+        margin-left: 0.4rem;
+      }
+
+      .more a:hover {
+        text-decoration: underline;
+      }
+
+      .more .sep {
+        margin-left: 0.4rem;
+        color: rgba(255, 255, 255, 0.25);
+      }
+
+      footer {
+        margin-top: 3.5rem;
+        padding: 2rem 4rem 3rem;
+        border-top: 1px solid var(--rule);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .contact-links a[href^="mailto"] {
+        text-transform: none;
+        letter-spacing: 0.02em;
+      }
+
+      footer p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1024px) {
+        .grid {
           grid-template-columns: repeat(2, 1fr);
         }
-        .approach {
-          padding: 24px 22px;
+        .principles {
+          grid-template-columns: repeat(2, 1fr);
         }
-      }
-
-      @media (max-width: 520px) {
-        .cards {
+        .featured {
           grid-template-columns: 1fr;
         }
-        .page {
-          padding: 48px 0 64px;
-        }
-        .card {
-          padding: 20px;
-        }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .card,
-        .card-link svg {
-          transition: none;
+      @media (max-width: 768px) {
+        header,
+        section,
+        .more,
+        footer {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
         }
-        .card:hover {
-          transform: none;
+        header {
+          padding-top: 2rem;
+          padding-bottom: 2rem;
+        }
+        section {
+          padding-top: 2.25rem;
+        }
+        .grid,
+        .grid.two,
+        .principles {
+          grid-template-columns: 1fr;
+        }
+        .featured-body {
+          padding: 1.5rem;
+        }
+        .featured-title {
+          font-size: 1.6rem;
+        }
+        .button {
+          font-size: 0.78rem;
+          padding: 0.75rem 1.25rem;
+          letter-spacing: 0.08em;
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-
-    <div class="page">
-      <header class="header">
-        <span class="header-label">Technical Writing Portfolio</span>
-        <h1>Tamar Auber</h1>
-        <p class="header-sub">
-          Technical writer and documentation engineer building AI-powered documentation tooling and infrastructure.
-        </p>
-        <p>
-          <a
-            href="https://www.linkedin.com/in/tamarauber/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile — opens in a new tab"
-          >
-            LinkedIn ↗
-          </a>
-        </p>
-      </header>
-
-      <main id="main">
-        <section class="approach" aria-label="How I work">
-          <span class="approach-heading">How I Work</span>
-          <h2>I'm a technical writer and documentation engineer. I build AI-powered documentation tooling, and I write the docs that run on it.</h2>
-          <div class="approach-body">
-            <p class="approach-intro">
-              I treat documentation as a product: tested, versioned, and improved the same way software is.
-            </p>
-            <ul class="approach-list">
-              <li>
-                I own docs-as-code infrastructure end to end: Docusaurus, Git, CI/CD pipelines, and custom React components. In 2025 I maintained three production sites that served 226k+ user sessions with zero disruptive downtime.
-              </li>
-              <li>
-                I build and ship AI-powered self-service tools in Python on Google Cloud. I've shipped seven chatbots: four iterative improvements to a vendor solution, then three custom-built RAG replacements that ran in production. The custom bots reduced support escalations by 30% and cut the fail rate from 27% to under 9%.
-              </li>
-              <li>
-                I test AI output like code: I re-ran test question sets after every chatbot update to catch regressions before release.
-              </li>
-              <li>
-                I write and maintain API references, integration runbooks, tutorials, and technical guides for engineers, DevOps teams, and developer audiences.
-              </li>
-              <li>
-                I optimize documentation for both human readers and AI agents, including semantic metadata, content chunking, and retrieval architecture.
-              </li>
-              <li>
-                I use AI coding agents in my docs workflow, with human review on everything they produce. Ragasaurus opens pull requests for metadata and taxonomy changes that a person approves before merge.
-              </li>
-              <li>
-                I partner with engineering on release cycles so documentation ships alongside the features it covers.
-              </li>
-              <li>
-                I've managed a team of five technical content developers, including concurrent releases, dependencies, and quality standards.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <div class="cards" role="list">
-          <!-- Card 1 -->
-          <article class="card card-1" role="listitem">
-            <span class="card-num">01 &mdash; API &amp; Technical Reference</span>
-            <h2>API Reference Samples</h2>
-            <p>
-              API reference for three REST endpoints: authentication schemes,
-              path, header, and body parameters, cURL examples, response codes,
-              and known issues.
-            </p>
-            <a
-              class="card-link"
-              href="./api.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View API reference samples — opens in a new tab"
-            >
-              View API samples
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="card card-2" role="listitem">
-            <span class="card-num">02 &mdash; AI Documentation Tooling</span>
-            <h2>Ragasaurus: RAG Documentation Enhancement Plugin</h2>
-            <p>
-              A Docusaurus plugin that uses a 4-agent system to optimize documentation for AI retrieval and agent consumption. Winner: Best Crawler Agent at the 100 Agents Hackathon.
-            </p>
-            <a
-              class="card-link"
-              href="https://devpost.com/software/ragasaurus"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Ragasaurus project on Devpost — opens in a new tab"
-            >
-              View project
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="card card-3" role="listitem">
-            <span class="card-num">03 &mdash; Information Architecture</span>
-            <h2>Documentation Ecosystem</h2>
-            <p>
-              Built 3 docs-as-code sites with Docusaurus, custom React
-              components, and structured navigation. They served 226k+ user
-              sessions with zero disruptive downtime in 2025.
-            </p>
-            <div class="card-note">
-              Note: The chat assistant still appears on this site but no longer
-              works. See the
-              <a
-                href="https://youtu.be/AHXfQGmsHgc?si=lMcKM797mDnFhcrE"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="chatbot demo video — opens in a new tab"
-                >chatbot demo video</a
-              >
-              for how it worked.
-            </div>
-            <a
-              class="card-link"
-              href="https://help.resolve.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View knowledge base — opens in a new tab"
-            >
-              View live production site
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Card 4 -->
-          <article class="card card-4" role="listitem">
-            <span class="card-num">04 &mdash; AI-Driven Self-Service</span>
-            <h2>Documentation/Support Chatbot</h2>
-            <p>
-              Shipped 7 AI chatbots in Python on Google Cloud: 4 iterative
-              improvements to a vendor solution, then 3 custom-built RAG
-              replacements that ran in production. The custom bots cut support
-              escalations by 30% in 2025.
-            </p>
-            <a
-              class="card-link"
-              href="https://youtu.be/AHXfQGmsHgc?si=lMcKM797mDnFhcrE"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View chatbot demo video — opens in a new tab"
-            >
-              View chatbot demo video
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="card card-5" role="listitem">
-            <span class="card-num">05 &mdash; Case Study</span>
-            <h2>Case Study: AI-Powered Self-Service</h2>
-            <p>
-              How I built a production RAG system grounded in versioned docs,
-              with adversarial testing, a Zendesk integration, and a 30%
-              reduction in support escalations.
-            </p>
-            <a
-              class="card-link"
-              href="./casestudy.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Read the case study — opens in a new tab"
-            >
-              Read the case study
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="card card-6" role="listitem">
-            <span class="card-num">06 &mdash; Integration Tutorials</span>
-            <h2>End-to-End Integration Guides</h2>
-            <p>
-              A conceptual overview and step-by-step setup guide for a
-              chatbot-to-workflow integration, with troubleshooting organized by
-              cause.
-            </p>
-            <a
-              class="card-link"
-              href="./tutorial.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View integration tutorial samples — opens in a new tab"
-            >
-              View tutorial samples
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
-          </article>
+    <header>
+      <p class="eyebrow">AI Enablement Portfolio</p>
+      <h1>Tamar Auber</h1>
+      <p class="intro">
+        I help teams adopt AI in ways that hold up: governed agents, training
+        that changes how people work, and documentation that both people and
+        models can use.
+      </p>
+      <div class="header-actions">
+        <a class="button" href="./exhale.html">
+          See the featured project
+          <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <div class="contact-links">
+          <a href="mailto:mischegoss@gmail.com">mischegoss@gmail.com</a>
+          <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/mischegoss" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-      </main>
+      </div>
+    </header>
 
-      <footer>
-        <p>
-          API documentation and tutorial samples use generalized names and
-          identifiers for portfolio purposes.
-        </p>
-      </footer>
-    </div>
+    <main>
+      <!-- Featured: Exhale -->
+      <section aria-labelledby="featured-label">
+        <div class="section-label" id="featured-label">Featured · Agentic AI</div>
+        <article class="featured">
+          <a class="featured-media" href="./exhale.html" aria-label="Monday at Exhale project page">
+            <img
+              src="./images/exhale-demo.gif"
+              alt="The Monday at Exhale demo: three lanes of agent work, a policy refusal, and a named approver"
+            />
+          </a>
+          <div class="featured-body">
+            <div class="tag">Agentic AI · Governance · Evals</div>
+            <h2 class="featured-title">
+              Monday at Exhale<br /><span>Governed agents, named approvers</span>
+            </h2>
+            <p class="featured-desc">
+              A fictional three-person company run by AI agents. The agents do
+              the routine work. People approve what matters, and every decision
+              is logged.
+            </p>
+            <div class="look-for-label">What to look for</div>
+            <ul class="look-for">
+              <li>A policy guard checks every tool call, and only the named approver can approve. An engineer can't approve a refund.</li>
+              <li>No personal data reaches a model. Redaction is enforced at the model gateway, not left to the prompt.</li>
+              <li>Every pull request runs evals, 25 red-team attacks and a calibrated LLM judge.</li>
+            </ul>
+            <div class="featured-actions">
+              <a class="button" href="./exhale.html">
+                Read the project
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <a class="button ghost" href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">
+                Try the live demo
+                <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+            </div>
+            <p class="featured-note">The demo runs in your browser. No sign-up or API key needed.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Principles -->
+      <section aria-labelledby="principles-label">
+        <div class="section-label" id="principles-label">How I approach AI enablement</div>
+        <div class="principles">
+          <div class="principle">
+            <p class="principle-text">Autonomy is earned one risk tier at a time.</p>
+            <p class="principle-source">Shown in <a href="./exhale.html">Exhale</a></p>
+          </div>
+          <div class="principle">
+            <p class="principle-text">Measure time given back, after review time, not just usage.</p>
+            <p class="principle-source">Shown in <a href="./exhale.html">Exhale</a></p>
+          </div>
+          <div class="principle">
+            <p class="principle-text">Each audience gets the version of the story it needs to act on.</p>
+            <p class="principle-source">Shown in the <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/prompt.html">prompt packet</a></p>
+          </div>
+          <div class="principle">
+            <p class="principle-text">The barrier to adoption is usually confidence, not technical knowledge.</p>
+            <p class="principle-source">Shown in the <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/automation.html">automation module</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enablement & training -->
+      <section aria-labelledby="enablement-label">
+        <div class="section-label" id="enablement-label">Enablement &amp; Training</div>
+        <div class="grid">
+          <a class="card accent-teal" href="https://mischegoss.github.io/portfolio-instructional-design/pages/prompt.html">
+            <div class="card-thumb thumb-packet">
+              <svg class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="10" width="30" height="38" rx="2" stroke="white" stroke-width="2" />
+                <rect x="17" y="16" width="30" height="38" rx="2" stroke="white" stroke-width="2" fill="#074652" />
+                <rect x="26" y="22" width="30" height="38" rx="2" stroke="white" stroke-width="2" fill="#0b6f7e" />
+                <path d="M32 32h18M32 38h14M32 44h18" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Enablement Packet · Model Migration</div>
+              <h3 class="card-title">Retraining a team after an LLM migration</h3>
+              <p class="card-desc">
+                A model migration made intent prediction fail silently. Around a
+                30-minute training, I wrote for three audiences: a leadership
+                email, a manager brief and a field guide for engineers.
+              </p>
+              <div class="card-cta">
+                View Packet
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card accent-green" href="https://mischegoss.github.io/portfolio-instructional-design/pages/automation.html">
+            <div class="card-thumb thumb-automation">
+              <svg class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 8 L56 20 L56 44 L32 56 L8 44 L8 20 Z" stroke="white" stroke-width="2" />
+                <path d="M32 8 L32 56M8 20 L56 20M8 44 L56 44" stroke="white" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+                <circle cx="32" cy="32" r="6" stroke="white" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">eLearning Module · Change Enablement</div>
+              <h3 class="card-title">Identify automation opportunities</h3>
+              <p class="card-desc">
+                The entry module for an automation program, designed around
+                organizational confidence, with an AI assistant embedded in the
+                module.
+              </p>
+              <div class="card-cta">
+                View Module
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card accent-amber" href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlelab.html">
+            <div class="card-thumb thumb-lab">
+              <svg class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="14" width="44" height="36" rx="3" stroke="white" stroke-width="2" />
+                <path d="M10 22h44" stroke="white" stroke-width="1.5" />
+                <rect x="17" y="30" width="12" height="12" rx="1" stroke="white" stroke-width="1.5" />
+                <path d="M35 30h12M35 36h8M35 42h10" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Hands-On Lab · Google Cloud</div>
+              <h3 class="card-title">Model dimensions and measures using LookML</h3>
+              <p class="card-desc">
+                A timed, auto-graded lab in the Google Cloud Data Analytics
+                Certificate on Coursera.
+              </p>
+              <div class="card-cta">
+                View Lab
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- AI systems -->
+      <section aria-labelledby="systems-label">
+        <div class="section-label" id="systems-label">AI Systems</div>
+        <div class="grid two">
+          <a class="card accent-blue" href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">
+            <div class="card-thumb thumb-casestudy">
+              <svg class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="12" width="32" height="24" rx="4" stroke="white" stroke-width="2" />
+                <path d="M14 36 L10 44 L22 38" stroke="white" stroke-width="2" stroke-linejoin="round" />
+                <rect x="28" y="24" width="28" height="20" rx="4" stroke="white" stroke-width="2" />
+                <circle cx="38" cy="34" r="2" fill="white" />
+                <circle cx="45" cy="34" r="2" fill="white" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Case Study · RAG Architecture</div>
+              <h3 class="card-title">Building a documentation chatbot that actually works</h3>
+              <p class="card-desc">
+                I replaced a vendor chatbot with RAG bots grounded in versioned
+                docs. Support escalations fell 30% across four product lines.
+              </p>
+              <div class="card-cta">
+                Read Case Study
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </a>
+
+          <a class="card accent-purple" href="./ragasaurus.html">
+            <div class="card-thumb thumb-agents">
+              <svg class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="6" stroke="white" stroke-width="2" />
+                <circle cx="48" cy="16" r="6" stroke="white" stroke-width="2" />
+                <circle cx="16" cy="48" r="6" stroke="white" stroke-width="2" />
+                <circle cx="48" cy="48" r="6" stroke="white" stroke-width="2" />
+                <path d="M22 16h20M48 22v20M42 48H22M16 42V22" stroke="white" stroke-width="1.5" stroke-dasharray="3 3" />
+                <rect x="26" y="26" width="12" height="12" rx="1" stroke="white" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Agentic AI · Hackathon Winner</div>
+              <h3 class="card-title">Ragasaurus: four agents that make docs AI-ready</h3>
+              <p class="card-desc">
+                A Docusaurus plugin that improves docs for retrieval. Every change
+                arrives as a pull request a person approves. Best Crawler Agent,
+                100 Agents Hackathon.
+              </p>
+              <div class="card-cta">
+                View Project
+                <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <p class="more">
+        More writing:
+        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/tutorial.html">Integration runbook</a>
+        <span class="sep">·</span>
+        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlevideo.html">Explainer video script</a>
+      </p>
+    </main>
+
+    <footer>
+      <p>Tamar Auber</p>
+      <div class="contact-links">
+        <a href="mailto:mischegoss@gmail.com">mischegoss@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/mischegoss" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </footer>
   </body>
 </html>
