@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ragasaurus — Tamar Auber</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #080d1a;
+        color: #fff;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
+      }
+
+      nav {
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: #4ecfea;
+      }
+      nav a svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s;
+      }
+      nav a:hover svg {
+        transform: translateX(-3px);
+      }
+      nav .divider {
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.7rem;
+      }
+      nav .current {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+
+      .hero {
+        padding: 3rem 4rem 2.5rem;
+        max-width: 960px;
+      }
+
+      .winner-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(78, 207, 234, 0.1);
+        border: 1px solid rgba(78, 207, 234, 0.3);
+        color: #4ecfea;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .hero-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 span {
+        color: #4ecfea;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        font-weight: 600;
+      }
+      .meta-value {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+
+      /* Stats bar */
+      .stat-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.06);
+        margin: 0 4rem;
+      }
+
+      .stat-cell {
+        background: #0f1628;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .stat-number {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #4ecfea;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        line-height: 1.3;
+      }
+
+      /* White section */
+      .white-section {
+        background: #fff;
+        padding: 3.5rem 0 5rem;
+      }
+      .white-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .ws-heading {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .ws-heading:first-child {
+        margin-top: 0;
+      }
+
+      .white-section p {
+        font-size: 0.97rem;
+        line-height: 1.78;
+        color: #333;
+        margin-bottom: 0.9rem;
+      }
+      .white-section p:last-child {
+        margin-bottom: 0;
+      }
+      .white-section strong {
+        color: #111;
+        font-weight: 600;
+      }
+
+      /* Agent grid */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .agent-card {
+        background: #f4fcfe;
+        border-top: 2px solid #4ecfea;
+        padding: 1rem 1.1rem;
+      }
+
+      .agent-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.3rem;
+      }
+
+      .agent-name {
+        font-size: 0.93rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .agent-desc {
+        font-size: 0.83rem;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Before/after */
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+
+      .score-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        background: #f7f7f9;
+        padding: 1rem 1.5rem;
+        border-top: 2px solid #e0e0e8;
+        min-width: 100px;
+      }
+
+      .score-block.after {
+        border-top-color: #4ecfea;
+        background: #f4fcfe;
+      }
+
+      .score-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #aaa;
+        line-height: 1;
+      }
+
+      .score-block.after .score-num {
+        color: #0a8fa8;
+      }
+
+      .score-lbl {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #aaa;
+        font-weight: 700;
+      }
+
+      .score-arrow {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: #ccc;
+        font-weight: 700;
+      }
+
+      .score-delta {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #0a8fa8;
+        letter-spacing: 0.02em;
+      }
+
+      /* CTA */
+      .launch-row {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid #ebebeb;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .launch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #4ecfea;
+        color: #022028;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          gap 0.2s;
+      }
+
+      .launch-btn:hover {
+        background: #7adff0;
+        gap: 0.85rem;
+      }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
+      .launch-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .launch-note {
+        font-size: 0.78rem;
+        color: #bbb;
+        letter-spacing: 0.03em;
+      }
+
+      @media (max-width: 768px) {
+        nav,
+        .hero {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+        .stat-bar {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .white-inner {
+          padding: 0 1.5rem;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./index.html">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 7H1M6 2L1 7l5 5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Portfolio
+      </a>
+      <span class="divider">/</span>
+      <span class="current">Ragasaurus</span>
+    </nav>
+
+    <div class="hero">
+      <div class="winner-badge">
+        🏆 Winner — Best Crawler Agent · 100 Agents Hackathon 2025
+      </div>
+      <div class="hero-tag">
+        Agentic AI · RAG Architecture · KaibanJS · Docusaurus
+      </div>
+      <h1>Ragasaurus<br /><span>AI Documentation Intelligence</span></h1>
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">Docusaurus Plugin · 4-Agent System</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Stack</span>
+          <span class="meta-value"
+            >KaibanJS · Google Gemini · Tavily · GitHub API</span
+          >
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Built</span>
+          <span class="meta-value"
+            >Solo project · 100 Agents Hackathon 2025</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-bar">
+      <div class="stat-cell">
+        <div class="stat-number">30→81</div>
+        <div class="stat-label">RAG compatibility score</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">+170%</div>
+        <div class="stat-label">Documentation improvement</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">361</div>
+        <div class="stat-label">Total improvements made</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">56</div>
+        <div class="stat-label">Agent collaborations</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Pipeline success rate</div>
+      </div>
+    </div>
+
+    <div class="white-section">
+      <div class="white-inner">
+        <div class="ws-heading">The Problem</div>
+        <p>
+          Most organizations are drowning in documentation that AI can't
+          understand. Technical writers build Docusaurus sites packed with
+          institutional knowledge — but when AI-powered search gets layered on
+          top, the results are unreliable. The highly technical content is
+          perfect for humans but poorly structured for retrieval.
+        </p>
+        <p>
+          The AI revolution depends on high-quality, structured, AI-ready
+          content. Ragasaurus was built around one question:
+          <strong
+            >what if AI could make documentation AI-friendly, without taking
+            humans out of the loop?</strong
+          >
+        </p>
+
+        <div class="ws-heading">The Architecture</div>
+        <p>
+          Ragasaurus uses a four-agent orchestration system built with KaibanJS,
+          where each agent focuses on a specific transformation. Agents operate
+          in sequence, with each one building on the last — 56 inter-agent
+          handoffs to optimize 14 complex markdown files in a single test run.
+        </p>
+
+        <div class="agent-grid">
+          <div class="agent-card">
+            <div class="agent-num">Agent 01</div>
+            <div class="agent-name">SEO Metadata Generator</div>
+            <div class="agent-desc">
+              Surfaces key entities and summaries to improve discoverability and
+              retrieval accuracy.
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-num">Agent 02</div>
+            <div class="agent-name">Topic Taxonomy Agent</div>
+            <div class="agent-desc">
+              Builds hierarchical topic structure so content is consistently
+              categorized across the knowledge base.
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-num">Agent 03</div>
+            <div class="agent-name">Document Chunking Optimizer</div>
+            <div class="agent-desc">
+              Restructures content into chunks that perform better in vector
+              retrieval — the direct driver of RAG quality.
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-num">Agent 04</div>
+            <div class="agent-name">Content Research Agent</div>
+            <div class="agent-desc">
+              Validates and enhances content with real-time sources via Tavily,
+              ensuring accuracy before any change is proposed.
+            </div>
+          </div>
+        </div>
+
+        <div class="ws-heading">The Result</div>
+
+        <div class="score-row">
+          <div class="score-block">
+            <div class="score-num">30/100</div>
+            <div class="score-lbl">Before</div>
+          </div>
+          <div class="score-arrow">→</div>
+          <div class="score-block after">
+            <div class="score-num">81/100</div>
+            <div class="score-lbl">After</div>
+          </div>
+          <div class="score-delta">+170% RAG compatibility</div>
+        </div>
+
+        <div class="ws-heading">Human in the Loop</div>
+        <p>
+          A great idea fails if humans don't trust the output. Every change
+          Ragasaurus proposes flows through a GitHub PR with confidence scores,
+          source links, and decision checkpoints. No file is modified without
+          human sign-off. The transparency layer shows exactly what each agent
+          changed and why — so writers can approve, reject, or learn from every
+          suggestion.
+        </p>
+        <p>
+          This isn't AI replacing documentation work. It's AI doing the heavy
+          lifting so humans can stay strategic.
+        </p>
+
+        <div class="launch-row">
+          <a
+            class="launch-btn"
+            href="https://devpost.com/software/ragasaurus"
+            target="_blank"
+          >
+            View on Devpost
+            <svg
+              viewBox="0 0 13 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M1 12L12 1M12 1H5M12 1V8"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <span class="launch-note"
+            >Includes video walkthrough and full project write-up</span
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

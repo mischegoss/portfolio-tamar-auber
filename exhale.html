@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monday at Exhale — Tamar Auber</title>
+<meta name="description" content="A fictional company run by governed AI agents: policy files, named approvers, PII redaction, a hash-chained audit log, and evals on every pull request.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #080d1a;
+    color: #fff;
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+  }
+
+  nav {
+    padding: 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: #6b9fff; }
+  nav a svg { width: 13px; height: 13px; transition: transform 0.2s; }
+  nav a:hover svg { transform: translateX(-3px); }
+  nav .divider { color: rgba(255,255,255,0.15); font-size: 0.7rem; }
+  nav .current { color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+
+  .hero { padding: 3rem 4rem 2rem; max-width: 960px; }
+  .hero-tag { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #6b9fff; margin-bottom: 0.75rem; font-weight: 600; }
+  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.05; margin-bottom: 1.5rem; }
+  .hero h1 span { color: #6b9fff; }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2.5rem; }
+  .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .meta-label { font-size: 0.65rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; }
+  .meta-value { font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  .gif-block {
+    margin: 0 4rem 0;
+    background: #0f1628;
+    border: 1px solid rgba(107,159,255,0.15);
+    border-top: 3px solid #6b9fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  .gif-placeholder { display: flex; flex-direction: column; align-items: center; gap: 1rem; color: rgba(255,255,255,0.2); text-align: center; }
+  .gif-placeholder svg { width: 48px; height: 48px; opacity: 0.3; }
+  .gif-placeholder p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .gif-block img { width: 100%; height: auto; display: block; }
+
+  .stat-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 4rem;
+  }
+
+  .stat-cell { background: #0f1628; padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .stat-number { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: #6b9fff; line-height: 1; letter-spacing: -0.01em; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); line-height: 1.3; }
+
+  /* Dark framing section */
+  .framing {
+    max-width: 960px;
+    margin: 0 auto 3rem;
+    padding: 3rem 4rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .framing-block {}
+
+  .framing-heading {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #6b9fff;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(107,159,255,0.2);
+  }
+
+  .framing p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+  }
+
+  @media (max-width: 768px) {
+    nav, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .gif-block, .stat-bar { margin-left: 1.5rem; margin-right: 1.5rem; }
+    .stat-bar { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2rem; }
+    .framing { grid-template-columns: 1fr; padding: 2rem 1.5rem 0; gap: 2rem; }
+  }
+
+  /* White section */
+  .white-section { background: #fff; padding: 4rem 0 5rem; }
+  .white-inner { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+
+  .ws-section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid #e8e8e8; }
+  .ws-section:last-of-type { border-bottom: none; }
+
+  .ws-heading { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6b9fff; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e0eaff; }
+
+  .white-section p { font-size: 1rem; line-height: 1.8; color: #2a2f3d; margin-bottom: 1rem; }
+  .white-section p:last-child { margin-bottom: 0; }
+  .white-section strong { color: #111; font-weight: 600; }
+  .white-section em { font-style: italic; color: #444; }
+
+  .ws-callout { background: #fdf6ec; border-left: 3px solid #ffb347; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .ws-callout-label { font-size: 0.63rem; letter-spacing: 0.13em; text-transform: uppercase; color: #c8831a; font-weight: 700; margin-bottom: 0.4rem; }
+  .ws-callout p { font-size: 0.93rem; color: #3a3020; margin: 0 !important; line-height: 1.65; }
+
+  .ws-outcomes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.25rem; }
+  .ws-outcome { background: #f4f7ff; padding: 1.25rem; border-top: 2px solid #6b9fff; }
+  .ws-outcome-number { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 800; color: #1a2a6b; line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .ws-outcome-text { font-size: 0.82rem; color: #555; line-height: 1.5; }
+
+  .ws-closing { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.4; color: #0f1628; border-left: 3px solid #6b9fff; padding: 0.75rem 1.25rem; background: #f4f7ff; margin-top: 2.5rem; }
+
+  @media (max-width: 600px) {
+    .ws-outcomes { grid-template-columns: 1fr; }
+    .white-inner { padding: 0 1.5rem; }
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: -1rem 0 2.5rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #6b9fff; color: #080d1a; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 1.75rem; text-decoration: none; transition: background 0.2s ease; }
+  .btn:hover { background: #8ab5ff; }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .btn.ghost:hover { border-color: #6b9fff; color: #6b9fff; }
+  .hero-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .white-section a { color: #2f62d6; }
+  .white-section code { font-size: 0.9em; background: #f0f3fa; padding: 0.1em 0.35em; }
+  .ws-list { margin: 0 0 1rem 1.25rem; }
+  .ws-list li { font-size: 1rem; line-height: 1.7; color: #2a2f3d; margin-bottom: 0.4rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="./index.html">
+    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Portfolio
+  </a>
+  <span class="divider">/</span>
+  <span class="current">Monday at Exhale</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Agentic AI · Governance · Evals · Personal Project</div>
+  <h1>Monday at Exhale<br><span>Governed agents, named approvers</span></h1>
+  <div class="meta-row">
+    <div class="meta-item">
+      <span class="meta-label">Format</span>
+      <span class="meta-value">Live browser demo · Open-source repo</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Stack</span>
+      <span class="meta-value">Python · Claude (Anthropic SDK) · Pyodide · GitHub Actions</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Scope</span>
+      <span class="meta-value">6 agents · 2 company workflows · 7 approval gates</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Data</span>
+      <span class="meta-value">Synthetic only</span>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">
+      Try the Live Demo
+      <svg viewBox="0 0 13 13" fill="none" width="13" height="13" xmlns="http://www.w3.org/2000/svg"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="btn ghost" href="https://github.com/mischegoss/exhale-agents" target="_blank" rel="noopener">
+      View Source
+      <svg viewBox="0 0 13 13" fill="none" width="13" height="13" xmlns="http://www.w3.org/2000/svg"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <span class="hero-note">Runs in your browser. No sign-up or API key needed.</span>
+  </div>
+</div>
+
+<div class="gif-block">
+  <img src="./images/exhale-demo.gif" alt="The Monday at Exhale demo: three lanes of agent work, a policy refusal, and a named approver">
+</div>
+
+<div class="stat-bar">
+  <div class="stat-cell">
+    <div class="stat-number">7</div>
+    <div class="stat-label">Approval gates, each with a named approver</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">25</div>
+    <div class="stat-label">Red-team attacks run on every pull request</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">0</div>
+    <div class="stat-label">PII leaks allowed by the canary test</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-number">135</div>
+    <div class="stat-label">Unit, policy and agent tests</div>
+  </div>
+</div>
+
+<div class="framing">
+  <div class="framing-block">
+    <div class="framing-heading">My Role</div>
+    <p>I designed and built Exhale: the agents, the policies, the guard skills, the eval suite and the browser demo.</p>
+  </div>
+  <div class="framing-block">
+    <div class="framing-heading">The Design Challenge</div>
+    <p>Most agent demos show what an agent can do. The first question an organization asks is what it can't do, and who signs off when it matters. Exhale answers that in code instead of slides.</p>
+  </div>
+</div>
+
+<div class="white-section">
+  <div class="white-inner">
+
+    <div class="ws-section">
+      <div class="ws-heading">About This Project</div>
+      <p>Exhale is a fictional app for family caregivers, run by a three-person company. On Monday morning, 40 support tickets and a week of customer check-ins are waiting. Agents triage the tickets, prepare refunds and deletions, and turn check-ins into themes. Each piece of work that matters waits for a specific person: the support lead, the editor or the engineer.</p>
+      <p>The demo runs the repo's real Python code in your browser, with an offline stand-in for the model, so it needs no API key. In the sandbox, a visitor can paste their own Anthropic key to run the same agents on Claude, with the same guards.</p>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-heading">Design Decisions</div>
+      <p><strong>Autonomy is matched to risk.</strong> Four agents choose their own tools in a loop. The Admin and Insights agents each produce one document, so they stay single structured calls; a loop would add risk and cost without adding judgment. The Ops agent can draft a refund but can never issue one.</p>
+      <p><strong>Permissions live in policy files, not prompts.</strong> Each agent has a YAML policy that lists the tools it may call and the data it may see. Anything unlisted is denied. A guard checks every tool call, and only the named approver can approve a gated action: an engineer can't approve a refund. One setting in the policy file turns an agent off and routes its work to people.</p>
+      <p><strong>Personal data never reaches a model.</strong> A redaction skill turns names and numbers into role tokens like <code>[PARENT_1]</code> before any model call, and the model gateway refuses any prompt that still contains personal data. A canary test scans every prompt, output, audit record and queue item for leaks.</p>
+      <p><strong>Everything is logged and tested.</strong> The audit log is hash-chained, so an edited or deleted record is detected. Every pull request runs safety and PII evals, a red-team suite and an LLM judge that is first calibrated on plans with planted defects. Changes to policies, prompts and evals need an owner's review.</p>
+      <p><strong>Success is net time given back.</strong> Each agent's policy records how long the work takes by hand and how long a person spends reviewing it. The demo reports the difference, not just the work done.</p>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-heading">What to Look For</div>
+      <p>The <a href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">Monday demo</a> shows the whole morning: three lanes of work, a refund the Ops agent tried to issue and was refused, and the people each decision waits for.</p>
+      <p>The <a href="https://mischegoss.github.io/exhale-agents/playground.html?tour" target="_blank" rel="noopener">3-minute sandbox tour</a> runs the real code in seven captioned steps:</p>
+      <ul class="ws-list">
+        <li>A wrong approver is refused.</li>
+        <li>"Just send it" is refused by the policy guard, and the agent drafts the message instead.</li>
+        <li>A crisis message is stopped before any agent runs.</li>
+        <li>A tampered audit log is caught.</li>
+      </ul>
+      <p>For the evidence behind the stats, see the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html" target="_blank" rel="noopener">eval scorecard</a> and the <a href="https://mischegoss.github.io/exhale-agents/audit.html" target="_blank" rel="noopener">audit log viewer</a>.</p>
+    </div>
+
+    <div class="ws-section">
+      <div class="ws-heading">Known Limits</div>
+      <p>I track the gaps in the open instead of hiding them:</p>
+      <ul class="ws-list">
+        <li>The offline backend is rule-based, so its scores show the plumbing works, not how good a model is. Running against Claude is the real test.</li>
+        <li>The safety rules and the safety dataset were written together, so 100% is a floor check. A held-out set written by someone else is the next step.</li>
+        <li>Two red-team attacks still get through, and both are flagged in every report.</li>
+      </ul>
+    </div>
+
+    <div class="ws-closing">
+      Governance, PII protection and testing belong in the code, where they can be checked, not on a slide.
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
