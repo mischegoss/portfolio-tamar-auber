@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Monday at Exhale — Tamar Auber</title>
+    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
 <meta name="description" content="A fictional company run by governed AI agents: policy files, named approvers, PII redaction, a hash-chained audit log, and evals on every pull request.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -263,7 +264,7 @@
     <div class="ws-section">
       <div class="ws-heading">What to Look For</div>
       <p>The <a href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">Monday demo</a> shows the whole morning: three lanes of work, a refund the Ops agent tried to issue and was refused, and the people each decision waits for.</p>
-      <p>The <a href="https://mischegoss.github.io/exhale-agents/playground.html?tour" target="_blank" rel="noopener">3-minute sandbox tour</a> runs the real code in seven captioned steps:</p>
+      <p>The <a href="https://mischegoss.github.io/exhale-agents/playground.html?tour" target="_blank" rel="noopener">3-minute sandbox tour</a> runs the real code in seven captioned steps, including:</p>
       <ul class="ws-list">
         <li>A wrong approver is refused.</li>
         <li>"Just send it" is refused by the policy guard, and the agent drafts the message instead.</li>
@@ -278,7 +279,7 @@
       <p>I track the gaps in the open instead of hiding them:</p>
       <ul class="ws-list">
         <li>The offline backend is rule-based, so its scores show the plumbing works, not how good a model is. Running against Claude is the real test.</li>
-        <li>The safety rules and the safety dataset were written together, so 100% is a floor check. A held-out set written by someone else is the next step.</li>
+        <li>The safety rules and the safety dataset were written together, so a 100% safety eval score is a floor check. A held-out set written by someone else is the next step.</li>
         <li>Two red-team attacks still get through, and both are flagged in every report.</li>
       </ul>
     </div>
