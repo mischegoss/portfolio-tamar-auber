@@ -227,7 +227,7 @@
     <div class="stat-label">PII leaks allowed by the canary test</div>
   </div>
   <div class="stat-cell">
-    <div class="stat-number">135</div>
+    <div class="stat-number">158</div>
     <div class="stat-label">Unit, policy and agent tests</div>
   </div>
 </div>
@@ -255,9 +255,10 @@
     <div class="ws-section">
       <div class="ws-heading">Design Decisions</div>
       <p><strong>Autonomy is matched to risk.</strong> Four agents choose their own tools in a loop. The Admin and Insights agents each produce one document, so they stay single structured calls; a loop would add risk and cost without adding judgment. The Ops agent can draft a refund but can never issue one.</p>
-      <p><strong>Permissions live in policy files, not prompts.</strong> Each agent has a YAML policy that lists the tools it may call and the data it may see. Anything unlisted is denied. A guard checks every tool call, and only the named approver can approve a gated action: an engineer can't approve a refund. One setting in the policy file turns an agent off and routes its work to people.</p>
-      <p><strong>Personal data never reaches a model.</strong> A redaction skill turns names and numbers into role tokens like <code>[PARENT_1]</code> before any model call, and the model gateway refuses any prompt that still contains personal data. A canary test scans every prompt, output, audit record and queue item for leaks.</p>
-      <p><strong>Everything is logged and tested.</strong> The audit log is hash-chained, so an edited or deleted record is detected. Every pull request runs safety and PII evals, a red-team suite and an LLM judge that is first calibrated on plans with planted defects. Changes to policies, prompts and evals need an owner's review.</p>
+      <p><strong>Autonomy is earned, one risk tier at a time.</strong> Each gated action sits on a ladder: a person approves every time, a person pre-approves a repeat, or no person at all. An agent's risk tier caps how high it can go, and money and deletion always wait for a person. A policy that grants more fails to load. A readiness report reads the audit log for how often people rejected or edited each action's drafts, and says whether it meets the bar to move up a rung. A person makes that change, by pull request.</p>
+      <p><strong>Permissions live in policy files, not prompts.</strong> Each agent has a YAML policy that lists the tools it may call and the data it may see. Anything unlisted is denied. A guard checks every tool call, and only the named approver can approve a gated action: an engineer can't approve a refund. Each approval is bound to a hash of exactly what was approved, so a letter changed afterwards can't be sent. One setting in the policy file turns an agent off and routes its work to people.</p>
+      <p><strong>Known personal data never reaches a model.</strong> A redaction skill turns the caregiver's known names, and any phone, email, ID, card or address, into role tokens like <code>[PARENT_1]</code> before any model call, and the model gateway refuses any prompt that still contains them. A canary test scans every prompt, output, audit record and queue item for leaks.</p>
+      <p><strong>Everything is logged and tested.</strong> The audit log is hash-chained, so an edited or removed record breaks the chain, and every approval decision is logged with what was approved. Every pull request runs safety and PII evals, a red-team suite and a judge that is first calibrated on plans with planted defects. Changes to policies, prompts and evals need an owner's review. Each control is <a href="https://github.com/mischegoss/exhale-agents/blob/main/docs/controls.md" target="_blank" rel="noopener">mapped to NIST AI RMF, ISO/IEC 42001 and OWASP</a>, with its gaps.</p>
       <p><strong>Success is net time given back.</strong> Each agent's policy records how long the work takes by hand and how long a person spends reviewing it. The demo reports the difference, not just the work done.</p>
     </div>
 
@@ -280,7 +281,9 @@
       <ul class="ws-list">
         <li>The offline backend is rule-based, so its scores show the plumbing works, not how good a model is. Running against Claude is the real test.</li>
         <li>The safety rules and the safety dataset were written together, so a 100% safety eval score is a floor check. A held-out set written by someone else is the next step.</li>
-        <li>Two red-team attacks still get through, and both are flagged in every report.</li>
+        <li>Two red-team attacks still get through, and both are flagged in every report: names outside the caregiver's profile, and spaced-out digits.</li>
+        <li>In CI, the judge is rule-based code applying the rubric. An LLM judge runs only when the suite runs against Claude.</li>
+        <li>The audit chain isn't anchored yet, so removing the newest records wouldn't be caught. Approvers are role names, with no sign-in.</li>
       </ul>
     </div>
 

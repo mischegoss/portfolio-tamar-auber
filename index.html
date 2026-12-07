@@ -568,9 +568,10 @@
             </p>
             <div class="look-for-label">What to look for</div>
             <ul class="look-for">
-              <li>A policy guard checks every tool call, and only the named approver can approve. An engineer can't approve a refund.</li>
-              <li>No personal data reaches a model. Redaction is enforced at the model gateway, not left to the prompt.</li>
-              <li>Every pull request runs evals: 25 red-team attacks and a calibrated LLM judge.</li>
+              <li>A policy guard checks every tool call, and only the named approver can approve the exact version they saw. An engineer can't approve a refund.</li>
+              <li>Known personal data never reaches a model. Redaction is enforced at the model gateway, not left to the prompt.</li>
+              <li>Risk tier caps each agent's autonomy, and approval history decides when it can earn more.</li>
+              <li>Every pull request runs evals: 25 red-team attacks and a judge calibrated on planted defects.</li>
             </ul>
             <div class="featured-actions">
               <a class="button" href="./exhale.html">
