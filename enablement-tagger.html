@@ -549,8 +549,9 @@
         <p>
           Enablement Tagger is an MCP server, a small service that gives Claude a
           set of tools it can call. I built it in Python with five tools and 23
-          automated tests. Claude reads each piece of feedback and tags it against
-          a fixed taxonomy. The server stores the tags and does the counting.
+          automated tests, one per guardrail. Claude reads each piece of feedback
+          and tags it against a fixed taxonomy. Python checks every tag, stores
+          it, and does the counting.
         </p>
         <p>Every item gets two kinds of tags:</p>
         <ul>
@@ -568,20 +569,23 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
         <div class="ws-heading">Building In Governance</div>
         <p>
           Feedback can hold personal details, and a taxonomy that drifts makes
-          counts useless. I built four controls in from the start:
+          counts useless. Each control below is enforced in code, so it holds even
+          if Claude gets confused or a comment tries to manipulate it:
         </p>
         <ul>
-          <li><strong>PII redaction on import.</strong> The server strips emails and phone numbers before anything is stored or tagged.</li>
-          <li><strong>An audit log.</strong> The server keeps a record of its actions, so anyone can trace how a number was produced.</li>
-          <li><strong>Human approval for taxonomy changes.</strong> Claude can propose a new tag, but the taxonomy stays fixed until a person approves it.</li>
-          <li><strong>The server counts, not Claude.</strong> Claude makes the judgment call on each item. The totals and percentages come from code, so they are exact and repeatable.</li>
+          <li><strong>PII redaction on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or the model. Email addresses and phone numbers in the text are replaced before storage.</li>
+          <li><strong>An audit log.</strong> Every tool call is recorded with its arguments and whether it worked. No tool takes comment text as an argument, so the log never copies the feedback itself.</li>
+          <li><strong>People own the taxonomy.</strong> Claude has no tool that can change it. Only a person editing the file can add, rename or remove a tag. When the taxonomy changes, any item that no longer fits goes back in the queue to be retagged, so nothing drops out of the counts.</li>
+          <li><strong>The server counts, not Claude.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn't in the taxonomy, and every total and percentage comes from code, so the numbers are exact and repeatable.</li>
         </ul>
 
         <div class="ws-heading">The Result</div>
         <p>
           I asked Claude in Claude Code to import a file of 40 sample office-hours
-          questions and tag everything. It tagged all 40. None were rejected and
-          none were left untagged.
+          questions and tag everything. Claude called the server five times. One
+          call failed, Claude recovered on its own, and the audit log records which
+          call it was. All 40 questions were tagged. None were rejected and none
+          were left untagged.
         </p>
 
         <div class="chart">
@@ -690,9 +694,19 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
           <li><strong>Eight questions need a guide.</strong> That is a ready-made content backlog.</li>
         </ul>
         <p>
-          Claude handles the reading. Code handles the math. A person approves
-          anything that changes the rules.
+          Claude handles the reading. Code handles the math. A person owns the
+          rules.
         </p>
+
+        <div class="launch-row">
+          <a class="launch-btn" href="https://github.com/mischegoss/enablement-tagger-mcp" target="_blank" rel="noopener">
+            View Source on GitHub
+            <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <span class="launch-note">Includes setup steps and a fictional sample dataset</span>
+        </div>
       </div>
     </div>
   </body>
