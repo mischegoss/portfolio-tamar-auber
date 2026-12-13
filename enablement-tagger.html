@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enablement Tagger — Tamar Auber</title>
+    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #080d1a;
+        color: #fff;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
+      }
+
+      nav {
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: #4ecfea;
+      }
+      nav a svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s;
+      }
+      nav a:hover svg {
+        transform: translateX(-3px);
+      }
+      nav .divider {
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.7rem;
+      }
+      nav .current {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+
+      .hero {
+        padding: 3rem 4rem 2.5rem;
+        max-width: 960px;
+      }
+
+      .winner-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(78, 207, 234, 0.1);
+        border: 1px solid rgba(78, 207, 234, 0.3);
+        color: #4ecfea;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .hero-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 span {
+        color: #4ecfea;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        font-weight: 600;
+      }
+      .meta-value {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+
+      /* Stats bar */
+      .stat-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.06);
+        margin: 0 4rem;
+      }
+
+      .stat-cell {
+        background: #0f1628;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .stat-number {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #4ecfea;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        line-height: 1.3;
+      }
+
+      .stat-note {
+        margin: 0.75rem 4rem 2.5rem;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.02em;
+      }
+
+      /* White section */
+      .white-section {
+        background: #fff;
+        padding: 3.5rem 0 5rem;
+      }
+      .white-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .ws-heading {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .ws-heading:first-child {
+        margin-top: 0;
+      }
+
+      .white-section p {
+        font-size: 0.97rem;
+        line-height: 1.78;
+        color: #333;
+        margin-bottom: 0.9rem;
+      }
+      .white-section p:last-child {
+        margin-bottom: 0;
+      }
+      .white-section strong {
+        color: #111;
+        font-weight: 600;
+      }
+
+      /* Agent grid */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .agent-card {
+        background: #f4fcfe;
+        border-top: 2px solid #4ecfea;
+        padding: 1rem 1.1rem;
+      }
+
+      .agent-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.3rem;
+      }
+
+      .agent-name {
+        font-size: 0.93rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .agent-desc {
+        font-size: 0.83rem;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Before/after */
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+
+      .score-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        background: #f7f7f9;
+        padding: 1rem 1.5rem;
+        border-top: 2px solid #e0e0e8;
+        min-width: 100px;
+      }
+
+      .score-block.after {
+        border-top-color: #4ecfea;
+        background: #f4fcfe;
+      }
+
+      .score-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #aaa;
+        line-height: 1;
+      }
+
+      .score-block.after .score-num {
+        color: #0a8fa8;
+      }
+
+      .score-lbl {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #aaa;
+        font-weight: 700;
+      }
+
+      .score-arrow {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: #ccc;
+        font-weight: 700;
+      }
+
+      .score-delta {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #0a8fa8;
+        letter-spacing: 0.02em;
+      }
+
+      /* CTA */
+      .launch-row {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid #ebebeb;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .launch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #4ecfea;
+        color: #022028;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          gap 0.2s;
+      }
+
+      .launch-btn:hover {
+        background: #7adff0;
+        gap: 0.85rem;
+      }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
+      .launch-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .launch-note {
+        font-size: 0.78rem;
+        color: #bbb;
+        letter-spacing: 0.03em;
+      }
+
+      @media (max-width: 768px) {
+        nav,
+        .hero {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+        .stat-bar {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-note {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+        }
+        .white-inner {
+          padding: 0 1.5rem;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+      /* Count charts */
+      .chart {
+        margin: 1rem 0 1.5rem;
+        border-top: 2px solid #4ecfea;
+        background: #f4fcfe;
+        padding: 1.1rem 1.25rem 1.2rem;
+      }
+      .chart-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.2rem;
+      }
+      .chart-note {
+        font-size: 0.75rem;
+        color: #777;
+        margin-bottom: 0.85rem;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 11rem 1fr 4.5rem;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.28rem 0;
+      }
+      .bar-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        color: #333;
+      }
+      .bar-track {
+        height: 0.7rem;
+        background: #e3f3f7;
+      }
+      .bar-fill {
+        height: 100%;
+        background: #0a8fa8;
+      }
+      .bar-value {
+        font-size: 0.8rem;
+        color: #333;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-value span {
+        color: #999;
+      }
+
+      /* Lists */
+      .white-section ul {
+        margin: 0 0 1rem 1.2rem;
+      }
+      .white-section li {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+
+      /* Clean terminal panel */
+      .term {
+        background: #0f1628;
+        color: rgba(255, 255, 255, 0.85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        line-height: 1.7;
+        padding: 1rem 1.25rem;
+        margin: 1rem 0 1.25rem;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .term .ok { color: #4ecfa0; }
+      .term .dim { color: rgba(255, 255, 255, 0.4); }
+      .term .hl { color: #4ecfea; }
+
+      @media (max-width: 768px) {
+        .bar-row {
+          grid-template-columns: 8.5rem 1fr 4rem;
+        }
+        .bar-label { font-size: 0.72rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./index.html">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 7H1M6 2L1 7l5 5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Portfolio
+      </a>
+      <span class="divider">/</span>
+      <span class="current">Enablement Tagger</span>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">MCP Server · AI Governance · Enablement Analytics</div>
+      <h1>Enablement Tagger<br /><span>Feedback a team can count</span></h1>
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">MCP server · 5 tools</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Stack</span>
+          <span class="meta-value">Python · MCP SDK · pytest · Claude Code</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Built</span>
+          <span class="meta-value">Solo personal project · 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-bar">
+      <div class="stat-cell">
+        <div class="stat-number">40/40</div>
+        <div class="stat-label">Questions tagged</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Left untagged or rejected</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">23</div>
+        <div class="stat-label">Automated tests passing</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">5</div>
+        <div class="stat-label">MCP tools</div>
+      </div>
+    </div>
+    <p class="stat-note">
+      Personal project. Figures are from one run on 40 sample office-hours questions, not real customer data.
+    </p>
+
+    <div class="white-section">
+      <div class="white-inner">
+        <div class="ws-heading">The Problem</div>
+        <p>
+          AI enablement teams collect a lot of feedback: office-hours questions,
+          survey comments, Slack threads. Almost none of it gets counted. Someone
+          skims it, remembers the loudest few, and plans the next quarter from that.
+        </p>
+        <p>
+          I wanted to answer a plain question with real numbers:
+          <strong>what are people actually stuck on, and what should the team do about it?</strong>
+        </p>
+
+        <div class="ws-heading">What I Built</div>
+        <p>
+          Enablement Tagger is an MCP server, a small service that gives Claude a
+          set of tools it can call. I built it in Python with five tools and 23
+          automated tests. Claude reads each piece of feedback and tags it against
+          a fixed taxonomy. The server stores the tags and does the counting.
+        </p>
+        <p>Every item gets two kinds of tags:</p>
+        <ul>
+          <li><strong>Topics</strong> (one or more): prompting, coding assistants, getting started, integrations, data and compliance, and others.</li>
+          <li><strong>Follow-up</strong> (exactly one): quick answer, needs a guide, needs training, needs escalation, program change, or no action.</li>
+        </ul>
+        <div class="term"><span class="dim">$</span> pytest
+collected 23 items
+tests/test_server.py <span class="ok">.......................</span>  [100%]
+<span class="ok">23 passed</span> in 1.98s
+
+<span class="dim">MCP servers</span>
+<span class="ok">✔</span> <span class="hl">enablement-tagger</span>    5 tools</div>
+
+        <div class="ws-heading">Building In Governance</div>
+        <p>
+          Feedback can hold personal details, and a taxonomy that drifts makes
+          counts useless. I built four controls in from the start:
+        </p>
+        <ul>
+          <li><strong>PII redaction on import.</strong> The server strips emails and phone numbers before anything is stored or tagged.</li>
+          <li><strong>An audit log.</strong> The server keeps a record of its actions, so anyone can trace how a number was produced.</li>
+          <li><strong>Human approval for taxonomy changes.</strong> Claude can propose a new tag, but the taxonomy stays fixed until a person approves it.</li>
+          <li><strong>The server counts, not Claude.</strong> Claude makes the judgment call on each item. The totals and percentages come from code, so they are exact and repeatable.</li>
+        </ul>
+
+        <div class="ws-heading">The Result</div>
+        <p>
+          I asked Claude in Claude Code to import a file of 40 sample office-hours
+          questions and tag everything. It tagged all 40. None were rejected and
+          none were left untagged.
+        </p>
+
+        <div class="chart">
+          <div class="chart-title">Topics</div>
+          <div class="chart-note">A question can have more than one topic, so percentages add up to more than 100%.</div>
+          <div class="bar-row">
+            <span class="bar-label">prompting</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100.0%"></div></div>
+            <span class="bar-value">8 <span>· 20%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">coding-assistants</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 87.5%"></div></div>
+            <span class="bar-value">7 <span>· 17.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">getting-started</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
+            <span class="bar-value">6 <span>· 15%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">integrations</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
+            <span class="bar-value">6 <span>· 15%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">program-feedback</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
+            <span class="bar-value">6 <span>· 15%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">access-and-seats</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 62.5%"></div></div>
+            <span class="bar-value">5 <span>· 12.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">data-and-compliance</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 62.5%"></div></div>
+            <span class="bar-value">5 <span>· 12.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">model-choice</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 37.5%"></div></div>
+            <span class="bar-value">3 <span>· 7.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">workflow-automation</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 37.5%"></div></div>
+            <span class="bar-value">3 <span>· 7.5%</span></span>
+          </div>
+        </div>
+
+        <div class="chart">
+          <div class="chart-title">Follow-up</div>
+          <div class="chart-note">Exactly one per question.</div>
+          <div class="bar-row">
+            <span class="bar-label">quick-answer</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100.0%"></div></div>
+            <span class="bar-value">13 <span>· 32.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">needs-escalation</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 76.9%"></div></div>
+            <span class="bar-value">10 <span>· 25%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">needs-guide</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 61.5%"></div></div>
+            <span class="bar-value">8 <span>· 20%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">program-change</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 30.8%"></div></div>
+            <span class="bar-value">4 <span>· 10%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">needs-training</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 23.1%"></div></div>
+            <span class="bar-value">3 <span>· 7.5%</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">no-action</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 15.4%"></div></div>
+            <span class="bar-value">2 <span>· 5%</span></span>
+          </div>
+        </div>
+
+        <p>
+          Claude also flagged the tags that were judgment calls, so a person could
+          check them before trusting the numbers:
+        </p>
+        <ul>
+          <li>All five data and compliance questions went to escalation instead of a quick answer, because they need Legal or Security, not enablement.</li>
+          <li>"Most of my team doesn't see how it applies to QA" was tagged needs-training, since no session covered it yet.</li>
+          <li>A request for a tool that tags survey comments was tagged quick-answer, because this tool already does that.</li>
+        </ul>
+
+        <div class="ws-heading">What a Team Learns</div>
+        <p>
+          A skim of 40 questions gives impressions. The tagged output gives a plan:
+        </p>
+        <ul>
+          <li><strong>Prompting is the top topic (20%).</strong> That is where the next workshop should go.</li>
+          <li><strong>A third of questions are quick answers.</strong> An FAQ would free up office-hours time.</li>
+          <li><strong>A quarter need escalation.</strong> Compliance questions need a clear owner outside enablement.</li>
+          <li><strong>Eight questions need a guide.</strong> That is a ready-made content backlog.</li>
+        </ul>
+        <p>
+          Claude handles the reading. Code handles the math. A person approves
+          anything that changes the rules.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
