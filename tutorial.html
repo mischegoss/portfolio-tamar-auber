@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Integration Map — Tamar Auber</title>
+    <title>The Integration Map | Tamar Auber</title>
     <meta
       name="description"
-      content="The Integration Map — integration tutorials by Tamar Auber."
+      content="The Integration Map, integration tutorials by Tamar Auber."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -500,7 +500,7 @@
 
     <nav class="topnav" aria-label="Site navigation">
       <a class="back-link" href="./index.html">← Portfolio</a>
-      <span class="nav-label">06 — Integration Tutorials</span>
+      <span class="nav-label">06: Integration Tutorials</span>
     </nav>
 
     <div class="page">
@@ -526,7 +526,7 @@
       <main id="main">
 
         <header class="page-header">
-          <span class="page-eyebrow">Technical Writing Portfolio — Tamar Auber</span>
+          <span class="page-eyebrow">Technical Writing Portfolio: Tamar Auber</span>
           <h1>The Integration Map</h1>
           <p>Two samples from a master playbook: a high-level "big picture" intro for new developers and a step-by-step setup guide with a troubleshooting section organized by cause.</p>
         </header>
@@ -538,7 +538,7 @@
         <!-- THE OVERVIEW -->
         <section class="sample" id="overview">
           <span class="sample-label">The Overview</span>
-          <h2>ARIA Integration — System Overview</h2>
+          <h2>ARIA Integration: System Overview</h2>
           <p class="sample-meta">Helping new developers understand the "why" and "how" of the system before they start building.</p>
 
           <div class="doc">
@@ -548,20 +548,20 @@
               <div class="doc-meta-item">Doc type: <span>Conceptual overview</span></div>
             </div>
 
-            <p><strong>Learning objective:</strong> Understand how ARIA connects a chat interface to a workflow automation platform — so users can trigger backend processes through conversation and get results without leaving their chat window.</p>
+            <p><strong>Learning objective:</strong> Understand how ARIA connects a chat interface to a workflow automation platform, so users can trigger backend processes through conversation and get results without leaving their chat window.</p>
 
             <h4>Helpful background</h4>
             <p>You don't need these to build or understand the integration, but familiarity with them helps:</p>
             <ul class="prereq-list">
-              <li><strong>APIs</strong> — Systems exchange data through structured requests and responses</li>
-              <li><strong>Webhooks</strong> — Event-driven HTTP requests that push data between systems</li>
-              <li><strong>JSON</strong> — Structured data format for API communication</li>
-              <li><strong>Parameters</strong> — Discrete pieces of information collected from users (username, ticket number, etc.)</li>
+              <li><strong>APIs</strong>: Systems exchange data through structured requests and responses</li>
+              <li><strong>Webhooks</strong>: Event-driven HTTP requests that push data between systems</li>
+              <li><strong>JSON</strong>: Structured data format for API communication</li>
+              <li><strong>Parameters</strong>: Discrete pieces of information collected from users (username, ticket number, etc.)</li>
             </ul>
-            <p>Technical implementation details — including specific field names, values, and step-by-step configuration instructions — are covered in subsequent sections.</p>
+            <p>Technical implementation details, including specific field names, values, and step-by-step configuration instructions, are covered in subsequent sections.</p>
 
             <h3 id="overview-what">What This Integration Accomplishes</h3>
-            <p>ARIA connects HelixBot (a conversational AI platform) to FlowEngine (a workflow automation platform). A user types a request in chat, HelixBot collects what it needs, and FlowEngine runs the workflow — all without the user touching another system.</p>
+            <p>ARIA connects HelixBot (a conversational AI platform) to FlowEngine (a workflow automation platform). A user types a request in chat, HelixBot collects what it needs, and FlowEngine runs the workflow, all without the user touching another system.</p>
 
             <div class="callout callout-note">
               <p><em class="callout-icon" aria-hidden="true">ℹ</em><strong>Key capability:</strong> Users interact with enterprise systems and workflows using natural language in HelixBot, without leaving the chat window.</p>
@@ -570,7 +570,7 @@
             <h3 id="overview-how">How HelixBot and FlowEngine Work Together</h3>
             <p><strong>HelixBot</strong> is the front end. It interprets what the user is asking, asks any follow-up questions, and packages the user's input into a structured request.</p>
             <p><strong>FlowEngine</strong> is the back end. It receives that request, runs the workflow, and sends the result back to HelixBot to display in chat.</p>
-            <p>The two systems talk to each other via webhook. HelixBot sends a JSON payload to FlowEngine's API, holds the conversation open, and displays whatever FlowEngine returns. The user sees only the result — the plumbing is invisible.</p>
+            <p>The two systems talk to each other via webhook. HelixBot sends a JSON payload to FlowEngine's API, holds the conversation open, and displays whatever FlowEngine returns. The user sees only the result. The plumbing is invisible.</p>
 
             <h3 id="overview-flow">The Complete Flow</h3>
             <p>Here's what happens when a user types <em>"I need to reset my password"</em>:</p>
@@ -631,7 +631,7 @@
             <p><strong>In this version:</strong> Clone and customize the pre-built templates for each new use case. Each intent in HelixBot corresponds to a workflow in FlowEngine. Most implementations take 30–60 minutes per workflow, and the consistent template structure ensures every integration behaves the same way.</p>
 
             <div class="callout callout-note">
-              <p><em class="callout-icon" aria-hidden="true">→</em><strong>Next:</strong> Gather What You Need — Collect all credentials, API tokens, and endpoints before beginning configuration.</p>
+              <p><em class="callout-icon" aria-hidden="true">→</em><strong>Next:</strong> Gather What You Need. Collect all credentials, API tokens, and endpoints before beginning configuration.</p>
             </div>
 
           </div>
@@ -650,7 +650,7 @@
               <div class="doc-meta-item">Estimated time: <span>15–20 minutes</span></div>
             </div>
 
-            <p>At this point, HelixBot can send requests to the ITSM Platform. This guide sets up the other direction — so the ITSM Platform can send data back to HelixBot. You'll work entirely inside the ITSM Platform interface.</p>
+            <p>At this point, HelixBot can send requests to the ITSM Platform. This guide sets up the other direction, so the ITSM Platform can send data back to HelixBot. You'll work entirely inside the ITSM Platform interface.</p>
 
             <h4>Prerequisites</h4>
             <ul class="prereq-list">
@@ -663,7 +663,7 @@
             <h3 id="itsm-s1">Step 1: Log In to the ITSM Platform</h3>
 
             <div class="callout callout-warn">
-              <p><em class="callout-icon" aria-hidden="true">⚠</em><strong>Important:</strong> All steps below happen in the ITSM Platform — not in HelixBot.</p>
+              <p><em class="callout-icon" aria-hidden="true">⚠</em><strong>Important:</strong> All steps below happen in the ITSM Platform, not in HelixBot.</p>
             </div>
 
             <ol class="steps">
@@ -727,7 +727,7 @@
             <h3 id="itsm-trouble">Troubleshooting</h3>
 
             <div class="trouble-item">
-              <div class="trouble-cause">Connection test fails — Missing roles <span class="cause-tag">Cause: integration user missing required roles</span></div>
+              <div class="trouble-cause">Connection test fails: Missing roles <span class="cause-tag">Cause: integration user missing required roles</span></div>
               <div class="trouble-body">
                 <ul>
                   <li>Verify all three Helix roles (<code>helix_agent</code>, <code>helix_admin</code>, and <code>helix_integration</code>) are assigned to the integration user.</li>
@@ -738,7 +738,7 @@
             </div>
 
             <div class="trouble-item">
-              <div class="trouble-cause">Connection test fails — Authentication error <span class="cause-tag">Cause: incorrect username or password</span></div>
+              <div class="trouble-cause">Connection test fails: Authentication error <span class="cause-tag">Cause: incorrect username or password</span></div>
               <div class="trouble-body">
                 <ul>
                   <li>Verify the username is exactly: <code>helix.integration</code></li>
@@ -749,7 +749,7 @@
             </div>
 
             <div class="trouble-item">
-              <div class="trouble-cause">Connection test fails — URL error <span class="cause-tag">Cause: missing trailing slash</span></div>
+              <div class="trouble-cause">Connection test fails: URL error <span class="cause-tag">Cause: missing trailing slash</span></div>
               <div class="trouble-body">
                 <p>A missing trailing slash is the most common cause of connection failure.</p>
                 <ul>
@@ -761,7 +761,7 @@
             </div>
 
             <div class="trouble-item">
-              <div class="trouble-cause">Connection test fails — Network error <span class="cause-tag">Cause: firewall or network configuration</span></div>
+              <div class="trouble-cause">Connection test fails: Network error <span class="cause-tag">Cause: firewall or network configuration</span></div>
               <div class="trouble-body">
                 <ul>
                   <li>Verify the ITSM Platform instance can reach external URLs.</li>
@@ -804,7 +804,7 @@
             </div>
 
             <div class="callout callout-note">
-              <p><em class="callout-icon" aria-hidden="true">→</em><strong>Next:</strong> Provision Users from the ITSM Platform — Import your user base into HelixBot.</p>
+              <p><em class="callout-icon" aria-hidden="true">→</em><strong>Next:</strong> Provision Users from the ITSM Platform. Import your user base into HelixBot.</p>
             </div>
 
           </div>

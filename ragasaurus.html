@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ragasaurus — Tamar Auber</title>
+    <title>Ragasaurus | Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
@@ -419,11 +419,9 @@
 <main>
 
     <div class="hero">
-      <div class="winner-badge">
-        🏆 Winner — Best Crawler Agent · 100 Agents Hackathon 2025
-      </div>
+      <div class="winner-badge">🏆 Winner, Best Crawler Agent · 100 Agents Hackathon 2025</div>
       <div class="hero-tag">
-        Agentic AI · RAG Architecture · KaibanJS · Docusaurus
+        Agentic AI · RAG Architecture · Docusaurus
       </div>
       <h1>Ragasaurus<br /><span>AI Documentation Intelligence</span></h1>
       <div class="meta-row">
@@ -434,7 +432,7 @@
         <div class="meta-item">
           <span class="meta-label">Stack</span>
           <span class="meta-value"
-            >KaibanJS · Google Gemini · Tavily · GitHub API</span
+            >Google Gemini · Tavily · GitHub API</span
           >
         </div>
         <div class="meta-item">
@@ -448,12 +446,12 @@
 
     <div class="stat-bar">
       <div class="stat-cell">
-        <div class="stat-number">30→81</div>
-        <div class="stat-label">RAG compatibility score</div>
+        <div class="stat-number">4</div>
+        <div class="stat-label">AI agents</div>
       </div>
       <div class="stat-cell">
         <div class="stat-number">361</div>
-        <div class="stat-label">Total improvements made</div>
+        <div class="stat-label">Improvements suggested</div>
       </div>
       <div class="stat-cell">
         <div class="stat-number">56</div>
@@ -471,97 +469,42 @@
     <div class="white-section">
       <div class="white-inner">
         <h2 class="ws-heading">The Problem</h2>
-        <p>
-          Most documentation is written for people, not for AI. Technical
-          writers build Docusaurus sites full of institutional knowledge, but
-          AI search layered on top returns unreliable results. The content
-          reads well but is poorly structured for RAG
-          (retrieval-augmented generation), where an AI pulls passages from
-          the docs before it answers.
-        </p>
-        <p>
-          AI search is only as good as the content it retrieves. Ragasaurus
-          was built around one question:
-          <strong
-            >what if AI could make documentation AI-friendly, without taking
-            humans out of the loop?</strong
-          >
-        </p>
+        <p>Most docs are written for people, not for AI. They can read well and still be hard for AI search to use, so people get answers they can’t rely on. Many AI search tools use RAG (retrieval-augmented generation): they retrieve passages from the docs, then use them to write an answer.</p>
+        <p>The answers are only as good as the content they retrieve. So I built Ragasaurus around one question: <strong>what if AI could make docs AI-friendly, and keep people in charge?</strong></p>
 
         <h2 class="ws-heading">The Architecture</h2>
-        <p>
-          Ragasaurus uses a four-agent orchestration system built with KaibanJS,
-          where each agent focuses on a specific transformation. Agents operate
-          in sequence, with each one building on the last — 56 inter-agent
-          handoffs to optimize 14 complex markdown files in a single test run.
-        </p>
+        <p>Ragasaurus has four agents that run in sequence. Each one does one job, then hands its work to the next. In one test run, they made 56 handoffs to improve 14 complex markdown files.</p>
 
         <div class="agent-grid">
           <div class="agent-card">
             <div class="agent-num">Agent 01</div>
             <div class="agent-name">SEO Metadata Generator</div>
-            <div class="agent-desc">
-              Surfaces key entities and summaries to improve discoverability and
-              retrieval accuracy.
-            </div>
+            <div class="agent-desc">Adds keywords and descriptions to each page’s metadata, so search can find the right page.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 02</div>
             <div class="agent-name">Topic Taxonomy Agent</div>
-            <div class="agent-desc">
-              Builds hierarchical topic structure so content is consistently
-              categorized across the knowledge base.
-            </div>
+            <div class="agent-desc">Builds a topic hierarchy, so content is categorized the same way across the docs.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 03</div>
             <div class="agent-name">Document Chunking Optimizer</div>
-            <div class="agent-desc">
-              Restructures content into chunks that perform better in vector
-              retrieval — the direct driver of RAG quality.
-            </div>
+            <div class="agent-desc">Restructures pages so they split into clear, self-contained chunks. RAG retrieves chunks, so this affects answer quality directly.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 04</div>
             <div class="agent-name">Content Research Agent</div>
-            <div class="agent-desc">
-              Validates and enhances content with real-time sources via Tavily,
-              ensuring accuracy before any change is proposed.
-            </div>
+            <div class="agent-desc">Checks content against current web sources with Tavily and reports what may be outdated or missing.</div>
           </div>
         </div>
 
         <h2 class="ws-heading">The Result</h2>
 
-        <div class="score-row">
-          <div class="score-block">
-            <div class="score-num">30/100</div>
-            <div class="score-lbl">Before</div>
-          </div>
-          <div class="score-arrow">→</div>
-          <div class="score-block after">
-            <div class="score-num">81/100</div>
-            <div class="score-lbl">After</div>
-          </div>
-          <div class="score-delta">+170% RAG compatibility</div>
-        </div>
-        <p>
-          This is a prototype result from one hackathon test run on 14 markdown
-          files, not a production deployment.
-        </p>
+        <p>In one hackathon test run, all 14 markdown files made it through all four agents, which suggested 361 improvements. Ragasaurus is a prototype, not a production deployment.</p>
 
         <h2 class="ws-heading">Human in the Loop</h2>
-        <p>
-          A great idea fails if humans don't trust the output. Every change
-          Ragasaurus proposes flows through a GitHub PR with confidence scores,
-          source links, and decision checkpoints. No file is modified without
-          human sign-off. The transparency layer shows exactly what each agent
-          changed and why — so writers can approve, reject, or learn from every
-          suggestion.
-        </p>
-        <p>
-          AI does the heavy lifting, and people keep the final say.
-        </p>
+        <p>People won’t use a tool they don’t trust. Every change Ragasaurus suggests goes into a GitHub pull request with a confidence score, links to sources, and places for a person to decide. Nothing is merged until a person approves it. Writers can see what each agent changed and why, so they can approve it, reject it, or learn from it.</p>
+        <p>AI does the heavy lifting. People have the final say.</p>
 
         <div class="launch-row">
           <a

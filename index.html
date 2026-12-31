@@ -3,20 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Enablement Portfolio — Tamar Auber</title>
-    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
+    <title>Tamar Auber | Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mischegoss.github.io/portfolio-tamar-auber/" />
-    <meta property="og:title" content="Tamar Auber | AI Enablement Portfolio" />
-    <meta property="og:description" content="I help teams adopt AI in ways that hold up: governed agents, training that changes how people work, and content design and documentation that both people and models can use." />
-    <meta property="og:image" content="https://mischegoss.github.io/portfolio-tamar-auber/images/og-image.png" />
+    <meta property="og:title" content="Tamar Auber | Portfolio" />
+    <meta
+      property="og:description"
+      content="I make complex technology approachable. I write clear docs, build AI tools that solve real problems, and teach teams how to use them."
+    />
+    <meta
+      property="og:image"
+      content="https://mischegoss.github.io/portfolio-tamar-auber/images/og-image.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tamar Auber, AI Enablement Portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
-      content="Tamar Auber helps teams adopt AI in ways that hold up: governed agents, training that changes how people work, and content design and documentation that both people and models can use."
+      content="I make complex technology approachable. I write clear docs, build AI tools that solve real problems, and teach teams how to use them."
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
@@ -36,10 +46,6 @@
         --surface: #0f1628;
         --rule: rgba(255, 255, 255, 0.08);
         --blue: #6b9fff;
-        --green: #4ecfa0;
-        --amber: #ffb347;
-        --purple: #a678ff;
-        --teal: #4fd1e0;
         --muted: rgba(255, 255, 255, 0.55);
       }
 
@@ -236,41 +242,6 @@
         margin-bottom: 1.25rem;
       }
 
-      .look-for-label {
-        font-size: 0.875rem;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.65);
-        font-weight: 600;
-        margin-bottom: 0.6rem;
-      }
-
-      .look-for {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-        margin-bottom: 1.75rem;
-      }
-
-      .look-for li {
-        font-size: 1rem;
-        line-height: 1.5;
-        color: rgba(255, 255, 255, 0.8);
-        padding-left: 1.1rem;
-        position: relative;
-      }
-
-      .look-for li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.55em;
-        width: 6px;
-        height: 6px;
-        background: var(--blue);
-      }
-
       .featured-actions {
         display: flex;
         flex-wrap: wrap;
@@ -284,56 +255,11 @@
         color: rgba(255, 255, 255, 0.65);
       }
 
-      /* ---------- Principles ---------- */
-      .principles {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1px;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .principle {
-        background: var(--surface);
-        padding: 1.5rem 1.35rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .principle-text {
-        font-family: 'Barlow Condensed', sans-serif;
-        font-size: 1.2rem;
-        font-weight: 600;
-        line-height: 1.25;
-        color: #fff;
-        flex: 1;
-      }
-
-      .principle-source {
-        font-size: 0.875rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.65);
-      }
-
-      .principle-source a {
-        color: var(--blue);
-        text-decoration: underline;
-      }
-
-      .principle-source a:hover {
-        text-decoration: underline;
-      }
-
       /* ---------- Cards ---------- */
       .grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
-      }
-
-      .grid.two {
-        grid-template-columns: repeat(2, 1fr);
       }
 
       .card {
@@ -368,10 +294,6 @@
         width: 64px;
         height: 64px;
         opacity: 0.55;
-      }
-
-      .grid.two .card-thumb {
-        aspect-ratio: 3/1;
       }
 
       .card-body {
@@ -428,18 +350,12 @@
         width: 14px;
         height: 14px;
       }
-
-      .accent-green { --accent: var(--green); }
-      .accent-amber { --accent: var(--amber); }
-      .accent-purple { --accent: var(--purple); }
-      .accent-teal { --accent: var(--teal); }
-      .accent-blue { --accent: var(--blue); }
-
-      .thumb-packet { background: linear-gradient(135deg, #04262b 0%, #074652 50%, #0b6f7e 100%); }
-      .thumb-automation { background: linear-gradient(135deg, #0a2a1a 0%, #0d4a2a 50%, #126e3a 100%); }
-      .thumb-lab { background: linear-gradient(135deg, #2a1a00 0%, #4a3000 50%, #7a5200 100%); }
-      .thumb-casestudy { background: linear-gradient(135deg, #0c2a4a 0%, #0d3d6e 50%, #1a5fa8 100%); }
-      .thumb-agents { background: linear-gradient(135deg, #160a2e 0%, #2d1555 50%, #4e2a8f 100%); }
+      .accent-blue {
+        --accent: var(--blue);
+      }
+      .thumb-casestudy {
+        background: linear-gradient(135deg, #0c2a4a 0%, #0d3d6e 50%, #1a5fa8 100%);
+      }
 
       /* ---------- More writing + footer ---------- */
       .more {
@@ -474,7 +390,7 @@
         align-items: center;
       }
 
-      .contact-links a[href^="mailto"] {
+      .contact-links a[href^='mailto'] {
         text-transform: none;
         letter-spacing: 0.02em;
       }
@@ -487,9 +403,6 @@
       /* ---------- Responsive ---------- */
       @media (max-width: 1024px) {
         .grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .principles {
           grid-template-columns: repeat(2, 1fr);
         }
         .featured {
@@ -512,9 +425,7 @@
         section {
           padding-top: 2.25rem;
         }
-        .grid,
-        .grid.two,
-        .principles {
+        .grid {
           grid-template-columns: 1fr;
         }
         .featured-body {
@@ -529,302 +440,573 @@
           letter-spacing: 0.08em;
         }
       }
-    
-  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
-</style>
+
+      a:focus-visible,
+      button:focus-visible,
+      video:focus-visible,
+      summary:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid #3f7df0;
+        outline-offset: 3px;
+      }
+
+      .intro {
+        max-width: 700px;
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .approach p,
+      .approach li {
+        max-width: 700px;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .approach ol {
+        margin: 1rem 0;
+        padding-left: 1.6rem;
+      }
+      .approach li {
+        padding-left: 0.4rem;
+        margin-bottom: 0.5rem;
+      }
+      .approach li::marker {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .approach strong {
+        font-weight: 600;
+        color: #fff;
+      }
+      .featured {
+        margin-bottom: 1.5rem;
+        align-items: stretch;
+      }
+      .featured-body {
+        justify-content: center;
+      }
+      .featured-actions {
+        margin-top: 0;
+      }
+      .featured-desc {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .grid.work {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .work .card-thumb {
+        aspect-ratio: 5/2;
+      }
+      .work .card-desc {
+        color: rgba(255, 255, 255, 0.75);
+      }
+      @media (max-width: 1100px) {
+        .grid.work {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .grid.work {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
-      <p class="eyebrow">AI Enablement Portfolio</p>
+      <p class="eyebrow">Portfolio</p>
       <h1>Tamar Auber</h1>
-      <p class="headline">AI Enablement Lead | Learning Experience Designer | Technical Writing | AI Builder | Hackathoner</p>
-      <p class="intro">
-        I help teams adopt AI in ways that hold up: governed agents, training
-        that changes how people work, and content design and documentation
-        that both people and models can use.
+      <p class="headline">
+        AI Enablement | Learning Experience Designer | Technical Writing | AI Builder | Hackathoner
       </p>
+      <p class="intro">
+        I make complex technology approachable. I write clear docs, build AI tools that solve real
+        problems, and teach teams how to use them.
+      </p>
+      <p class="intro">
+        I started as a news editor before learning to code and teaching it. From there, I built docs
+        and training at Grafana Labs, Google, and Resolve Systems, where I also built AI support
+        assistants. Now, I help teams put AI to work usefully, safely, and for the long haul.
+      </p>
+      <p class="intro">I stay curious, and I like sharing what I learn.</p>
       <div class="header-actions">
         <a class="button" href="./exhale.html">
           See the featured project
-          <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 13 13"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1 12L12 1M12 1H5M12 1V8"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
         </a>
         <div class="contact-links">
           <a href="mailto:mischegoss@gmail.com">mischegoss@gmail.com</a>
-          <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener"
+            >LinkedIn ↗</a
+          >
           <a href="https://github.com/mischegoss" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- Featured: Exhale -->
-      <section aria-labelledby="featured-label">
-        <h2 class="section-label" id="featured-label">Featured · Agentic AI</h2>
+      <section class="approach" aria-labelledby="ap">
+        <h2 class="section-label" id="ap">How I approach content design and AI</h2>
+        <p>Whether I’m writing a help page or building an AI assistant, I work the same way:</p>
+        <ol>
+          <li>
+            <strong>Start with the problem.</strong> I find out what people are trying to do and
+            where they get stuck.
+          </li>
+          <li>
+            <strong>Keep it simple.</strong> I use plain language and build only what’s needed.
+          </li>
+          <li><strong>Test it.</strong> I check that it’s accurate, safe, and easy to use.</li>
+          <li><strong>Iterate.</strong> I use feedback to fix what isn’t working.</li>
+        </ol>
+        <p>AI handles the repetitive work. People make the decisions that matter.</p>
+      </section>
+      <section aria-labelledby="wk">
+        <h2 class="section-label" id="wk">My work</h2>
         <article class="featured">
           <div class="featured-media">
-            <video controls muted playsinline preload="metadata" poster="./images/exhale-demo-poster.jpg" width="960" height="600" aria-label="Silent recording of the Monday at Exhale demo: three lanes of agent work, a policy refusal, and a named approver">
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              poster="./images/exhale-demo-poster.jpg"
+              width="960"
+              height="600"
+              aria-label="Silent recording of the Monday at Exhale demo: three lanes of agent work, a policy refusal, and a named approver"
+            >
               <source src="./images/exhale-demo.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="featured-body">
-            <div class="tag">Agentic AI · Governance · Evals</div>
+            <div class="tag">Featured project</div>
             <h3 class="featured-title">
               Monday at Exhale<br /><span>Governed agents, named approvers</span>
             </h3>
             <p class="featured-desc">
-              A fictional three-person company run by AI agents. The agents do
-              the routine work. People approve what matters, and every decision
-              is logged.
+              A fictional three-person company run by AI agents. The agents do the routine work.
+              People approve what matters, and every decision is logged.
             </p>
-            <div class="look-for-label">What to look for</div>
-            <ul class="look-for">
-              <li>A policy guard checks every tool call, and only the named approver can approve the exact version they saw. An engineer can't approve a refund.</li>
-              <li>Known personal data never reaches a model. Redaction is enforced at the model gateway, not left to the prompt.</li>
-              <li>Risk tier caps each agent's autonomy, and approval history decides when it can earn more.</li>
-              <li>Every pull request runs evals: 25 red-team attacks and a judge calibrated on planted defects.</li>
-            </ul>
+
             <div class="featured-actions">
               <a class="button" href="./exhale.html">
                 Read the project
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </a>
-              <a class="button ghost" href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">
+              <a
+                class="button ghost"
+                href="https://mischegoss.github.io/exhale-agents/?tour"
+                target="_blank"
+                rel="noopener"
+              >
                 Try the live demo
-                <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 13 13"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1 12L12 1M12 1H5M12 1V8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </a>
             </div>
-            <p class="featured-note">The demo runs in your browser. No sign-up or API key needed.</p>
+            <p class="featured-note">
+              The demo runs in your browser. No sign-up or API key needed.
+            </p>
           </div>
         </article>
-      </section>
-
-      <!-- Content design -->
-      <section id="content-design" aria-labelledby="content-design-label">
-        <h2 class="section-label" id="content-design-label">Content Design</h2>
-        <div class="grid two">
-          <a class="card accent-blue" href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html#mockups">
+        <div class="grid work" id="content-design">
+          <a
+            class="card accent-blue"
+            href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html#mockups"
+          >
             <div class="card-thumb thumb-casestudy">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="12" width="44" height="30" rx="4" stroke="white" stroke-width="2" /><path d="M20 42v10l10-10" stroke="white" stroke-width="2" stroke-linejoin="round" /><path d="M19 22h26M19 31h16" stroke="white" stroke-width="2" stroke-linecap="round" />
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect x="10" y="12" width="44" height="30" rx="4" stroke="white" stroke-width="2" />
+                <path d="M20 42v10l10-10" stroke="white" stroke-width="2" stroke-linejoin="round" />
+                <path
+                  d="M19 22h26M19 31h16"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
               </svg>
             </div>
             <div class="card-body">
-              <div class="tag">Mockups · AI Voice</div>
+              <div class="tag">Content design</div>
               <h3 class="card-title">RANI: how an AI assistant should talk</h3>
               <p class="card-desc">
-                Six moments from a docs assistant, from the product and version check to an expanded answer and a gap in the docs.
+                Six moments from a docs assistant, including what it says when it doesn’t have the
+                answer.
               </p>
               <div class="card-cta">
                 View Mockups
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
-            </div>
-          </a>
-          <a class="card accent-blue" href="./docs-site.html">
+            </div> </a
+          ><a
+            class="card accent-blue"
+            href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html"
+          >
             <div class="card-thumb thumb-casestudy">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="12" width="48" height="40" rx="3" stroke="white" stroke-width="2" /><path d="M8 22h48M22 22v30" stroke="white" stroke-width="2" /><path d="M29 31h20M29 38h20M29 45h12" stroke="white" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="tag">Mockups · Docusaurus</div>
-              <h3 class="card-title">A documentation site built around the task</h3>
-              <p class="card-desc">
-                Mockups of the docs and help sites I built at Resolve, with notes on what the content does.
-              </p>
-              <div class="card-cta">
-                View Mockups
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Principles -->
-      <section aria-labelledby="principles-label">
-        <h2 class="section-label" id="principles-label">How I approach AI enablement</h2>
-        <div class="principles">
-          <div class="principle">
-            <p class="principle-text">Autonomy is earned one risk tier at a time.</p>
-            <p class="principle-source">Shown in <a href="./exhale.html">Exhale</a></p>
-          </div>
-          <div class="principle">
-            <p class="principle-text">Measure time given back, after review time, not just usage.</p>
-            <p class="principle-source">Shown in <a href="./exhale.html">Exhale</a></p>
-          </div>
-          <div class="principle">
-            <p class="principle-text">Each audience gets the version of the story it needs to act on.</p>
-            <p class="principle-source">Shown in the <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/prompt.html">prompt packet</a></p>
-          </div>
-          <div class="principle">
-            <p class="principle-text">The barrier to adoption is usually confidence, not technical knowledge.</p>
-            <p class="principle-source">Shown in the <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/automation.html">automation module</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Enablement & training -->
-      <section aria-labelledby="enablement-label">
-        <h2 class="section-label" id="enablement-label">Enablement &amp; Training</h2>
-        <div class="grid">
-          <a class="card accent-teal" href="https://mischegoss.github.io/portfolio-instructional-design/pages/prompt.html">
-            <div class="card-thumb thumb-packet">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="10" width="30" height="38" rx="2" stroke="white" stroke-width="2" />
-                <rect x="17" y="16" width="30" height="38" rx="2" stroke="white" stroke-width="2" fill="#074652" />
-                <rect x="26" y="22" width="30" height="38" rx="2" stroke="white" stroke-width="2" fill="#0b6f7e" />
-                <path d="M32 32h18M32 38h14M32 44h18" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="tag">Enablement Packet · Model Migration</div>
-              <h3 class="card-title">Retraining a team after an LLM migration</h3>
-              <p class="card-desc">
-                A model migration made intent prediction fail silently. For a
-                30-minute training, I wrote for three audiences: a leadership
-                email, a manager brief and a field guide for engineers.
-              </p>
-              <div class="card-cta">
-                View Packet
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </div>
-            </div>
-          </a>
-
-          <a class="card accent-green" href="https://mischegoss.github.io/portfolio-instructional-design/pages/automation.html">
-            <div class="card-thumb thumb-automation">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M32 8 L56 20 L56 44 L32 56 L8 44 L8 20 Z" stroke="white" stroke-width="2" />
-                <path d="M32 8 L32 56M8 20 L56 20M8 44 L56 44" stroke="white" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
-                <circle cx="32" cy="32" r="6" stroke="white" stroke-width="2" />
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="tag">eLearning Module · Change Enablement</div>
-              <h3 class="card-title">Identify automation opportunities</h3>
-              <p class="card-desc">
-                The entry module for an automation program, designed around
-                organizational confidence, with an AI assistant embedded in the
-                module.
-              </p>
-              <div class="card-cta">
-                View Module
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </div>
-            </div>
-          </a>
-
-          <a class="card accent-amber" href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlelab.html">
-            <div class="card-thumb thumb-lab">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="14" width="44" height="36" rx="3" stroke="white" stroke-width="2" />
-                <path d="M10 22h44" stroke="white" stroke-width="1.5" />
-                <rect x="17" y="30" width="12" height="12" rx="1" stroke="white" stroke-width="1.5" />
-                <path d="M35 30h12M35 36h8M35 42h10" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="tag">Hands-On Lab · Google Cloud</div>
-              <h3 class="card-title">Model dimensions and measures using LookML</h3>
-              <p class="card-desc">
-                A timed, auto-graded lab in the Google Cloud Data Analytics
-                Certificate on Coursera.
-              </p>
-              <div class="card-cta">
-                View Lab
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- AI systems -->
-      <section aria-labelledby="systems-label">
-        <h2 class="section-label" id="systems-label">AI Systems</h2>
-        <div class="grid">
-          <a class="card accent-blue" href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">
-            <div class="card-thumb thumb-casestudy">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <rect x="8" y="12" width="32" height="24" rx="4" stroke="white" stroke-width="2" />
-                <path d="M14 36 L10 44 L22 38" stroke="white" stroke-width="2" stroke-linejoin="round" />
+                <path
+                  d="M14 36 L10 44 L22 38"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
                 <rect x="28" y="24" width="28" height="20" rx="4" stroke="white" stroke-width="2" />
                 <circle cx="38" cy="34" r="2" fill="white" />
                 <circle cx="45" cy="34" r="2" fill="white" />
               </svg>
             </div>
             <div class="card-body">
-              <div class="tag">Case Study · RAG Architecture</div>
+              <div class="tag">AI assistant</div>
               <h3 class="card-title">Building a documentation chatbot that actually works</h3>
               <p class="card-desc">
-                I replaced a vendor chatbot with RAG bots grounded in versioned
-                docs. Support escalations fell 30% across four product lines.
+                I replaced a vendor chatbot with ones that answer from the docs. Support escalations
+                fell 30%.
               </p>
               <div class="card-cta">
                 Read Case Study
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
+            </div> </a
+          ><a class="card accent-blue" href="./docs-site.html">
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect x="8" y="12" width="48" height="40" rx="3" stroke="white" stroke-width="2" />
+                <path d="M8 22h48M22 22v30" stroke="white" stroke-width="2" />
+                <path
+                  d="M29 31h20M29 38h20M29 45h12"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
             </div>
-          </a>
-
-          <a class="card accent-purple" href="./ragasaurus.html">
-            <div class="card-thumb thumb-agents">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="card-body">
+              <div class="tag">Content design</div>
+              <h3 class="card-title">A documentation site built around the task</h3>
+              <p class="card-desc">The docs and help sites I built at Resolve.</p>
+              <div class="card-cta">
+                View Mockups
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div> </a
+          ><a class="card accent-blue" href="./ragasaurus.html">
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <circle cx="16" cy="16" r="6" stroke="white" stroke-width="2" />
                 <circle cx="48" cy="16" r="6" stroke="white" stroke-width="2" />
                 <circle cx="16" cy="48" r="6" stroke="white" stroke-width="2" />
                 <circle cx="48" cy="48" r="6" stroke="white" stroke-width="2" />
-                <path d="M22 16h20M48 22v20M42 48H22M16 42V22" stroke="white" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path
+                  d="M22 16h20M48 22v20M42 48H22M16 42V22"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-dasharray="3 3"
+                />
                 <rect x="26" y="26" width="12" height="12" rx="1" stroke="white" stroke-width="2" />
               </svg>
             </div>
             <div class="card-body">
-              <div class="tag">Agentic AI · Hackathon Winner</div>
+              <div class="tag">Hackathon winner</div>
               <h3 class="card-title">Ragasaurus: four agents that make docs AI-ready</h3>
               <p class="card-desc">
-                A Docusaurus plugin that improves docs for retrieval. Every change
-                arrives as a pull request a person approves. Best Crawler Agent,
-                100 Agents Hackathon.
+                AI agents improve the docs, and a person approves every change.
               </p>
               <div class="card-cta">
                 View Project
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
+            </div> </a
+          ><a
+            class="card accent-blue"
+            href="https://mischegoss.github.io/portfolio-instructional-design/pages/prompt.html"
+          >
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect x="8" y="10" width="30" height="38" rx="2" stroke="white" stroke-width="2" />
+                <rect
+                  x="17"
+                  y="16"
+                  width="30"
+                  height="38"
+                  rx="2"
+                  stroke="white"
+                  stroke-width="2"
+                  fill="#0d3d6e"
+                />
+                <rect
+                  x="26"
+                  y="22"
+                  width="30"
+                  height="38"
+                  rx="2"
+                  stroke="white"
+                  stroke-width="2"
+                  fill="#1a5fa8"
+                />
+                <path
+                  d="M32 32h18M32 38h14M32 44h18"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
             </div>
-          </a>
-          <a class="card accent-teal" href="./enablement-tagger.html">
-            <div class="card-thumb thumb-packet">
-              <svg aria-hidden="true" class="thumb-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="card-body">
+              <div class="tag">Training</div>
+              <h3 class="card-title">Retraining a team after an LLM migration</h3>
+              <p class="card-desc">One change, explained for leaders, managers, and engineers.</p>
+              <div class="card-cta">
+                View Packet
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div> </a
+          ><a class="card accent-blue" href="./enablement-tagger.html">
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <rect x="10" y="12" width="44" height="40" rx="3" stroke="white" stroke-width="2" />
-                <path d="M18 42V34M26 42V26M34 42V30M42 42V20" stroke="white" stroke-width="3" stroke-linecap="round" />
+                <path
+                  d="M18 42V34M26 42V26M34 42V30M42 42V20"
+                  stroke="white"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
                 <path d="M16 46h32" stroke="white" stroke-width="1.5" />
               </svg>
             </div>
             <div class="card-body">
-              <div class="tag">MCP Server · AI Governance</div>
+              <div class="tag">AI tool</div>
               <h3 class="card-title">Enablement Tagger: feedback a team can count</h3>
-              <p class="card-desc">
-                An MCP server where Claude tags enablement feedback against a fixed
-                taxonomy and code does the counting. PII redaction, an audit log,
-                and a taxonomy only people can change.
-              </p>
+              <p class="card-desc">Claude sorts the feedback. Code does the counting.</p>
               <div class="card-cta">
                 View Project
-                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div> </a
+          ><a
+            class="card accent-blue"
+            href="https://mischegoss.github.io/portfolio-instructional-design/pages/automation.html"
+          >
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M32 8 L56 20 L56 44 L32 56 L8 44 L8 20 Z"
+                  stroke="white"
+                  stroke-width="2"
+                />
+                <path
+                  d="M32 8 L32 56M8 20 L56 20M8 44 L56 44"
+                  stroke="white"
+                  stroke-width="1"
+                  stroke-dasharray="3 3"
+                  opacity="0.5"
+                />
+                <circle cx="32" cy="32" r="6" stroke="white" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Training</div>
+              <h3 class="card-title">Identify automation opportunities</h3>
+              <p class="card-desc">A first course for people who are new to automation.</p>
+              <div class="card-cta">
+                View Module
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div> </a
+          ><a
+            class="card accent-blue"
+            href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlelab.html"
+          >
+            <div class="card-thumb thumb-casestudy">
+              <svg
+                aria-hidden="true"
+                class="thumb-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect x="10" y="14" width="44" height="36" rx="3" stroke="white" stroke-width="2" />
+                <path d="M10 22h44" stroke="white" stroke-width="1.5" />
+                <rect
+                  x="17"
+                  y="30"
+                  width="12"
+                  height="12"
+                  rx="1"
+                  stroke="white"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M35 30h12M35 36h8M35 42h10"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="tag">Training</div>
+              <h3 class="card-title">Model dimensions and measures using LookML</h3>
+              <p class="card-desc">
+                A hands-on lab in the Google Cloud Data Analytics Certificate.
+              </p>
+              <div class="card-cta">
+                View Lab
+                <svg aria-hidden="true" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M1 7h12M8 2l5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </div>
             </div>
           </a>
         </div>
       </section>
-
       <p class="more">
         More writing:
-        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/tutorial.html">Integration runbook</a>
+        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/tutorial.html"
+          >Integration runbook</a
+        >
         <span class="sep">·</span>
-        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlevideo.html">Explainer video script</a>
+        <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/googlevideo.html"
+          >Explainer video script</a
+        >
       </p>
     </main>
 
@@ -832,7 +1014,9 @@
       <p>Tamar Auber</p>
       <div class="contact-links">
         <a href="mailto:mischegoss@gmail.com">mischegoss@gmail.com</a>
-        <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/tamarauber/" target="_blank" rel="noopener"
+          >LinkedIn ↗</a
+        >
         <a href="https://github.com/mischegoss" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </footer>

@@ -18,11 +18,8 @@ The goal: plain, concise, user-friendly language that a busy reader can scan and
 4. **Default to short, declarative sentences.** One idea each. Break run-ons into
    two. Vary with an occasional longer sentence for rhythm, not by accident.
 5. **Front-load the point.** The subject and verb come early; qualifiers follow.
-6. **Keep em dashes to the sample's frequency.** The humanizer skill treats em
-   dashes as a strong AI tell and bans them by default — but a provided writing
-   sample overrides that rule. The LangChain sample uses them sparingly, so the
-   target is low frequency, not zero. Replace pile-ups with periods, colons,
-   commas, or parentheses; keep the occasional natural one.
+6. **Don't use em dashes.** Use a period, comma, colon, or parentheses instead.
+   This is Tamar's rule for every page, and it overrides any writing sample.
 
 ## Structure
 
@@ -31,7 +28,7 @@ The goal: plain, concise, user-friendly language that a busy reader can scan and
 8. **Lists for parallel items; prose for reasoning.** Don't force a narrative
    into bullets or a comparison into a paragraph.
 9. **Explain a term the first time it appears,** briefly, in context. Then use it
-   freely. ("RAG (retrieval-augmented generation) — retrieving answers from the
+   freely. ("RAG (retrieval-augmented generation), which means retrieving answers from the
    actual docs before generating a response.")
 10. **Let numbers stand alone.** A metric is more persuasive than an adjective.
     Keep every figure exact and consistent with the resume and LinkedIn.
@@ -40,14 +37,14 @@ The goal: plain, concise, user-friendly language that a busy reader can scan and
 
 Run the humanizer skill (Wikipedia "Signs of AI writing") over the prose,
 calibrated to a provided writing sample. The sample outranks the style rules
-above, including the em-dash rule:
+above, except the em dash rule:
 
 - [ ] No "not just X, but Y" / "it's not X, it's Y" constructions.
 - [ ] No rule-of-three padding ("tested, versioned, and continuously improved"
       is fine if all three are real; drop the third if it's filler).
-- [ ] Em dashes at roughly the sample's frequency (low here, not zero).
+- [ ] No em dashes.
 - [ ] No hype adjectives or "delve / seamless / robust / leverage / unlock."
 - [ ] No hedging throat-clearing ("It's worth noting that," "In today's world").
 - [ ] No symmetrical closing flourish ("and that's exactly where I work").
 - [ ] Active voice; a human subject does the verb.
-- [ ] Read it aloud — if you wouldn't say it to a colleague, rewrite it.
+- [ ] Read it aloud. If you wouldn't say it to a colleague, rewrite it.
