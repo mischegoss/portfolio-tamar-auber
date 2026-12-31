@@ -543,7 +543,7 @@
         <p>I wanted real numbers for a simple question: <strong>what are people stuck on, and what should the team do about it?</strong></p>
 
         <h2 class="ws-heading">What I Built</h2>
-        <p>Enablement Tagger is an MCP server, a small service that gives Claude tools it can use. I built it in Python, with five tools and 23 automated tests. Claude reads each piece of feedback and tags it from a fixed list. Python checks every tag, stores it, and does the counting.</p>
+        <p>Enablement Tagger is an MCP server, a small service that gives Claude tools it can use. I built it in Python, with five tools and 23 automated tests that cover its guardrails. Claude reads each piece of feedback and tags it against a fixed taxonomy, a set list of tags with definitions. Python checks every tag, stores it, and does the counting.</p>
         <p>Every item gets two kinds of tags:</p>
         <ul>
           <li><strong>Topics</strong> (one or more): prompting, coding assistants, getting started, integrations, data and compliance, and others.</li>
@@ -558,16 +558,16 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
 <span class="ok">✔</span> <span class="hl">enablement-tagger</span>    5 tools</div>
 
         <h2 class="ws-heading">Building In Governance</h2>
-        <p>Feedback can include personal details, and counts are useless if the tags keep changing. So I put the rules in the code. They hold even if Claude gets confused or a comment tries to trick it:</p>
+        <p>Feedback can include personal details, and counts are useless if the tags keep changing. So I enforce each control in code. It holds even if Claude gets confused or a comment tries to manipulate it:</p>
         <ul>
-          <li><strong>Remove personal details first.</strong> Only the feedback text is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before anything is saved.</li>
-          <li><strong>Keep a log.</strong> Every tool call is recorded, along with whether it worked. The log never copies the feedback itself.</li>
-          <li><strong>Let people own the tags.</strong> Claude can’t change the list. Only a person can add, rename, or remove a tag. When the list changes, anything that no longer fits goes back in the queue, so nothing drops out of the counts.</li>
-          <li><strong>Let code do the math.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn’t on the list and works out every total, so the numbers are exact and repeatable.</li>
+          <li><strong>Redact PII on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before storage. Names typed into a comment aren’t caught yet.</li>
+          <li><strong>Keep an audit log.</strong> Every tool call is recorded with its arguments and whether it worked. No tool takes comment text as an argument, so the log never copies the feedback itself.</li>
+          <li><strong>Let people own the taxonomy.</strong> The server gives Claude no tool to change it. A person edits the file to add, rename, or remove a tag. When the taxonomy changes, any item that no longer fits goes back in the queue, so nothing drops out of the counts.</li>
+          <li><strong>Let code do the math.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn’t in the taxonomy and calculates every total and percentage, so the counts are exact. The tagging is still a judgment, and it can vary from run to run.</li>
         </ul>
 
         <h2 class="ws-heading">The Result</h2>
-        <p>I asked Claude Code to import 40 sample office-hours questions and tag them all. It called the server five times. One call failed, Claude recovered on its own, and the log shows which call it was. All 40 questions were tagged. None were rejected or left out.</p>
+        <p>I asked Claude Code to import 40 sample office-hours questions and tag them all. It called the server five times. One call failed, Claude recovered on its own, and the audit log shows which call it was. All 40 questions were tagged. None were rejected or left out.</p>
 
         <div class="chart">
           <div class="chart-title">Topics</div>
