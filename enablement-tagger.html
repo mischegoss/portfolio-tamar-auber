@@ -560,7 +560,7 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
         <h2 class="ws-heading">Building In Governance</h2>
         <p>Feedback can include personal details, and counts are useless if the tags keep changing. So I enforce each control in code. It holds even if Claude gets confused or a comment tries to manipulate it:</p>
         <ul>
-          <li><strong>Redact PII on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before storage. Names typed into a comment aren’t caught yet.</li>
+          <li><strong>Redact personal data (PII) on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before storage. Names typed into a comment aren’t caught yet.</li>
           <li><strong>Keep an audit log.</strong> Every tool call is recorded with its arguments and whether it worked. No tool takes comment text as an argument, so the log never copies the feedback itself.</li>
           <li><strong>Let people own the taxonomy.</strong> The server gives Claude no tool to change it. A person edits the file to add, rename, or remove a tag. When the taxonomy changes, any item that no longer fits goes back in the queue, so nothing drops out of the counts.</li>
           <li><strong>Let code do the math.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn’t in the taxonomy and calculates every total and percentage, so the counts are exact. The tagging is still a judgment, and it can vary from run to run.</li>

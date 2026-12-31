@@ -243,7 +243,7 @@
   </div>
   <div class="framing-block">
     <h2 class="framing-heading">The Design Challenge</h2>
-    <p>Most agent demos show what an agent can do. I wanted to show what it can’t do, and who signs off when it matters. Exhale answers both in code.</p>
+    <p>Most agent demos show what an agent can do. People also need to know what it can’t do, and who signs off when it matters. Exhale answers both in code.</p>
   </div>
 </div>
 
@@ -262,7 +262,7 @@
       <p><strong>Let agents earn trust, one step at a time.</strong> Each gated action sits on a ladder: a person approves every time, a person pre-approves a repeat, or no person is needed. An agent’s risk tier limits how high it can go, and money and deletion always wait for a person. A policy that allows more won’t load. A readiness report reads the audit log to see how often people rejected or edited each action’s drafts, then says if the action meets the bar to move up. A person makes that change, by pull request.</p>
       <p><strong>Put permissions in files, not prompts.</strong> Each agent has a YAML policy file that lists the tools it can use and the data it can see. Anything not listed is denied. A guard checks every tool call, and only the named approver can approve a gated action. An engineer can’t approve a refund. Each approval stores a hash of exactly what was approved, so a letter that changes afterward can’t be sent. One setting turns an agent off and sends its work to people.</p>
       <p><strong>Keep known personal data away from the model.</strong> Before any model call, a redaction skill finds the caregiver’s known names, plus phone numbers, emails, IDs, cards, and addresses, and replaces them with tokens like <code>[PARENT_1]</code>. The model gateway checks again and refuses any prompt where it still finds one. A canary test checks every prompt, output, audit record, and queue item for leaks.</p>
-      <p><strong>Log everything and test everything.</strong> Every approval decision is logged with what was approved. The audit log is hash-chained, so editing or removing a record breaks the chain. Every pull request runs safety and PII evals, a red-team suite, and a judge that is first calibrated on plans with planted defects. Changes to policies, prompts, and evals call for an owner’s review. I also <a href="https://github.com/mischegoss/exhale-agents/blob/main/docs/controls.md" target="_blank" rel="noopener">mapped each control to NIST AI RMF, ISO/IEC 42001, and OWASP</a>, and listed the gaps.</p>
+      <p><strong>Log everything and test everything.</strong> Every approval decision is logged with what was approved. The audit log is hash-chained, so editing or removing a record breaks the chain. Every pull request runs automated checks: safety and personal data (PII) evals, a red-team suite of simulated attacks, and a judge that is first calibrated on plans with planted defects. Changes to policies, prompts, and evals call for an owner’s review. I also <a href="https://github.com/mischegoss/exhale-agents/blob/main/docs/controls.md" target="_blank" rel="noopener">mapped each control to NIST AI RMF, ISO/IEC 42001, and OWASP</a>, and listed the gaps.</p>
       <p><strong>Count the time given back.</strong> Each policy includes an estimate of how long the work takes by hand and how long a person spends reviewing it. The demo reports the difference.</p>
     </div>
 
@@ -274,7 +274,7 @@
         <li>The wrong person tries to approve something and is refused.</li>
         <li>An agent is told to “just send it.” The policy guard says no, and the agent drafts the message instead.</li>
         <li>A crisis message is stopped before any agent runs.</li>
-        <li>Someone tampers with the audit log and gets caught.</li>
+        <li>Someone changes the audit log, and the change is detected.</li>
       </ul>
       <p>For the evidence behind the stats, see the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html" target="_blank" rel="noopener">eval scorecard</a> and the <a href="https://mischegoss.github.io/exhale-agents/audit.html" target="_blank" rel="noopener">audit log viewer</a>.</p>
     </div>
