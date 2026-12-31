@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enablement Tagger — Tamar Auber</title>
+    <title>Enablement Tagger | Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
@@ -539,24 +539,11 @@
     <div class="white-section">
       <div class="white-inner">
         <h2 class="ws-heading">The Problem</h2>
-        <p>
-          AI enablement teams collect a lot of feedback: office-hours questions,
-          survey comments, Slack threads. Almost none of it gets counted. Someone
-          skims it, remembers the loudest few, and plans the next quarter from that.
-        </p>
-        <p>
-          I wanted to answer a plain question with real numbers:
-          <strong>what are people actually stuck on, and what should the team do about it?</strong>
-        </p>
+        <p>AI enablement teams get a lot of feedback: office-hours questions, survey comments, Slack threads. Almost none of it gets counted. Someone skims it, remembers the loudest few, and plans the next quarter from that.</p>
+        <p>I wanted real numbers for a simple question: <strong>what are people stuck on, and what should the team do about it?</strong></p>
 
         <h2 class="ws-heading">What I Built</h2>
-        <p>
-          Enablement Tagger is an MCP server, a small service that gives Claude a
-          set of tools it can call. I built it in Python with five tools and 23
-          automated tests, one per guardrail. Claude reads each piece of feedback
-          and tags it against a fixed taxonomy. Python checks every tag, stores
-          it, and does the counting.
-        </p>
+        <p>Enablement Tagger is an MCP server, a small service that gives Claude tools it can use. I built it in Python, with five tools and 23 automated tests. Claude reads each piece of feedback and tags it from a fixed list. Python checks every tag, stores it, and does the counting.</p>
         <p>Every item gets two kinds of tags:</p>
         <ul>
           <li><strong>Topics</strong> (one or more): prompting, coding assistants, getting started, integrations, data and compliance, and others.</li>
@@ -571,26 +558,16 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
 <span class="ok">✔</span> <span class="hl">enablement-tagger</span>    5 tools</div>
 
         <h2 class="ws-heading">Building In Governance</h2>
-        <p>
-          Feedback can hold personal details, and a taxonomy that drifts makes
-          counts useless. Each control below is enforced in code, so it holds even
-          if Claude gets confused or a comment tries to manipulate it:
-        </p>
+        <p>Feedback can include personal details, and counts are useless if the tags keep changing. So I put the rules in the code. They hold even if Claude gets confused or a comment tries to trick it:</p>
         <ul>
-          <li><strong>PII redaction on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or the model. Email addresses and phone numbers in the text are replaced before storage.</li>
-          <li><strong>An audit log.</strong> Every tool call is recorded with its arguments and whether it worked. No tool takes comment text as an argument, so the log never copies the feedback itself.</li>
-          <li><strong>People own the taxonomy.</strong> Claude has no tool that can change it. Only a person editing the file can add, rename or remove a tag. When the taxonomy changes, any item that no longer fits goes back in the queue to be retagged, so nothing drops out of the counts.</li>
-          <li><strong>The server counts, not Claude.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn't in the taxonomy, and every total and percentage comes from code, so the numbers are exact and repeatable.</li>
+          <li><strong>Remove personal details first.</strong> Only the feedback text is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before anything is saved.</li>
+          <li><strong>Keep a log.</strong> Every tool call is recorded, along with whether it worked. The log never copies the feedback itself.</li>
+          <li><strong>Let people own the tags.</strong> Claude can’t change the list. Only a person can add, rename, or remove a tag. When the list changes, anything that no longer fits goes back in the queue, so nothing drops out of the counts.</li>
+          <li><strong>Let code do the math.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn’t on the list and works out every total, so the numbers are exact and repeatable.</li>
         </ul>
 
         <h2 class="ws-heading">The Result</h2>
-        <p>
-          I asked Claude in Claude Code to import a file of 40 sample office-hours
-          questions and tag everything. Claude called the server five times. One
-          call failed, Claude recovered on its own, and the audit log records which
-          call it was. All 40 questions were tagged. None were rejected and none
-          were left untagged.
-        </p>
+        <p>I asked Claude Code to import 40 sample office-hours questions and tag them all. It called the server five times. One call failed, Claude recovered on its own, and the log shows which call it was. All 40 questions were tagged. None were rejected or left out.</p>
 
         <div class="chart">
           <div class="chart-title">Topics</div>
@@ -677,30 +654,22 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
           </div>
         </div>
 
-        <p>
-          Claude also flagged the tags that were judgment calls, so a person could
-          check them before trusting the numbers:
-        </p>
+        <p>Claude also pointed out its judgment calls, so a person could check them before trusting the numbers:</p>
         <ul>
-          <li>All five data and compliance questions went to escalation instead of a quick answer, because they need Legal or Security, not enablement.</li>
-          <li>"Most of my team doesn't see how it applies to QA" was tagged needs-training, since no session covered it yet.</li>
+          <li>All five data and compliance questions were escalated, because they need Legal or Security, not enablement.</li>
+          <li>“Most of my team doesn’t see how it applies to QA” was tagged needs-training, because no session covered it yet.</li>
           <li>A request for a tool that tags survey comments was tagged quick-answer, because this tool already does that.</li>
         </ul>
 
         <h2 class="ws-heading">What a Team Learns</h2>
-        <p>
-          A skim of 40 questions gives impressions. The tagged output gives a plan:
-        </p>
+        <p>Skimming 40 questions gives you a hunch. Counting them gives you a plan:</p>
         <ul>
-          <li><strong>Prompting is the top topic (20%).</strong> That is where the next workshop should go.</li>
+          <li><strong>Prompting is the top topic (20%).</strong> That’s what the next workshop should cover.</li>
           <li><strong>A third of questions are quick answers.</strong> An FAQ would free up office-hours time.</li>
           <li><strong>A quarter need escalation.</strong> Compliance questions need a clear owner outside enablement.</li>
-          <li><strong>Eight questions need a guide.</strong> That is a ready-made content backlog.</li>
+          <li><strong>Eight questions need a guide.</strong> That’s a list of what to write next.</li>
         </ul>
-        <p>
-          Claude handles the reading. Code handles the math. A person owns the
-          rules.
-        </p>
+        <p>Claude does the reading. Code does the math. People own the rules.</p>
 
         <div class="launch-row">
           <a class="launch-btn" href="https://github.com/mischegoss/enablement-tagger-mcp" target="_blank" rel="noopener">

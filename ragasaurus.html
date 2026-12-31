@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ragasaurus — Tamar Auber</title>
+    <title>Ragasaurus | Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
@@ -419,9 +419,7 @@
 <main>
 
     <div class="hero">
-      <div class="winner-badge">
-        🏆 Winner — Best Crawler Agent · 100 Agents Hackathon 2025
-      </div>
+      <div class="winner-badge">🏆 Winner, Best Crawler Agent · 100 Agents Hackathon 2025</div>
       <div class="hero-tag">
         Agentic AI · RAG Architecture · KaibanJS · Docusaurus
       </div>
@@ -471,63 +469,32 @@
     <div class="white-section">
       <div class="white-inner">
         <h2 class="ws-heading">The Problem</h2>
-        <p>
-          Most documentation is written for people, not for AI. Technical
-          writers build Docusaurus sites full of institutional knowledge, but
-          AI search layered on top returns unreliable results. The content
-          reads well but is poorly structured for RAG
-          (retrieval-augmented generation), where an AI pulls passages from
-          the docs before it answers.
-        </p>
-        <p>
-          AI search is only as good as the content it retrieves. Ragasaurus
-          was built around one question:
-          <strong
-            >what if AI could make documentation AI-friendly, without taking
-            humans out of the loop?</strong
-          >
-        </p>
+        <p>Most docs are written for people, not for AI. They can read well and still be hard for AI search to use, so people get answers they can’t rely on. AI search often uses RAG (retrieval-augmented generation), which means it pulls passages from the docs before it answers.</p>
+        <p>The answers are only as good as the docs behind them. So I built Ragasaurus around one question: <strong>what if AI could make docs AI-friendly, and keep people in charge?</strong></p>
 
         <h2 class="ws-heading">The Architecture</h2>
-        <p>
-          Ragasaurus uses a four-agent orchestration system built with KaibanJS,
-          where each agent focuses on a specific transformation. Agents operate
-          in sequence, with each one building on the last — 56 inter-agent
-          handoffs to optimize 14 complex markdown files in a single test run.
-        </p>
+        <p>Ragasaurus has four agents, built with KaibanJS. Each one does one job, then hands its work to the next. In one test run, they made 56 handoffs to improve 14 complex markdown files.</p>
 
         <div class="agent-grid">
           <div class="agent-card">
             <div class="agent-num">Agent 01</div>
             <div class="agent-name">SEO Metadata Generator</div>
-            <div class="agent-desc">
-              Surfaces key entities and summaries to improve discoverability and
-              retrieval accuracy.
-            </div>
+            <div class="agent-desc">Adds key terms and summaries so pages are easier to find.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 02</div>
             <div class="agent-name">Topic Taxonomy Agent</div>
-            <div class="agent-desc">
-              Builds hierarchical topic structure so content is consistently
-              categorized across the knowledge base.
-            </div>
+            <div class="agent-desc">Sorts topics into a clear structure, so content is tagged the same way across the docs.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 03</div>
             <div class="agent-name">Document Chunking Optimizer</div>
-            <div class="agent-desc">
-              Restructures content into chunks that perform better in vector
-              retrieval — the direct driver of RAG quality.
-            </div>
+            <div class="agent-desc">Breaks pages into chunks that AI search can find and use. This is what improves RAG quality the most.</div>
           </div>
           <div class="agent-card">
             <div class="agent-num">Agent 04</div>
             <div class="agent-name">Content Research Agent</div>
-            <div class="agent-desc">
-              Validates and enhances content with real-time sources via Tavily,
-              ensuring accuracy before any change is proposed.
-            </div>
+            <div class="agent-desc">Checks content against current sources using Tavily before it suggests a change.</div>
           </div>
         </div>
 
@@ -545,23 +512,11 @@
           </div>
           <div class="score-delta">+170% RAG compatibility</div>
         </div>
-        <p>
-          This is a prototype result from one hackathon test run on 14 markdown
-          files, not a production deployment.
-        </p>
+        <p>This is a prototype. The score comes from one hackathon test run on 14 markdown files, not from a live site.</p>
 
         <h2 class="ws-heading">Human in the Loop</h2>
-        <p>
-          A great idea fails if humans don't trust the output. Every change
-          Ragasaurus proposes flows through a GitHub PR with confidence scores,
-          source links, and decision checkpoints. No file is modified without
-          human sign-off. The transparency layer shows exactly what each agent
-          changed and why — so writers can approve, reject, or learn from every
-          suggestion.
-        </p>
-        <p>
-          AI does the heavy lifting, and people keep the final say.
-        </p>
+        <p>People won’t use a tool they don’t trust. Every change Ragasaurus suggests goes into a GitHub pull request with a confidence score, links to sources, and places for a person to decide. Nothing changes until a person signs off. Writers can see what each agent changed and why, so they can approve it, reject it, or learn from it.</p>
+        <p>AI does the heavy lifting. People have the final say.</p>
 
         <div class="launch-row">
           <a
