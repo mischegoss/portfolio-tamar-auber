@@ -457,26 +457,49 @@
       }
       .approach p,
       .approach li {
-        max-width: 700px;
         font-size: 1.2rem;
         line-height: 1.6;
         color: rgba(255, 255, 255, 0.88);
       }
       .approach ol {
-        margin: 1rem 0;
-        padding-left: 1.6rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
       }
       .approach li {
-        padding-left: 0.4rem;
-        margin-bottom: 0.5rem;
-      }
-      .approach li::marker {
-        color: var(--blue);
-        font-weight: 600;
+        padding: 1.25rem;
+        font-size: 1.1rem;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-top: 3px solid var(--blue);
+        counter-increment: step;
       }
       .approach strong {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 1.2rem;
         font-weight: 600;
+        line-height: 1.35;
         color: #fff;
+      }
+      .approach strong::before {
+        content: counter(step) '. ';
+        color: var(--blue);
+      }
+      @media (max-width: 1100px) {
+        .approach ol {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .approach ol {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
       }
       .featured {
         margin-bottom: 1.5rem;
@@ -562,7 +585,7 @@
       <section class="approach" aria-labelledby="ap">
         <h2 class="section-label" id="ap">How I approach content design and AI</h2>
         <p>Whether I’m writing a help page or building an AI assistant, I work the same way:</p>
-        <ol>
+        <ol role="list">
           <li>
             <strong>Start with the problem.</strong> I find out what people are trying to do and
             where they get stuck.
