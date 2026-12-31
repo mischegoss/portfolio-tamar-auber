@@ -39,7 +39,7 @@
         gap: 0.5rem;
         color: rgba(255, 255, 255, 0.45);
         text-decoration: none;
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         font-weight: 600;
@@ -59,11 +59,11 @@
       }
       nav .divider {
         color: rgba(255, 255, 255, 0.15);
-        font-size: 0.7rem;
+        font-size: 0.875rem;
       }
       nav .current {
         color: rgba(255, 255, 255, 0.6);
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         font-weight: 400;
@@ -81,7 +81,7 @@
         background: rgba(78, 207, 234, 0.1);
         border: 1px solid rgba(78, 207, 234, 0.3);
         color: #4ecfea;
-        font-size: 0.68rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -91,7 +91,7 @@
       }
 
       .hero-tag {
-        font-size: 0.72rem;
+        font-size: 0.875rem;
         letter-spacing: 0.15em;
         text-transform: uppercase;
         color: #4ecfea;
@@ -125,14 +125,14 @@
         gap: 0.2rem;
       }
       .meta-label {
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.65);
         font-weight: 600;
       }
       .meta-value {
-        font-size: 0.88rem;
+        font-size: 1rem;
         color: rgba(255, 255, 255, 0.8);
         font-weight: 500;
       }
@@ -164,16 +164,16 @@
       }
 
       .stat-label {
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.65);
         line-height: 1.3;
       }
 
       .stat-note {
         margin: 0.75rem 4rem 2.5rem;
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         color: rgba(255, 255, 255, 0.45);
         letter-spacing: 0.02em;
       }
@@ -190,11 +190,11 @@
       }
 
       .ws-heading {
-        font-size: 0.67rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #4ecfea;
+        color: #0a6a80;
         margin-bottom: 0.85rem;
         margin-top: 1.75rem;
       }
@@ -203,7 +203,7 @@
       }
 
       .white-section p {
-        font-size: 0.97rem;
+        font-size: 1rem;
         line-height: 1.78;
         color: #333;
         margin-bottom: 0.9rem;
@@ -232,16 +232,16 @@
 
       .agent-num {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: #4ecfea;
+        color: #0a6a80;
         margin-bottom: 0.3rem;
       }
 
       .agent-name {
-        font-size: 0.93rem;
+        font-size: 1rem;
         font-weight: 600;
         color: #0f1628;
         margin-bottom: 0.35rem;
@@ -249,7 +249,7 @@
       }
 
       .agent-desc {
-        font-size: 0.83rem;
+        font-size: 1rem;
         color: #555;
         line-height: 1.5;
       }
@@ -283,7 +283,7 @@
         font-family: 'Barlow Condensed', sans-serif;
         font-size: 2rem;
         font-weight: 800;
-        color: #aaa;
+        color: #5b616d;
         line-height: 1;
       }
 
@@ -292,10 +292,10 @@
       }
 
       .score-lbl {
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #aaa;
+        color: #5b616d;
         font-weight: 700;
       }
 
@@ -310,7 +310,7 @@
         font-family: 'Barlow Condensed', sans-serif;
         font-size: 1.1rem;
         font-weight: 800;
-        color: #0a8fa8;
+        color: #0a6a80;
         letter-spacing: 0.02em;
       }
 
@@ -332,7 +332,7 @@
         background: #4ecfea;
         color: #022028;
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.9rem;
+        font-size: 1rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -362,8 +362,8 @@
         height: 13px;
       }
       .launch-note {
-        font-size: 0.78rem;
-        color: #bbb;
+        font-size: 0.875rem;
+        color: #5b616d;
         letter-spacing: 0.03em;
       }
 
@@ -389,12 +389,19 @@
           grid-template-columns: 1fr;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+  @media (max-width: 400px) {
+    .stat-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat-cell { padding-left: 0.75rem; padding-right: 0.5rem; }
+    .stat-label { letter-spacing: 0.02em; }
+  }
+</style>
   </head>
   <body>
-    <nav>
+    <nav aria-label="Breadcrumb">
       <a href="./index.html">
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -405,9 +412,11 @@
         </svg>
         Portfolio
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Ragasaurus</span>
     </nav>
+
+<main>
 
     <div class="hero">
       <div class="winner-badge">
@@ -461,7 +470,7 @@
 
     <div class="white-section">
       <div class="white-inner">
-        <div class="ws-heading">The Problem</div>
+        <h2 class="ws-heading">The Problem</h2>
         <p>
           Most documentation is written for people, not for AI. Technical
           writers build Docusaurus sites full of institutional knowledge, but
@@ -479,7 +488,7 @@
           >
         </p>
 
-        <div class="ws-heading">The Architecture</div>
+        <h2 class="ws-heading">The Architecture</h2>
         <p>
           Ragasaurus uses a four-agent orchestration system built with KaibanJS,
           where each agent focuses on a specific transformation. Agents operate
@@ -522,7 +531,7 @@
           </div>
         </div>
 
-        <div class="ws-heading">The Result</div>
+        <h2 class="ws-heading">The Result</h2>
 
         <div class="score-row">
           <div class="score-block">
@@ -541,7 +550,7 @@
           files, not a production deployment.
         </p>
 
-        <div class="ws-heading">Human in the Loop</div>
+        <h2 class="ws-heading">Human in the Loop</h2>
         <p>
           A great idea fails if humans don't trust the output. Every change
           Ragasaurus proposes flows through a GitHub PR with confidence scores,
@@ -561,7 +570,7 @@
             target="_blank"
           >
             View on Devpost
-            <svg
+            <svg aria-hidden="true"
               viewBox="0 0 13 13"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -581,7 +590,7 @@
             target="_blank"
           >
             View Source on GitHub
-            <svg
+            <svg aria-hidden="true"
               viewBox="0 0 13 13"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -601,5 +610,7 @@
         </div>
       </div>
     </div>
-  </body>
+  </main>
+
+</body>
 </html>
