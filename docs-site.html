@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation Site: Tamar Auber</title>
+    <meta name="description" content="How I rebuilt an enterprise product's docs on Docusaurus, with content design mockups." />
+    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #080d1a;
+        color: #fff;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
+      }
+
+      nav {
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: #4ecfea;
+      }
+      nav a svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s;
+      }
+      nav a:hover svg {
+        transform: translateX(-3px);
+      }
+      nav .divider {
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.7rem;
+      }
+      nav .current {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+
+      .hero {
+        padding: 3rem 4rem 2.5rem;
+        max-width: 960px;
+      }
+
+      .winner-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(78, 207, 234, 0.1);
+        border: 1px solid rgba(78, 207, 234, 0.3);
+        color: #4ecfea;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .hero-tag {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 span {
+        color: #4ecfea;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        font-weight: 600;
+      }
+      .meta-value {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+
+      /* Stats bar */
+      .stat-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.06);
+        margin: 0 4rem;
+      }
+
+      .stat-cell {
+        background: #0f1628;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .stat-number {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #4ecfea;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        line-height: 1.3;
+      }
+
+      .stat-note {
+        margin: 0.75rem 4rem 2.5rem;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.02em;
+      }
+
+      /* White section */
+      .white-section {
+        background: #fff;
+        padding: 3.5rem 0 5rem;
+      }
+      .white-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .ws-heading {
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .ws-heading:first-child {
+        margin-top: 0;
+      }
+
+      .white-section p {
+        font-size: 0.97rem;
+        line-height: 1.78;
+        color: #333;
+        margin-bottom: 0.9rem;
+      }
+      .white-section p:last-child {
+        margin-bottom: 0;
+      }
+      .white-section strong {
+        color: #111;
+        font-weight: 600;
+      }
+
+      /* Agent grid */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .agent-card {
+        background: #f4fcfe;
+        border-top: 2px solid #4ecfea;
+        padding: 1rem 1.1rem;
+      }
+
+      .agent-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.3rem;
+      }
+
+      .agent-name {
+        font-size: 0.93rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .agent-desc {
+        font-size: 0.83rem;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Before/after */
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+
+      .score-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        background: #f7f7f9;
+        padding: 1rem 1.5rem;
+        border-top: 2px solid #e0e0e8;
+        min-width: 100px;
+      }
+
+      .score-block.after {
+        border-top-color: #4ecfea;
+        background: #f4fcfe;
+      }
+
+      .score-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #aaa;
+        line-height: 1;
+      }
+
+      .score-block.after .score-num {
+        color: #0a8fa8;
+      }
+
+      .score-lbl {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #aaa;
+        font-weight: 700;
+      }
+
+      .score-arrow {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: #ccc;
+        font-weight: 700;
+      }
+
+      .score-delta {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #0a8fa8;
+        letter-spacing: 0.02em;
+      }
+
+      /* CTA */
+      .launch-row {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid #ebebeb;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .launch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #4ecfea;
+        color: #022028;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          gap 0.2s;
+      }
+
+      .launch-btn:hover {
+        background: #7adff0;
+        gap: 0.85rem;
+      }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
+      .launch-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .launch-note {
+        font-size: 0.78rem;
+        color: #bbb;
+        letter-spacing: 0.03em;
+      }
+
+      @media (max-width: 768px) {
+        nav,
+        .hero {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+        .stat-bar {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-note {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+        }
+        .white-inner {
+          padding: 0 1.5rem;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+      /* Count charts */
+      .chart {
+        margin: 1rem 0 1.5rem;
+        border-top: 2px solid #4ecfea;
+        background: #f4fcfe;
+        padding: 1.1rem 1.25rem 1.2rem;
+      }
+      .chart-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.2rem;
+      }
+      .chart-note {
+        font-size: 0.75rem;
+        color: #777;
+        margin-bottom: 0.85rem;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 11rem 1fr 4.5rem;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.28rem 0;
+      }
+      .bar-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8rem;
+        color: #333;
+      }
+      .bar-track {
+        height: 0.7rem;
+        background: #e3f3f7;
+      }
+      .bar-fill {
+        height: 100%;
+        background: #0a8fa8;
+      }
+      .bar-value {
+        font-size: 0.8rem;
+        color: #333;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-value span {
+        color: #999;
+      }
+
+      /* Lists */
+      .white-section ul {
+        margin: 0 0 1rem 1.2rem;
+      }
+      .white-section li {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+
+      /* Clean terminal panel */
+      .term {
+        background: #0f1628;
+        color: rgba(255, 255, 255, 0.85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        line-height: 1.7;
+        padding: 1rem 1.25rem;
+        margin: 1rem 0 1.25rem;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .term .ok { color: #4ecfa0; }
+      .term .dim { color: rgba(255, 255, 255, 0.4); }
+      .term .hl { color: #4ecfea; }
+
+      @media (max-width: 768px) {
+        .bar-row {
+          grid-template-columns: 8.5rem 1fr 4rem;
+        }
+        .bar-label { font-size: 0.72rem; }
+      }
+    
+      /* Docs site page */
+      .ws-heading { color: #0050c7; }
+      .white-section a { color: #0050c7; }
+      .shot { margin: 1.5rem 0 2.25rem; }
+      .shot a { display: block; border: 1px solid #d4dae5; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.6; color: #2a2f3d; }
+      .shot.phone { max-width: 360px; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./index.html">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 7H1M6 2L1 7l5 5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Portfolio
+      </a>
+      <span class="divider">/</span>
+      <span class="current">Documentation Site</span>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">Content Design · Docusaurus · Resolve Systems</div>
+      <h1>A documentation site<br /><span>built around the task</span></h1>
+      <div class="meta-row">
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Content design, writing, and build</span></div>
+        <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-value">Docusaurus · React · TypeScript · GitHub Actions</span></div>
+        <div class="meta-item"><span class="meta-label">Scope</span><span class="meta-value">Three sites: docs, learning, and help</span></div>
+        <div class="meta-item"><span class="meta-label">Use</span><span class="meta-value">226,000 active user sessions in six months</span></div>
+      </div>
+    </div>
+
+    <div class="white-section">
+      <div class="white-inner">
+        <div class="ws-heading">What I Built</div>
+        <p>
+          I audited Resolve's product content, then designed one content system
+          for it: a style guide, page templates, reusable React components, and
+          automated style checks. I built three Docusaurus sites on that system
+          and moved the docs into them.
+        </p>
+        <figure class="shot">
+          <a href="./images/docs-site-shipped.png"><img src="./images/docs-site-shipped.png" width="1920" height="955" loading="lazy" alt="The shipped Resolve Actions Pro docs, showing the Automation Model Flow Control page with a version label, breadcrumbs, a side menu, and a list of page sections." /></a>
+          <figcaption><strong>The shipped site.</strong> Every page shows its version, where it sits in the docs, and what it covers. RANI, the AI assistant, is in the corner.</figcaption>
+        </figure>
+
+        <p>
+          RANI answers from these same pages.
+          <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">Read how I built it</a>.
+        </p>
+
+        <div class="ws-heading" id="mockups">Content Design Mockups</div>
+        <p>
+          These mockups show the content decisions behind
+          <a href="https://help.resolve.io">help.resolve.io</a> and
+          <a href="https://docs.resolve.io">docs.resolve.io</a>. I made them for
+          this portfolio in 2026, based on the current pages.
+        </p>
+        <figure class="shot">
+          <a href="./images/docs-mockup-hub.png"><img src="./images/docs-mockup-hub.png" width="2560" height="1680" loading="lazy" alt="Mockup of the Resolve Customer Resource Hub. The page asks How can we help and offers Documentation, Learning Hub, Resolve Exchange, and Support." /></a>
+          <figcaption><strong>One front door.</strong> The hub asks “How can we help?” and offers four choices, each with one short line that says what is behind it.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <a href="./images/docs-mockup-products.png"><img src="./images/docs-mockup-products.png" width="2560" height="1680" loading="lazy" alt="Mockup of the Resolve Documentation home page with four product cards in different colors: Actions, Actions Pro, Actions Express, and Barista." /></a>
+          <figcaption><strong>Pick the product first.</strong> Three of the names are close, so each card has its own color and a line that says what sets the product apart.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <a href="./images/docs-mockup-actions.png"><img src="./images/docs-mockup-actions.png" width="2560" height="3024" loading="lazy" alt="Mockup of the Resolve Actions docs home page with four starting points, then six topic cards under Documentation quick navigation." /></a>
+          <figcaption><strong>Help new and returning readers.</strong> Starting points such as “Build Your First Workflow” come first. Readers who know what they need can use the topic cards below.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <a href="./images/docs-mockup-article.png"><img src="./images/docs-mockup-article.png" width="2560" height="2700" loading="lazy" alt="Mockup of the Create the Form docs page, with a side menu, breadcrumbs, numbered steps, and a screenshot of the form designer." /></a>
+          <figcaption><strong>Name pages by the task.</strong> “Create the Workflow,” “Create the Form,” and “Test the Form” sit in the order a reader does them. Bold text matches the labels in the product.</figcaption>
+        </figure>
+
+        <figure class="shot phone">
+          <a href="./images/docs-mockup-phone.png"><img src="./images/docs-mockup-phone.png" width="780" height="2260" loading="lazy" alt="Mockup of the Create the Form page on a phone." /></a>
+          <figcaption><strong>The same page on a phone.</strong> The side menu moves behind a button and the page sections fold into “On this page,” so the steps come first.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </body>
+</html>
