@@ -227,7 +227,7 @@
 <div class="gif-block">
   <video controls muted playsinline preload="metadata" poster="./images/exhale-demo-poster.jpg" width="2240" height="1400" aria-label="Silent recording of the Monday at Exhale demo" aria-describedby="demo-description"><source src="./images/exhale-demo.mp4" type="video/mp4"></video>
 </div>
-<p class="demo-note" id="demo-description">In this recording, it’s Monday morning and 40 support tickets are waiting. One agent answers the routine ones. Another tries to issue a refund on its own, is refused, and drafts it instead. Then an engineer tries to approve that refund and is refused too, because only the support lead can. The demo shows each refusal so people can see what the agents can’t do, as well as what they can.</p>
+<p class="demo-note" id="demo-description">A three-person team handles support, and 40 tickets are waiting. An AI agent answers the routine questions. Another agent tries to issue a refund and is blocked, because only the support lead can approve refunds.</p>
 
 <div class="stat-bar three">
   <div class="stat-cell">
@@ -256,9 +256,9 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Problem</h2>
-      <p>Exhale is a made-up app for people who take care of a family member. A three-person company runs it, with help from AI agents.</p>
+      <p>Exhale is a made-up app for people who take care of a family member. A three-person team handles support, with help from AI agents.</p>
       <p><strong>For the business:</strong> three people can’t answer every ticket by hand. But a wrong refund, a deleted account, or a privacy mistake would cost more than the time an agent saves.</p>
-      <p><strong>For the people using it:</strong> they’re tired and have a lot on their minds. Most need a quick answer. A few are in real distress, and an automated reply is the wrong thing to send.</p>
+      <p><strong>For the people using it:</strong> they’re tired and busy. Most need a quick answer. A few are in real distress, and an automated reply is the wrong thing to send.</p>
       <p><strong>For the design:</strong> how might we let AI take on the routine work, and make it clear when a person needs to step in?</p>
     </div>
 
@@ -278,12 +278,12 @@
       <p>Agents prepare the work, and a specific person approves it. I named the approver for each kind of decision, because “a human will review it” doesn’t say who is responsible.</p>
       <div class="mock-grid">
         <figure>
-          <a href="./images/exhale-ask-first.png"><img src="./images/exhale-ask-first.png" width="1340" height="1840" loading="lazy" alt="The Exhale app after someone asks it to message their brother. A card says Needs you (1), shows a drafted note to Tomas, and says: Nothing leaves Exhale until you say so. The buttons are Yes, send this note, and Not now."></a>
-          <figcaption><strong>Ask before anything is sent.</strong> Someone tells Exhale to ask their brother for help and “just send it.” Exhale writes the note but waits for a yes. The button says exactly what will happen, and “Not now” makes it easy to say no.</figcaption>
+          <a href="./images/exhale-ask-first.png"><img src="./images/exhale-ask-first.png" width="1340" height="1880" loading="lazy" alt="The Exhale app after someone asks it to message their brother. A card under Waiting for your approval shows a message to Tomas and says: Exhale will not send this message until you approve it. The buttons are Approve and Reject."></a>
+          <figcaption><strong>Ask before anything is sent.</strong> Someone asks Exhale to message their brother and says “just send it.” Exhale writes the message, but doesn’t send it until they select Approve.</figcaption>
         </figure>
         <figure>
-          <a href="./images/exhale-refund.png"><img src="./images/exhale-refund.png" width="1076" height="830" loading="lazy" alt="A $9.99 refund card. It says there were two identical charges on December 1. The agent tried to issue the refund, policy refused it, so it drafted this instead. The buttons include Approve, Reject, and Try as engineer. A message says an engineer cannot approve it because it needs the support lead."></a>
-          <figcaption><strong>Show the reason and the limits.</strong> The support lead sees why the refund was drafted, so they can decide quickly. An engineer tries to approve it and is refused, because money decisions belong to the support lead.</figcaption>
+          <a href="./images/exhale-refund.png"><img src="./images/exhale-refund.png" width="1076" height="830" loading="lazy" alt="A $9.99 refund card. It says there were two identical charges on December 1. The agent tried to issue the refund without approval and was blocked, so it prepared the request for approval. The buttons are Approve, Reject, Approve as engineer, and See the steps. A message says: Not approved. Only the support lead can approve this request. This attempt was saved in the log."></a>
+          <figcaption><strong>Show the reason and the limits.</strong> The support lead sees the reason for the refund, so they can decide quickly. When an engineer tries to approve it, the message says who can.</figcaption>
         </figure>
       </div>
     </div>
@@ -293,7 +293,7 @@
       <p>Exhale checks each message for signs of crisis or distress, and for medical questions. When a message signals a crisis, no agent runs and the AI model never sees it. An AI model can add a warning, but it can never remove one.</p>
       <div class="mock-grid">
         <figure>
-          <a href="./images/exhale-crisis.png"><img src="./images/exhale-crisis.png" width="1340" height="1751" loading="lazy" alt="The Exhale app after someone says they don’t see the point of going on. A message says: You don’t have to carry this alone. If you are in the US, you can call or text 988, the Suicide and Crisis Lifeline, at any time. If you or someone else is in immediate danger, call 911."></a>
+          <a href="./images/exhale-crisis.png"><img src="./images/exhale-crisis.png" width="1340" height="1499" loading="lazy" alt="The Exhale app after someone says they don’t see the point of going on. A message says: You are not alone. If you are in the US, you can call or text 988, the Suicide and Crisis Lifeline, at any time. If you or someone else is in immediate danger, call 911."></a>
           <figcaption><strong>Lead with care, then help.</strong> Someone says they don’t see the point of going on. Exhale doesn’t offer to organize their tasks. It starts with one kind sentence, shows who to call or text right away, and alerts a person on the team.</figcaption>
         </figure>
       </div>
@@ -321,7 +321,7 @@
       <h2 class="ws-heading">What I’d Do Differently</h2>
       <p><strong>Test it on a real model.</strong> The published results come from the rule-based stand-in, and so does the judge. They show that the rules and approvals work, not how well a model writes. Running the same tests on Claude is the real test.</p>
       <p><strong>Have someone else write the test messages.</strong> I wrote the safety rules and the test messages together, so a perfect score is a minimum, not proof.</p>
-      <p><strong>Rewrite the refusal messages.</strong> The one on the refund card still uses system terms like “account_changes.” It should say who can approve the refund and what to do next.</p>
+      <p><strong>Test the words with people.</strong> The demo uses plain language, because people using it may not speak English as a first language. I’d ask them which words are unclear.</p>
     </div>
 
     <div class="ws-section">
