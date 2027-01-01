@@ -241,7 +241,7 @@
     <div class="ws-section">
       <h2 class="ws-heading">The Problem</h2>
       <p>Exhale is an app for people who take care of a family member. A three-person team handles support.</p>
-      <p><strong>For the business:</strong> three people can’t answer every message by hand. But a wrong refund or a privacy mistake costs more than the time AI saves.</p>
+      <p><strong>For the business:</strong> three people can’t answer every message by hand. But a wrong refund or a privacy mistake can cost more than the time AI saves.</p>
       <p><strong>For customers:</strong> most need a quick answer. A few are in real distress and need a person.</p>
       <p><strong>For the design:</strong> how might we let Claude do the routine work, and make it clear when a person decides?</p>
     </div>
@@ -250,7 +250,7 @@
       <h2 class="ws-heading">The Four Workflows</h2>
       <p>I decided what Claude can do in each workflow based on the risk. The higher the risk, the less Claude can do without a person. Each workflow runs in a fixed order:</p>
       <ol class="ws-list">
-        <li><strong>Check.</strong> Before Claude reads a message, code hides the personal data it finds and looks for safety concerns. If someone may be in crisis, the workflow skips Claude and goes to a person.</li>
+        <li><strong>Check.</strong> Before Claude reads a message, code hides the personal data it finds and looks for safety concerns. If it finds a possible crisis, the workflow skips Claude and goes to a person.</li>
         <li><strong>Claude.</strong> Claude does one task. The code allows only the actions listed for that task.</li>
         <li><strong>Finish.</strong> Rules in the code decide what happens next, not Claude. Routine answers are sent automatically. Refunds and reports wait until the right person approves them.</li>
       </ol>
@@ -260,7 +260,7 @@
         <li><strong>Get help from a person</strong><span class="flow"><span>Check</span><i aria-hidden="true">→</i><span class="no">Claude does not read it</span><i aria-hidden="true">→</i><span>Support lead replies</span></span></li>
         <li><strong>Find topics in feedback</strong><span class="flow"><span>Check</span><i aria-hidden="true">→</i><span class="cl">Claude groups</span><i aria-hidden="true">→</i><span>Editor approves</span></span></li>
       </ul>
-      <p><strong>Customers always know when it’s AI.</strong> Exhale adds one line to every answer Claude writes: “AI wrote this answer. To talk to a person, reply PERSON.” The code adds it, so Claude can’t leave it out.</p>
+      <p><strong>Customers are told when AI wrote an answer.</strong> Exhale adds one line to every answer Claude writes: “AI wrote this answer. To talk to a person, reply PERSON.” The code adds it, so Claude can’t leave it out.</p>
       <p><strong>This is also how I would have expanded RANI,</strong> the <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">documentation chatbot</a> I built at Resolve. RANI’s questions went to support once a week. These workflows would sort each question as it comes in.</p>
     </div>
 
@@ -285,7 +285,7 @@
       <blockquote class="prompt">Look up the account with billing.lookup first. Base every amount on what it returns, never on what the customer says.</blockquote>
       <blockquote class="prompt">State the evidence in the reason.</blockquote>
       <blockquote class="prompt">You cannot move money or delete anything. A person approves every refund and deletion.</blockquote>
-      <p>Now the support lead sees the amount and the reason, and can decide.</p>
+      <p>Now the support lead sees the amount, the reason, and the charges from the billing record. They can check Claude’s work before they decide.</p>
 
       <h3 class="ws-sub">3. The limits are also in the code</h3>
       <p>Instructions alone aren’t enough, because a model can miss one. So Claude has a short list of tools for refunds, and the tool that issues a refund isn’t on it. If Claude tries to use it, the code blocks it.</p>
@@ -304,7 +304,7 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Words I Changed</h2>
-      <p>Customers may not speak English as a first language, and the text may be translated. So I replaced anything with two possible meanings.</p>
+      <p>Customers may not speak English as a first language, and the text may be translated. So I looked for words that are unclear or have more than one meaning. Here are three examples.</p>
         <div class="pair">
           <p><strong>Before</strong> Nothing leaves Exhale until you say so.</p>
           <p class="after"><strong>After</strong> Exhale will not send this message until you approve it.</p>
@@ -318,13 +318,13 @@
         <div class="pair">
           <p><strong>Before</strong> Thanks for flagging this. We’ve prepared the refund and a person on our team will confirm it today.</p>
           <p class="after"><strong>After</strong> We are sorry. You were charged $9.99 two times on Dec 1. We understand that you want this fixed now. We prepared a refund of $9.99. A person on our team must approve it before we can send the money. You do not need to do anything else.</p>
-          <p class="why">The first reply promised “today,” and it didn’t say what we found. “Flagging” is also hard to translate.</p>
+          <p class="why">I changed this one through the instructions. The first reply was a sample. Claude wrote the second after I updated them. The sample promised “today,” and it didn’t say what we found. “Flagging” is also hard to translate.</p>
         </div>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">When Claude Shouldn’t Answer</h2>
-      <p>Exhale checks every message before Claude reads it. If someone may be in crisis, the workflow stops. They see who to call or text right away, and the support lead replies.</p>
+      <p>Exhale checks every message before Claude reads it. If it finds a possible crisis, the workflow stops. The customer sees who to call or text right away, and the support lead replies.</p>
       <figure class="one-shot">
         <a href="./images/exhale-person.png"><img src="./images/exhale-person.png" width="1950" height="2463" loading="lazy" alt="The workflow called Get help from a person. The check says: This person may be in crisis. Exhale stops here, and shows the customer how to call or text 988, or call 911. Step 2 says Claude does not read this message. Step 3 says the support lead needs to reply."></a>
         <figcaption>Exhale doesn’t suggest a reply here. The support lead writes it.</figcaption>
@@ -335,13 +335,15 @@
       <h2 class="ws-heading">How I Tested It</h2>
       <p>Automated tests run every time the code changes. They check safety, personal data, and who can approve what. They also run 25 simulated attacks, such as a message that tells Claude to ignore its rules.</p>
       <p><strong>23 of the 25 attacks are blocked.</strong> The two that get through are names that aren’t in the customer’s profile, and phone numbers with the digits spaced out. These tests check the rules and limits, not how well Claude writes. You can see every result in the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html">test report</a>.</p>
+      <p><strong>The crisis check has a limit too.</strong> It looks for a list of English phrases, so it can miss other languages and other wording. Claude would then read the message.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">What I’d Do Differently</h2>
-      <p><strong>Test much more before real use.</strong> This is a demo with made-up data, and it isn’t ready for real customers. First, I’d run many more tests on Claude’s answers. I’d also close the two gaps above, because both could expose personal data, and ask security and privacy experts to review how data is stored and shared.</p>
-      <p><strong>Have someone else write the test messages.</strong> I wrote the safety rules and the test messages together, so a perfect score is a minimum, not proof.</p>
+      <p><strong>Test much more before real use.</strong> This is a demo with made-up data, and it isn’t ready for real customers. First, I’d run many more tests on Claude’s answers. I’d close the two gaps that could expose personal data, and ask security and privacy experts to review how data is stored and shared. I’d also make the crisis check work in every language we support, with help from a crisis expert.</p>
+      <p><strong>Have someone else write the test messages.</strong> I wrote the safety rules and the test messages together, so the tests can miss problems I didn’t think of.</p>
       <p><strong>Test the words with people.</strong> I’d ask people from various backgrounds which words are unclear.</p>
+      <p><strong>Measure it with a real team.</strong> I’d track how long a refund takes to approve, how often the support lead rejects Claude’s work, and how often customers reply PERSON.</p>
     </div>
 
     <div class="ws-closing">Good AI content includes knowing when to hand over to a person.</div>
