@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Enablement Tagger | Tamar Auber</title>
+    <title>Enablement Tagger: feedback a team can count | Tamar Auber</title>
+    <meta name="description" content="A case study about a set of tags that Claude uses to sort feedback, code that does the counting, and a person who owns the rules." />
     <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png?v=2" />
@@ -475,7 +476,21 @@
       }
     
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
-</style>
+
+      .ws-sub { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: #111; margin: 2.5rem 0 0.75rem; }
+      .white-section ul, .white-section ol { margin: 0 0 0.9rem 1.3rem; }
+      .white-section li { font-size: 1rem; line-height: 1.7; color: #333; margin-bottom: 0.5rem; }
+      .white-section p a { color: #0a6a80; font-weight: 600; }
+      .white-section p:last-child { margin-bottom: 0.9rem; }
+      .example { margin: 1.5rem 0; }
+      .example pre { background: #0f1628; color: #e8edf5; padding: 1.1rem 1.25rem; font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .example .label { font-size: 0.9375rem; font-weight: 700; color: #0a6a80; margin: 1rem 0 0.35rem; }
+      .example figcaption { font-size: 1rem; line-height: 1.6; color: #444; margin-top: 0.75rem; }
+    .example .box { background: #f4fcfe; border-top: 2px solid #4ecfea; padding: 1.1rem 1.25rem; }
+      .example .box p { margin-bottom: 0.75rem; }
+      .example .box p:last-child { margin-bottom: 0; }
+      .white-section code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9375rem; color: #0a4f60; overflow-wrap: anywhere; }
+    </style>
   </head>
   <body>
     <nav aria-label="Breadcrumb">
@@ -498,132 +513,74 @@
 <main>
 
     <div class="hero">
-      <div class="hero-tag">MCP Server · AI Governance · Enablement Analytics</div>
+      <div class="hero-tag">Case Study · Taxonomy · AI Governance · Personal Project</div>
       <h1>Enablement Tagger<br /><span>Feedback a team can count</span></h1>
       <div class="meta-row">
-        <div class="meta-item">
-          <span class="meta-label">Type</span>
-          <span class="meta-value">MCP server · 5 tools</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Stack</span>
-          <span class="meta-value">Python · MCP SDK · pytest · Claude Code</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Built</span>
-          <span class="meta-value">Solo personal project · 2026</span>
-        </div>
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Design, tags and definitions, and build</span></div>
+        <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Personal project, built solo in 2026</span></div>
+        <div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">Claude · MCP · Python</span></div>
       </div>
     </div>
-
-    <div class="stat-bar">
-      <div class="stat-cell">
-        <div class="stat-number">40/40</div>
-        <div class="stat-label">Questions tagged</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">0</div>
-        <div class="stat-label">Left untagged or rejected</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">23</div>
-        <div class="stat-label">Automated tests passing</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">5</div>
-        <div class="stat-label">MCP tools</div>
-      </div>
-    </div>
-    <p class="stat-note">
-      Personal project. Figures are from one run on 40 sample office-hours questions, not real customer data.
-    </p>
 
     <div class="white-section">
       <div class="white-inner">
+        <h2 class="ws-heading">My Role</h2>
+        <p>I designed and built this on my own, as a personal project. The feedback in it is made up: 40 sample questions, not real people’s comments.</p>
+
         <h2 class="ws-heading">The Problem</h2>
-        <p>AI enablement teams get a lot of feedback: office-hours questions, survey comments, Slack threads. Almost none of it gets counted. Someone skims it, remembers the loudest few, and plans the next quarter from that.</p>
-        <p>I wanted real numbers for a simple question: <strong>what are people stuck on, and what should the team do about it?</strong></p>
+        <p><strong>For the team:</strong> people who teach others to use AI at work get a lot of feedback, from office hours, surveys, and chat. It’s easy to skim it, remember the loudest few comments, and plan from those.</p>
+        <p><strong>For the people asking:</strong> a question that nobody counts is easy to miss, even when many people have it.</p>
+        <p><strong>For the design:</strong> how might we use AI to read all the feedback, and still get numbers a team can trust?</p>
 
-        <h2 class="ws-heading">What I Built</h2>
-        <p>Enablement Tagger is an MCP server, a small service that gives Claude tools it can use. I built it in Python, with five tools and 23 automated tests that cover its guardrails. Claude reads each piece of feedback and tags it against a fixed taxonomy, a set list of tags with definitions. Python checks every tag, stores it, and does the counting.</p>
-        <p>Every item gets two kinds of tags:</p>
+        <h2 class="ws-heading">The Approach</h2>
+        <p>If you ask an AI assistant for the top themes in hundreds of comments, the numbers are guesses. You can’t check them, and you can’t compare them with last month’s.</p>
+        <p>So I split the work. Claude reads each comment and chooses tags from a set list. Code checks the tags, saves them, and does the counting. A person owns the list and checks the result.</p>
+        <p>I built it as an MCP server. MCP is a standard way to connect AI to other tools. The server gives Claude five tools, lets a person open the list of tags, and has one ready-made prompt that starts the whole process.</p>
+
+        <h2 class="ws-heading">Five Decisions That Shaped It</h2>
+        <h3 class="ws-sub">Decision 1: Ask Two Questions About Every Comment</h3>
+        <p>Knowing what people talk about isn’t enough to make a plan. So every comment gets two kinds of tags:</p>
         <ul>
-          <li><strong>Topics</strong> (one or more): prompting, coding assistants, getting started, integrations, data and compliance, and others.</li>
-          <li><strong>Follow-up</strong> (exactly one): quick answer, needs a guide, needs training, needs escalation, program change, or no action.</li>
-        </ul>
-        <div class="term" tabindex="0" role="region" aria-label="Terminal output"><span class="dim">$</span> pytest
-collected 23 items
-tests/test_server.py <span class="ok">.......................</span>  [100%]
-<span class="ok">23 passed</span> in 1.98s
-
-<span class="dim">MCP servers</span>
-<span class="ok">✔</span> <span class="hl">enablement-tagger</span>    5 tools</div>
-
-        <h2 class="ws-heading">Building In Governance</h2>
-        <p>Feedback can include personal details, and counts are useless if the tags keep changing. So I enforce each control in code. It holds even if Claude gets confused or a comment tries to manipulate it:</p>
-        <ul>
-          <li><strong>Redact personal data (PII) on import.</strong> Only the one text column is stored, so names and IDs in other columns never reach the database or Claude. Email addresses and phone numbers in the text are replaced before storage. Names typed into a comment aren’t caught yet.</li>
-          <li><strong>Keep an audit log.</strong> Every tool call is recorded with its arguments and whether it worked. No tool takes comment text as an argument, so the log never copies the feedback itself.</li>
-          <li><strong>Let people own the taxonomy.</strong> The server gives Claude no tool to change it. A person edits the file to add, rename, or remove a tag. When the taxonomy changes, any item that no longer fits goes back in the queue, so nothing drops out of the counts.</li>
-          <li><strong>Let code do the math.</strong> Claude makes the judgment call on each item. Python rejects any tag that isn’t in the taxonomy and calculates every total and percentage, so the counts are exact. The tagging is still a judgment, and it can vary from run to run.</li>
+          <li><strong>What is it about?</strong> There are nine topics, such as prompting, getting started, and data and compliance. A comment can have more than one, because people often ask about two things at once.</li>
+          <li><strong>What does it need?</strong> There are six choices: a quick answer, a guide, training, a change to the program, help from another team, or no action. Each comment gets exactly one, so each has one clear next step.</li>
         </ul>
 
-        <h2 class="ws-heading">The Result</h2>
-        <p>I asked Claude Code to import 40 sample office-hours questions and tag them all. It called the server five times. One call failed, Claude recovered on its own, and the audit log shows which call it was. All 40 questions were tagged. None were rejected or left out.</p>
+        <h3 class="ws-sub">Decision 2: Define Every Tag</h3>
+        <p>A tag name alone can mean different things. “Needs a guide” and “needs training” sound close. So each tag has a one-line definition, and Claude is told to follow the definitions, not look for matching words.</p>
+        <figure class="example">
+          <div class="box">
+            <p><strong>Sample question:</strong> “Is it OK to paste customer support tickets into the chat tool if I remove names?”</p>
+            <p><strong>What is it about?</strong> <code>data-and-compliance</code><br />“What’s allowed: sharing data, confidentiality, retention, IP and ownership of output, or compliance.”</p>
+            <p><strong>What does it need?</strong> <code>needs-escalation</code><br />“Needs action or a decision from another team (IT, Legal, Security, the vendor).”</p>
+          </div>
+          <figcaption><strong>One question from the test run, with its tags and their definitions.</strong> It sounds like a quick yes or no. The definitions point to another team, because someone has to decide what’s allowed.</figcaption>
+        </figure>
 
-        <div class="chart">
-          <div class="chart-title">Topics</div>
-          <div class="chart-note">A question can have more than one topic, so percentages add up to more than 100%.</div>
-          <div class="bar-row">
-            <span class="bar-label">prompting</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 100.0%"></div></div>
-            <span class="bar-value">8 <span>· 20%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">coding-assistants</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 87.5%"></div></div>
-            <span class="bar-value">7 <span>· 17.5%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">getting-started</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
-            <span class="bar-value">6 <span>· 15%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">integrations</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
-            <span class="bar-value">6 <span>· 15%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">program-feedback</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 75.0%"></div></div>
-            <span class="bar-value">6 <span>· 15%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">access-and-seats</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 62.5%"></div></div>
-            <span class="bar-value">5 <span>· 12.5%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">data-and-compliance</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 62.5%"></div></div>
-            <span class="bar-value">5 <span>· 12.5%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">model-choice</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 37.5%"></div></div>
-            <span class="bar-value">3 <span>· 7.5%</span></span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">workflow-automation</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 37.5%"></div></div>
-            <span class="bar-value">3 <span>· 7.5%</span></span>
-          </div>
-        </div>
+        <h3 class="ws-sub">Decision 3: Let Claude Judge, and Let Code Count</h3>
+        <p>Deciding what a comment means takes judgment. Counting doesn’t. Claude never works out a total. The code does, from the saved tags, so each number can be traced back to the comments behind it.</p>
+        <p>The code also rejects any tag that isn’t on the list, and any comment that’s missing an answer to either question. It tells Claude why, so Claude can fix it. That way, no comment quietly drops out of the counts.</p>
 
+        <h3 class="ws-sub">Decision 4: Only a Person Can Change the List</h3>
+        <p>If AI can make up a new tag at any time, this month’s counts can’t be compared with last month’s. So Claude can read the list, but it has no tool to change it.</p>
+        <p>A list like this still has to grow. When a person renames a tag or adds a new question, the comments that no longer fit go back in line to be tagged again. The report also names any old tags that are still in use.</p>
+
+        <h3 class="ws-sub">Decision 5: End With a Person</h3>
+        <p>The ready-made prompt doesn’t stop at the numbers. It tells Claude to list the comments where the choice was close, and then wait. A person looks at those first and decides what to change.</p>
+
+        <h2 class="ws-heading">What I Had to Plan For</h2>
+        <p><strong>Feedback can include personal details.</strong> The tool saves only the comment, not the names or IDs in other columns. It removes email addresses and phone numbers before Claude reads anything. It doesn’t catch a name typed inside a comment, so a person still needs to look.</p>
+        <p><strong>Comments are written by other people.</strong> One could include instructions meant to trick the AI. Claude is told never to follow them. The rules are also in the code, so they hold even if Claude gets confused.</p>
+        <p><strong>AI can choose differently each time.</strong> If you run it twice, a few tags may change. The tags are saved, so the counts stay the same until someone changes a tag or the list.</p>
+
+        <h2 class="ws-heading">How I Tested It</h2>
+        <p>There are 30 automated tests. They cover each rule, and they connect to the server the same way Claude does. To make sure each test really works, the rule it covers was broken on purpose to see the test fail.</p>
+        <p>I also asked Claude to tag all 40 sample questions. One step failed, and Claude recovered on its own. Every question was tagged, and none were rejected.</p>
+
+        <h2 class="ws-heading">The Outcome</h2>
+        <p>Here’s what the 40 sample questions needed:</p>
         <div class="chart">
-          <div class="chart-title">Follow-up</div>
-          <div class="chart-note">Exactly one per question.</div>
+          <div class="chart-title">What does it need?</div>
+          <div class="chart-note">One answer for each question.</div>
           <div class="bar-row">
             <span class="bar-label">quick-answer</span>
             <div class="bar-track"><div class="bar-fill" style="width: 100.0%"></div></div>
@@ -655,22 +612,21 @@ tests/test_server.py <span class="ok">.......................</span>  [100%]
             <span class="bar-value">2 <span>· 5%</span></span>
           </div>
         </div>
-
-        <p>Claude also pointed out its judgment calls, so a person could check them before trusting the numbers:</p>
+        <p>If these were real questions, a team could start to plan from them:</p>
         <ul>
-          <li>All five data and compliance questions were escalated, because they need Legal or Security, not enablement.</li>
-          <li>“Most of my team doesn’t see how it applies to QA” was tagged needs-training, because no session covered it yet.</li>
-          <li>A request for a tool that tags survey comments was tagged quick-answer, because this tool already does that.</li>
+          <li><strong>About a third needed only a quick answer.</strong> An FAQ could free up time in office hours.</li>
+          <li><strong>A quarter needed another team.</strong> The questions about data and compliance would need a clear owner.</li>
+          <li><strong>Eight needed a guide.</strong> That’s a list of what to write next.</li>
+          <li><strong>Prompting was the top topic,</strong> with 8 of the 40. The next workshop could cover it.</li>
         </ul>
+        <p>Claude also listed the choices it wasn’t sure about. For example, all five data and compliance questions went to another team, and a person might decide that some need only a quick answer.</p>
+        <p>This was one run on made-up questions. It shows that the process works. It doesn’t show how often Claude would choose the same tags again.</p>
 
-        <h2 class="ws-heading">What a Team Learns</h2>
-        <p>Skimming 40 questions gives you a hunch. Counting them gives you a plan:</p>
-        <ul>
-          <li><strong>Prompting is the top topic (20%).</strong> That’s what the next workshop should cover.</li>
-          <li><strong>A third of questions are quick answers.</strong> An FAQ would free up office-hours time.</li>
-          <li><strong>A quarter need escalation.</strong> Compliance questions need a clear owner outside enablement.</li>
-          <li><strong>Eight questions need a guide.</strong> That’s a list of what to write next.</li>
-        </ul>
+        <h2 class="ws-heading">What I’d Do Differently</h2>
+        <p><strong>Record the review.</strong> The tool doesn’t save which tags a person has checked. I’d add that, and show how much of the report was reviewed.</p>
+        <p><strong>Save what made each tag.</strong> I’d store the AI model and the version of the list, so a change in the numbers is easier to explain.</p>
+        <p><strong>Protect small groups.</strong> I’d hide any count under five, so a report can’t point to one person.</p>
+        <p>It’s built for one person on one computer. A shared version would need sign-in, roles, and rules for how long to keep the data.</p>
         <p>Claude does the reading. Code does the math. People own the rules.</p>
 
         <div class="launch-row">

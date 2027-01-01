@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ragasaurus | Tamar Auber</title>
+    <title>Ragasaurus: getting docs ready for AI | Tamar Auber</title>
+    <meta name="description" content="A case study about four AI agents that get documentation ready for AI search, and how a person approves every change." />
     <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png?v=2" />
@@ -398,7 +399,17 @@
     .stat-cell { padding-left: 0.75rem; padding-right: 0.5rem; }
     .stat-label { letter-spacing: 0.02em; }
   }
-</style>
+
+      .ws-sub { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: #111; margin: 2.5rem 0 0.75rem; }
+      .white-section ul, .white-section ol { margin: 0 0 0.9rem 1.3rem; }
+      .white-section li { font-size: 1rem; line-height: 1.7; color: #333; margin-bottom: 0.5rem; }
+      .white-section p a { color: #0a6a80; font-weight: 600; }
+      .white-section p:last-child { margin-bottom: 0.9rem; }
+      .example { margin: 1.5rem 0; }
+      .example pre { background: #0f1628; color: #e8edf5; padding: 1.1rem 1.25rem; font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .example .label { font-size: 0.9375rem; font-weight: 700; color: #0a6a80; margin: 1rem 0 0.35rem; }
+      .example figcaption { font-size: 1rem; line-height: 1.6; color: #444; margin-top: 0.75rem; }
+    </style>
   </head>
   <body>
     <nav aria-label="Breadcrumb">
@@ -422,90 +433,84 @@
 
     <div class="hero">
       <div class="winner-badge">🏆 Winner, Best Crawler Agent · 100 Agents Hackathon 2025</div>
-      <div class="hero-tag">
-        Agentic AI · RAG Architecture · Docusaurus
-      </div>
-      <h1>Ragasaurus<br /><span>AI Documentation Intelligence</span></h1>
+      <div class="hero-tag">Case Study · Content Design · AI Agents · Hackathon Project</div>
+      <h1>Ragasaurus<br /><span>Getting docs ready for AI</span></h1>
       <div class="meta-row">
-        <div class="meta-item">
-          <span class="meta-label">Type</span>
-          <span class="meta-value">Docusaurus Plugin · 4-Agent System</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Stack</span>
-          <span class="meta-value"
-            >Google Gemini · Tavily · GitHub API</span
-          >
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Built</span>
-          <span class="meta-value"
-            >Solo prototype · 100 Agents Hackathon 2025</span
-          >
-        </div>
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Design, agent instructions, and build</span></div>
+        <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Hackathon prototype, built solo</span></div>
+        <div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">Docusaurus · Google Gemini · Tavily · GitHub</span></div>
       </div>
     </div>
-
-    <div class="stat-bar">
-      <div class="stat-cell">
-        <div class="stat-number">4</div>
-        <div class="stat-label">AI agents</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">361</div>
-        <div class="stat-label">Improvements suggested</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">56</div>
-        <div class="stat-label">Agent handoffs</div>
-      </div>
-      <div class="stat-cell">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Pipeline success rate</div>
-      </div>
-    </div>
-    <p class="stat-note">
-      Hackathon prototype. Figures are from one test run on 14 markdown files.
-    </p>
 
     <div class="white-section">
       <div class="white-inner">
+        <h2 class="ws-heading">My Role</h2>
+        <p>I designed and built Ragasaurus on my own for the 100 Agents Hackathon in 2025. I decided what each AI agent does, wrote their instructions, and designed how a person reviews their work. It’s a prototype, not a product in use.</p>
+
+        <h2 class="ws-heading">Why I Built It</h2>
+        <p>At Resolve, I built <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">RANI</a>, an AI assistant that answered questions from <a href="./docs-site.html">our docs</a>. It worked well only after the docs had other updates and metadata, which is information that tells search and AI what a page is about. So I built an AI workflow to help add the metadata, and every new article went through it before it reached RANI.</p>
+        <p>That workflow came first. Ragasaurus was a way to take what worked and package it as a plugin that other teams could use. I built it as an independent project, for a hackathon. Everything below is about Ragasaurus, not the workflow we used at Resolve.</p>
         <h2 class="ws-heading">The Problem</h2>
-        <p>Most docs are written for people, not for AI. They can read well and still be hard for AI search to use, so people get answers they can’t rely on. Many AI search tools use RAG (retrieval-augmented generation): they retrieve passages from the docs, then use them to write an answer.</p>
-        <p>The answers are only as good as the content they retrieve. So I built Ragasaurus around one question: <strong>what if AI could make docs AI-friendly, and keep people in charge?</strong></p>
+        <p><strong>For the docs team:</strong> the docs held a lot of knowledge, but AI search didn’t work well with them. Adding metadata to every page by hand is slow, especially for a small team.</p>
+        <p><strong>For the people searching:</strong> AI search finds the pages that seem to fit, then writes an answer from them. If it finds the wrong page, the answer is wrong too.</p>
+        <p><strong>For the design:</strong> how might we let AI get the docs ready, and keep writers in charge of what they say?</p>
 
-        <h2 class="ws-heading">The Architecture</h2>
-        <p>Ragasaurus has four agents that run in sequence. Each one does one job, then hands its work to the next. In one test run, they made 56 handoffs to improve 14 complex markdown files.</p>
+        <h2 class="ws-heading">Four Decisions That Shaped Ragasaurus</h2>
+        <h3 class="ws-sub">Decision 1: Give Each Agent One Job</h3>
+        <p>Ragasaurus has four AI agents. They run in order, and each one has its own job and its own instructions:</p>
+        <ol>
+          <li><strong>Describe the page.</strong> It suggests a title, a description, and keywords, so search can find the page.</li>
+          <li><strong>Sort the page.</strong> It suggests topics, an audience, and a difficulty level.</li>
+          <li><strong>Break up long sections.</strong> It adds headings, so each section has one clear purpose. AI search often reads a section at a time, not the whole page.</li>
+          <li><strong>Look for outdated information.</strong> It searches the web and writes a report on what may need an update.</li>
+        </ol>
+        <p>With one job each, it’s easier to see which agent made a suggestion, and to fix its instructions without changing the others.</p>
+        <figure class="example">
+          <p class="label">Before</p>
+          <pre>title: Basic Setup</pre>
+          <p class="label">After</p>
+          <pre>title: Comprehensive Setup Guide: Environment Configuration &amp; Best Practices
+description: Complete guide to configuring your development environment with security best practices, performance optimization, and troubleshooting tips.
+keywords: setup, configuration, environment, best practices, security
+difficulty: beginner
+audience: developers, system administrators
+contentType: guide</pre>
+          <figcaption><strong>What the metadata looks like.</strong> This is the example in the project’s README, shortened. It isn’t from the test run. A writer can still say no: “Basic Setup” may be the better title.</figcaption>
+        </figure>
 
-        <div class="agent-grid">
-          <div class="agent-card">
-            <div class="agent-num">Agent 01</div>
-            <div class="agent-name">SEO Metadata Generator</div>
-            <div class="agent-desc">Adds keywords and descriptions to each page’s metadata, so search can find the right page.</div>
-          </div>
-          <div class="agent-card">
-            <div class="agent-num">Agent 02</div>
-            <div class="agent-name">Topic Taxonomy Agent</div>
-            <div class="agent-desc">Builds a topic hierarchy, so content is categorized the same way across the docs.</div>
-          </div>
-          <div class="agent-card">
-            <div class="agent-num">Agent 03</div>
-            <div class="agent-name">Document Chunking Optimizer</div>
-            <div class="agent-desc">Restructures pages so they split into clear, self-contained chunks. RAG retrieves chunks, so this affects answer quality directly.</div>
-          </div>
-          <div class="agent-card">
-            <div class="agent-num">Agent 04</div>
-            <div class="agent-name">Content Research Agent</div>
-            <div class="agent-desc">Checks content against current web sources with Tavily and reports what may be outdated or missing.</div>
-          </div>
-        </div>
+        <h3 class="ws-sub">Decision 2: Use the Same Labels on Every Page</h3>
+        <p>If AI can make up any label, two similar pages can end up with different ones. So the second agent gets a list to choose from:</p>
+        <ul>
+          <li><strong>Type of page:</strong> tutorial, reference, guide, overview, troubleshooting, or API docs</li>
+          <li><strong>Difficulty:</strong> beginner, intermediate, advanced, or expert</li>
+        </ul>
+        <p>Topics don’t have a set list, because every docs site covers different things. That’s where a writer’s review matters most.</p>
 
-        <h2 class="ws-heading">The Result</h2>
+        <h3 class="ws-sub">Decision 3: Keep the Writer’s Words</h3>
+        <p>AI can easily rewrite a page that only needed better headings. So the third agent’s instructions set limits. Three of them are:</p>
+        <ul>
+          <li>“Preserve all original information and technical accuracy”</li>
+          <li>“Maintain the author’s voice and style”</li>
+          <li>“Focus on organization improvements, not content rewrites”</li>
+        </ul>
 
-        <p>In one hackathon test run, all 14 markdown files made it through all four agents, which suggested 361 improvements. Ragasaurus is a prototype, not a production deployment.</p>
+        <h3 class="ws-sub">Decision 4: Let a Person Decide</h3>
+        <p>Ragasaurus doesn’t change the live docs. It puts its changes in a GitHub pull request, which is a set of proposed changes that someone reviews first. The pull request lists the suggestions for each page and gives the reviewer a checklist. Nothing goes live until a person approves it.</p>
+        <p>The fourth agent never edits the page at all. A web search can be wrong, so it writes a separate report and leaves the decision to the writer.</p>
 
-        <h2 class="ws-heading">Human in the Loop</h2>
-        <p>People won’t use a tool they don’t trust. Every change Ragasaurus suggests goes into a GitHub pull request with a confidence score, links to sources, and places for a person to decide. Nothing is merged until a person approves it. Writers can see what each agent changed and why, so they can approve it, reject it, or learn from it.</p>
+        <h2 class="ws-heading">What Stood in the Way</h2>
+        <p><strong>The agents had to work together.</strong> Each one starts from the last one’s work, so it took tuning to get them to hand off well.</p>
+        <p><strong>It had to work for small teams.</strong> That meant keeping the cost of each run low.</p>
+        <p><strong>Every Docusaurus site is set up differently.</strong> The plugin had to work with more than one setup.</p>
+
+        <h2 class="ws-heading">The Outcome</h2>
+        <p>Ragasaurus won Best Crawler Agent at the hackathon. In one test run, all four agents worked through 14 pages from start to finish.</p>
+        <p>That shows the process worked. It doesn’t show that AI search gave better answers afterward. I didn’t measure that.</p>
+        <p>There’s also a gap in the public code. The new headings go into the pull request, but the keywords and topics aren’t added to the page yet.</p>
+
+        <h2 class="ws-heading">What I’d Do Differently</h2>
+        <p><strong>Test more.</strong> Before a team used it, I’d ask AI search the same questions before and after the changes, and compare the answers.</p>
+        <p><strong>Simplify it.</strong> Tavily, the web search tool behind the fourth agent, can do much more now than it could in 2025. I’d let it handle more of the work and remove a lot of my own code.</p>
         <p>AI does the heavy lifting. People have the final say.</p>
 
         <div class="launch-row">
