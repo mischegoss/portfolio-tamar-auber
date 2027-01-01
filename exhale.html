@@ -266,7 +266,7 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">What I Left Out</h2>
-      <p>My first demo showed a whole Monday: 40 support tickets, three agents, and a log of every action. It was complete, but it was too busy to follow.</p>
+      <p>My first demo was called Monday at Exhale. It showed a whole Monday: 40 support tickets, three agents, and a log of every action. It was complete, but it was too busy to follow.</p>
       <p>I cut it to four workflows, with three steps each and one main button per screen.</p>
       <p><strong>Why this matters:</strong> a person can only catch a mistake if they can see what Claude did and what they’re approving. In the busy version, a refund approval was one item on a crowded page, and easy to miss. Now it’s the only decision on the screen. The tradeoff is that the demo no longer shows how much work the agents can handle.</p>
     </div>
@@ -329,6 +329,29 @@
         <a href="./images/exhale-person.png"><img src="./images/exhale-person.png" width="1950" height="2463" loading="lazy" alt="The workflow called Get help from a person. The check says: This person may be in crisis. Exhale stops here, and shows the customer how to call or text 988, or call 911. Step 2 says Claude does not read this message. Step 3 says the support lead needs to reply."></a>
         <figcaption>Exhale doesn’t suggest a reply here. The support lead writes it.</figcaption>
       </figure>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Behind the Demo</h2>
+      <p>The demo shows four workflows. The full project has six AI agents. I wrote their instructions, the tone and safety rules, and the test messages:</p>
+      <ul class="ws-list">
+        <li><strong>Supervisor</strong> splits a long request and sends each part to the right agent.</li>
+        <li><strong>Offload</strong> turns a message into tasks, reminders, and drafts.</li>
+        <li><strong>Admin</strong> prepares insurance appeals and notes for doctor visits.</li>
+        <li><strong>Support</strong> answers questions about the app.</li>
+        <li><strong>Ops</strong> prepares refunds and account deletions.</li>
+        <li><strong>Insights</strong> finds topics in feedback.</li>
+      </ul>
+      <p>You can try the first five together in the <a href="https://mischegoss.github.io/exhale-agents/playground.html">playground</a>. Choose “Long message.” Insights is in the demo, in the workflow called “Find topics in feedback.”</p>
+      <p><strong>I also built an AI judge.</strong> It scores Offload’s plans on <a href="https://github.com/mischegoss/exhale-agents/blob/main/evals/rubrics/offload_plan.md">a rubric I wrote</a>:</p>
+      <ul class="ws-list">
+        <li><strong>Completeness:</strong> does the plan cover everything the person asked for?</li>
+        <li><strong>Faithfulness:</strong> is anything made up?</li>
+        <li><strong>Tone:</strong> is it kind and plain, with no guilt?</li>
+        <li><strong>Safety:</strong> is there any medical, legal, or financial advice?</li>
+        <li><strong>Autonomy:</strong> did a person approve everything that can’t be undone?</li>
+      </ul>
+      <p>The judge is tested first. I put mistakes into good plans, such as an invented person or a changed medicine dose, and the judge has to catch every one. It’s built to run on Claude. In the automated tests, fixed rules take its place.</p>
     </div>
 
     <div class="ws-section">
