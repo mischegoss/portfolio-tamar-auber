@@ -459,23 +459,23 @@
         <h3 class="ws-sub">Decision 1: Give Each Agent One Job</h3>
         <p>Ragasaurus has four AI agents. They run in order, and each one has its own job and its own instructions:</p>
         <ol>
-          <li><strong>Describe the page.</strong> It suggests a title, a description, and keywords, so search can find the page.</li>
+          <li><strong>Describe the page.</strong> It suggests a description and keywords, so search can find the page.</li>
           <li><strong>Sort the page.</strong> It suggests topics, an audience, and a difficulty level.</li>
           <li><strong>Break up long sections.</strong> It adds headings, so each section has one clear purpose. AI search often reads a section at a time, not the whole page.</li>
-          <li><strong>Look for outdated information.</strong> It searches the web and writes a report on what may need an update.</li>
+          <li><strong>Look for outdated information.</strong> It searches the web and writes a report on what may be outdated, so a person can decide what to update or archive.</li>
         </ol>
         <p>With one job each, it’s easier to see which agent made a suggestion, and to fix its instructions without changing the others.</p>
         <figure class="example">
           <p class="label">Before</p>
           <pre>title: Basic Setup</pre>
           <p class="label">After</p>
-          <pre>title: Comprehensive Setup Guide: Environment Configuration &amp; Best Practices
+          <pre>title: Basic Setup
 description: Complete guide to configuring your development environment with security best practices, performance optimization, and troubleshooting tips.
 keywords: setup, configuration, environment, best practices, security
 difficulty: beginner
 audience: developers, system administrators
 contentType: guide</pre>
-          <figcaption><strong>What the metadata looks like.</strong> This is the example in the project’s README, shortened. It isn’t from the test run. A writer can still say no: “Basic Setup” may be the better title.</figcaption>
+          <figcaption><strong>What the metadata looks like.</strong> This is based on the example in the project’s README. It isn’t from the test run. Anything the writer already filled in, such as the title, stays the same.</figcaption>
         </figure>
 
         <h3 class="ws-sub">Decision 2: Use the Same Labels on Every Page</h3>
@@ -506,7 +506,6 @@ contentType: guide</pre>
         <h2 class="ws-heading">The Outcome</h2>
         <p>Ragasaurus won Best Crawler Agent at the hackathon. In one test run, all four agents worked through 14 pages from start to finish.</p>
         <p>That shows the process worked. It doesn’t show that AI search gave better answers afterward. I didn’t measure that.</p>
-        <p>There’s also a gap in the public code. The new headings go into the pull request, but the keywords and topics aren’t added to the page yet.</p>
 
         <h2 class="ws-heading">What I’d Do Differently</h2>
         <p><strong>Test more.</strong> Before a team used it, I’d ask AI search the same questions before and after the changes, and compare the answers.</p>
