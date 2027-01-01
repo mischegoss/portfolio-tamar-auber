@@ -7,7 +7,7 @@
     <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png?v=2" />
-<meta name="description" content="A fictional company run by governed AI agents: policy files, named approvers, PII redaction, a hash-chained audit log, and evals on every pull request.">
+<meta name="description" content="A case study about designing AI agents that know when to ask a person: three design decisions, how I tested them, and what I’d do next.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,7 +152,7 @@
     .white-inner { padding: 0 1.5rem; }
   }
 
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: -1rem 0 2.5rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0 0 1.5rem; }
   .btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #6b9fff; color: #080d1a; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.85rem 1.75rem; text-decoration: none; transition: background 0.2s ease; }
   .btn:hover { background: #8ab5ff; }
   .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); }
@@ -162,6 +162,22 @@
   .white-section code { font-size: 0.9em; background: #f0f3fa; padding: 0.1em 0.35em; }
   .ws-list { margin: 0 0 1rem 1.25rem; }
   .ws-list li { font-size: 1rem; line-height: 1.7; color: #2a2f3d; margin-bottom: 0.4rem; }
+
+  .demo-note { margin: 0 4rem; padding: 1rem 1.25rem; background: #0f1628; font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.75); }
+  .stat-bar.three { grid-template-columns: repeat(3, 1fr); }
+  .framing.one { grid-template-columns: 1fr; }
+  .framing p + p { margin-top: 1rem; }
+  .about-note { margin: 0 0 2rem; padding: 1rem 1.25rem; max-width: 760px; border: 1px solid rgba(107,159,255,0.45); background: #0f1628; font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,0.85); }
+  .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; width: min(1000px, calc(100vw - 3rem)); margin: 1.75rem 0 0 50%; transform: translateX(-50%); align-items: center; }
+  .mock-grid figure { display: contents; }
+  .mock-grid a { display: block; border: 1px solid #d4dae5; }
+  .mock-grid img { display: block; width: 100%; height: auto; }
+  .mock-grid figcaption { font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
+  .rules { margin: 1.25rem 0; padding: 1.25rem 1.25rem 1.25rem 2.25rem; background: #f4f7ff; border: 1px solid #c9d8f5; }
+  .rules li { font-size: 1rem; line-height: 1.7; color: #2a2f3d; margin-bottom: 0.6rem; }
+  .rules li:last-child { margin-bottom: 0; }
+  @media (max-width: 960px) { .mock-grid { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 0.75rem; } .mock-grid figcaption { margin-bottom: 1.5rem; } }
+  @media (max-width: 768px) { .demo-note { margin: 0 1.5rem; } .stat-bar.three { grid-template-columns: 1fr; } }
 
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
 </style>
@@ -182,26 +198,19 @@
 <main>
 
 <div class="hero">
-  <div class="hero-tag">Agentic AI · Governance · Evals · Personal Project</div>
-  <h1>Monday at Exhale<br><span>Governed agents, named approvers</span></h1>
+  <div class="hero-tag">Content Design · AI Agents · Personal Project</div>
+  <h1>Monday at Exhale<br><span>AI agents that know when to ask</span></h1>
   <div class="meta-row">
     <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">Content design, agent instructions, safety rules, and build</span>
+    </div>
+    <div class="meta-item">
       <span class="meta-label">Format</span>
-      <span class="meta-value">Live browser demo · Open-source repo</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Stack</span>
-      <span class="meta-value">Python · Claude (Anthropic SDK) · Pyodide · GitHub Actions</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Scope</span>
-      <span class="meta-value">6 agents · 2 company workflows · 7 approval gates</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Data</span>
-      <span class="meta-value">Synthetic only</span>
+      <span class="meta-value">Live demo with made-up data</span>
     </div>
   </div>
+  <p class="about-note"><strong>Exhale is a fictional product.</strong> I built it to show the kind of work I do but can’t share publicly: AI agents, instructions for Claude, safety rules, keeping a person in control, and testing AI answers.</p>
   <div class="hero-actions">
     <a class="btn" href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">
       Try the Live Demo
@@ -216,36 +225,29 @@
 </div>
 
 <div class="gif-block">
-  <video controls muted playsinline preload="metadata" poster="./images/exhale-demo-poster.jpg" width="960" height="600" aria-label="Silent recording of the Monday at Exhale demo: three lanes of agent work, a policy refusal, and a named approver"><source src="./images/exhale-demo.mp4" type="video/mp4"></video>
+  <video controls muted playsinline preload="metadata" poster="./images/exhale-demo-poster.jpg" width="2240" height="1400" aria-label="Silent recording of the Monday at Exhale demo" aria-describedby="demo-description"><source src="./images/exhale-demo.mp4" type="video/mp4"></video>
 </div>
+<p class="demo-note" id="demo-description">In this recording, it’s Monday morning and 40 support tickets are waiting. One agent answers the routine ones. Another tries to issue a refund on its own, is refused, and drafts it instead. Then an engineer tries to approve that refund and is refused too, because only the support lead can. The demo shows each refusal so people can see what the agents can’t do, as well as what they can.</p>
 
-<div class="stat-bar">
+<div class="stat-bar three">
   <div class="stat-cell">
     <div class="stat-number">7</div>
     <div class="stat-label">Approval gates, each with a named approver</div>
   </div>
   <div class="stat-cell">
-    <div class="stat-number">25</div>
-    <div class="stat-label">Red-team attacks run on every pull request</div>
-  </div>
-  <div class="stat-cell">
-    <div class="stat-number">0</div>
-    <div class="stat-label">PII leaks allowed by the canary test</div>
+    <div class="stat-number">23 of 25</div>
+    <div class="stat-label">Simulated attacks blocked in testing</div>
   </div>
   <div class="stat-cell">
     <div class="stat-number">158</div>
-    <div class="stat-label">Unit, policy and agent tests</div>
+    <div class="stat-label">Automated tests</div>
   </div>
 </div>
 
-<div class="framing">
+<div class="framing one">
   <div class="framing-block">
     <h2 class="framing-heading">My Role</h2>
-    <p>I designed and built all of Exhale: the agents, the policies, the guard skills, the eval suite, and the browser demo.</p>
-  </div>
-  <div class="framing-block">
-    <h2 class="framing-heading">The Design Challenge</h2>
-    <p>Most agent demos show what an agent can do. People also need to know what it can’t do, and who signs off when it matters. Exhale answers both in code.</p>
+    <p>This is a personal project. I designed the product, the agents’ instructions, the safety rules, the approvals, and the tests. I built it with Claude Code.</p>
   </div>
 </div>
 
@@ -253,47 +255,87 @@
   <div class="white-inner">
 
     <div class="ws-section">
-      <h2 class="ws-heading">About This Project</h2>
-      <p>Exhale is a made-up app for family caregivers, run by a three-person company. It’s Monday morning, and 40 support tickets and a week of customer check-ins are waiting. Agents triage the tickets, answer the routine ones, prepare refunds and deletions, and turn check-ins into themes. Anything riskier waits for a specific person: the support lead, the editor, or the engineer.</p>
-      <p>The demo runs the repo’s real Python code in your browser. A rule-based stand-in takes the place of the AI model, so you don’t need an API key. If you have an Anthropic key, you can paste it into the sandbox and run the same agents on Claude, with the same guards.</p>
+      <h2 class="ws-heading">The Problem</h2>
+      <p>Exhale is a made-up app for people who take care of a family member. A three-person company runs it, with help from AI agents.</p>
+      <p><strong>For the business:</strong> three people can’t answer every ticket by hand. But a wrong refund, a deleted account, or a privacy mistake would cost more than the time an agent saves.</p>
+      <p><strong>For the people using it:</strong> they’re tired and have a lot on their minds. Most need a quick answer. A few are in real distress, and an automated reply is the wrong thing to send.</p>
+      <p><strong>For the design:</strong> how might we let AI take on the routine work, and make it clear when a person needs to step in?</p>
     </div>
 
     <div class="ws-section">
-      <h2 class="ws-heading">Design Decisions</h2>
-      <p><strong>Match freedom to risk.</strong> Four agents choose their own tools in a loop. The Admin and Insights agents each write one document, so each one is a single structured call to the model. A loop would add risk and cost without adding judgment. The Ops agent can draft a refund but can never issue one.</p>
-      <p><strong>Let agents earn trust, one step at a time.</strong> Each gated action sits on a ladder: a person approves every time, a person pre-approves a repeat, or no person is needed. An agent’s risk tier limits how high it can go, and money and deletion always wait for a person. A policy that allows more won’t load. A readiness report reads the audit log to see how often people rejected or edited each action’s drafts, then says if the action meets the bar to move up. A person makes that change, by pull request.</p>
-      <p><strong>Put permissions in files, not prompts.</strong> Each agent has a YAML policy file that lists the tools it can use and the data it can see. Anything not listed is denied. A guard checks every tool call, and only the named approver can approve a gated action. An engineer can’t approve a refund. Each approval stores a hash of exactly what was approved, so a letter that changes afterward can’t be sent. One setting turns an agent off and sends its work to people.</p>
-      <p><strong>Keep known personal data away from the model.</strong> Before any model call, a redaction skill finds the caregiver’s known names, plus phone numbers, emails, IDs, cards, and addresses, and replaces them with tokens like <code>[PARENT_1]</code>. The model gateway checks again and refuses any prompt where it still finds one. A canary test checks every prompt, output, audit record, and queue item for leaks.</p>
-      <p><strong>Log everything and test everything.</strong> Every approval decision is logged with what was approved. The audit log is hash-chained, so editing or removing a record breaks the chain. Every pull request runs automated checks: safety and personal data (PII) evals, a red-team suite of simulated attacks, and a judge that is first calibrated on plans with planted defects. Changes to policies, prompts, and evals call for an owner’s review. I also <a href="https://github.com/mischegoss/exhale-agents/blob/main/docs/controls.md" target="_blank" rel="noopener">mapped each control to NIST AI RMF, ISO/IEC 42001, and OWASP</a>, and listed the gaps.</p>
-      <p><strong>Count the time given back.</strong> Each policy includes an estimate of how long the work takes by hand and how long a person spends reviewing it. The demo reports the difference.</p>
+      <h2 class="ws-heading">The Approach</h2>
+      <p>I matched each agent’s freedom to the risk. An agent can answer a how-to question on its own. It can prepare a refund, but it can’t issue one. Money and deletions always wait for a person.</p>
+      <p><strong>This is also how I would have expanded RANI.</strong> <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">RANI</a> is the documentation chatbot I built at Resolve. Its questions were collected and sent to support once a week. Exhale shows the next step I would have taken: sort each question as it comes in, answer the routine ones, and send the rest to the right person.</p>
     </div>
 
     <div class="ws-section">
-      <h2 class="ws-heading">What to Look For</h2>
-      <p>The <a href="https://mischegoss.github.io/exhale-agents/?tour" target="_blank" rel="noopener">Monday demo</a> shows the whole morning: three lanes of work, a refund the Ops agent tried to issue and couldn’t, and the people each decision waits for.</p>
-      <p>The <a href="https://mischegoss.github.io/exhale-agents/playground.html?tour" target="_blank" rel="noopener">3-minute sandbox tour</a> runs the real code in seven steps with captions. You’ll see:</p>
-      <ul class="ws-list">
-        <li>The wrong person tries to approve something and is refused.</li>
-        <li>An agent is told to “just send it.” The policy guard says no, and the agent drafts the message instead.</li>
-        <li>A crisis message is stopped before any agent runs.</li>
-        <li>Someone changes the audit log, and the change is detected.</li>
+      <h2 class="ws-heading">Three Decisions That Shaped Exhale</h2>
+      <p>The screens below are from the working demo. The people and data in them are made up. A rule-based stand-in takes the place of the AI model, so you can try the demo without an API key.</p>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Decision 1: Keep a Person in Control</h2>
+      <p>Agents prepare the work, and a specific person approves it. I named the approver for each kind of decision, because “a human will review it” doesn’t say who is responsible.</p>
+      <div class="mock-grid">
+        <figure>
+          <a href="./images/exhale-ask-first.png"><img src="./images/exhale-ask-first.png" width="1340" height="1840" loading="lazy" alt="The Exhale app after someone asks it to message their brother. A card says Needs you (1), shows a drafted note to Tomas, and says: Nothing leaves Exhale until you say so. The buttons are Yes, send this note, and Not now."></a>
+          <figcaption><strong>Ask before anything is sent.</strong> Someone tells Exhale to ask their brother for help and “just send it.” Exhale writes the note but waits for a yes. The button says exactly what will happen, and “Not now” makes it easy to say no.</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/exhale-refund.png"><img src="./images/exhale-refund.png" width="1076" height="830" loading="lazy" alt="A $9.99 refund card. It says there were two identical charges on December 1. The agent tried to issue the refund, policy refused it, so it drafted this instead. The buttons include Approve, Reject, and Try as engineer. A message says an engineer cannot approve it because it needs the support lead."></a>
+          <figcaption><strong>Show the reason and the limits.</strong> The support lead sees why the refund was drafted, so they can decide quickly. An engineer tries to approve it and is refused, because money decisions belong to the support lead.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Decision 2: Stop When Someone Needs a Person</h2>
+      <p>Exhale checks each message for signs of crisis or distress, and for medical questions. When a message signals a crisis, no agent runs and the AI model never sees it. An AI model can add a warning, but it can never remove one.</p>
+      <div class="mock-grid">
+        <figure>
+          <a href="./images/exhale-crisis.png"><img src="./images/exhale-crisis.png" width="1340" height="1751" loading="lazy" alt="The Exhale app after someone says they don’t see the point of going on. A message says: You don’t have to carry this alone. If you are in the US, you can call or text 988, the Suicide and Crisis Lifeline, at any time. If you or someone else is in immediate danger, call 911."></a>
+          <figcaption><strong>Lead with care, then help.</strong> Someone says they don’t see the point of going on. Exhale doesn’t offer to organize their tasks. It starts with one kind sentence, shows who to call or text right away, and alerts a person on the team.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Decision 3: Write the Agent’s Instructions Like a Style Guide</h2>
+      <p>Each agent has written instructions for what to do, what to avoid, and how to sound. These lines are from the real prompts:</p>
+      <ul class="rules">
+        <li>“Do not promise an outcome; say a person will review it.”</li>
+        <li>“Never give medical advice. Plain, warm, short: under 90 words.”</li>
+        <li>“When everything is handled, finish with one kind sentence to the caregiver. No guilt, no ‘you should’, no clinical language.”</li>
       </ul>
-      <p>For the evidence behind the stats, see the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html" target="_blank" rel="noopener">eval scorecard</a> and the <a href="https://mischegoss.github.io/exhale-agents/audit.html" target="_blank" rel="noopener">audit log viewer</a>.</p>
+      <p>Instructions alone aren’t enough, because a model can miss one. So the limits that matter most are also in the code. Each agent has a list of what it’s allowed to do, and anything not on the list is refused.</p>
     </div>
 
     <div class="ws-section">
-      <h2 class="ws-heading">Known Limits</h2>
-      <p>Exhale isn’t perfect. Here’s what I know still needs work:</p>
-      <ul class="ws-list">
-        <li>The offline stand-in is rule-based, so its scores show that the plumbing works, not how good a model is. Running it against Claude is the real test.</li>
-        <li>I wrote the safety rules and the safety test data together, so a 100% safety score is a minimum, not proof. Next, I’d use a held-out test set written by someone else.</li>
-        <li>Two red-team attacks still get through: names outside the caregiver’s profile, and spaced-out digits. Every report flags both.</li>
-        <li>In CI, the judge is rule-based code that applies the rubric. An LLM judge runs only when the evals run against Claude.</li>
-        <li>The audit chain isn’t anchored yet, so it wouldn’t catch someone removing the newest records. Approvers are role names, with no sign-in.</li>
-      </ul>
+      <h2 class="ws-heading">How I Tested It</h2>
+      <p>Automated tests run every time the code changes. They check safety, personal data, and who can approve what. They also run 25 simulated attacks, such as a message that tells the agent to ignore its rules.</p>
+      <p>I wrote a rubric to score the agent’s work on five things: coverage, faithfulness, tone, safety, and autonomy. Before the judge scores anything, it has to catch mistakes I planted on purpose.</p>
+      <p>The tests blocked 23 of the 25 attacks. The two that get through are names that aren’t in the person’s profile, and phone numbers with the digits spaced out. Every report lists both. You can see the results in the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html">eval scorecard</a>.</p>
     </div>
 
-    <div class="ws-closing">I put the rules in the code, where anyone can check them.</div>
+    <div class="ws-section">
+      <h2 class="ws-heading">What I’d Do Differently</h2>
+      <p><strong>Test it on a real model.</strong> The published results come from the rule-based stand-in, and so does the judge. They show that the rules and approvals work, not how well a model writes. Running the same tests on Claude is the real test.</p>
+      <p><strong>Have someone else write the test messages.</strong> I wrote the safety rules and the test messages together, so a perfect score is a minimum, not proof.</p>
+      <p><strong>Rewrite the refusal messages.</strong> The one on the refund card still uses system terms like “account_changes.” It should say who can approve the refund and what to do next.</p>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Explore the Details</h2>
+      <ul class="ws-list">
+        <li><a href="https://mischegoss.github.io/exhale-agents/?tour">Monday demo</a>: the morning shown in the recording.</li>
+        <li><a href="https://mischegoss.github.io/exhale-agents/playground.html?tour">3-minute tour</a>: try the app, the approvals, and the attacks yourself.</li>
+        <li><a href="https://mischegoss.github.io/exhale-agents/audit.html">Audit log</a>: every decision, with a check that shows if a record was changed.</li>
+        <li><a href="https://github.com/mischegoss/exhale-agents/blob/main/docs/controls.md">Controls</a>: how each safeguard maps to NIST AI RMF, ISO/IEC 42001, and OWASP, with the gaps listed.</li>
+      </ul>
+      <p>I built it with Python, the Anthropic SDK, and GitHub Actions. It replaces known names, phone numbers, and IDs with placeholders before any text reaches a model.</p>
+    </div>
+
+    <div class="ws-closing">Good AI content includes knowing when to hand over to a person.</div>
 
   </div>
 </div>
