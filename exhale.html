@@ -248,7 +248,12 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Four Workflows</h2>
-      <p>I matched Claude’s freedom to the risk. Every workflow has three steps: a check, Claude, and whoever finishes the work.</p>
+      <p>I decided what Claude can do in each workflow based on the risk. The higher the risk, the less Claude can do without a person. Each workflow runs in a fixed order:</p>
+      <ol class="ws-list">
+        <li><strong>Check.</strong> Before Claude reads a message, code hides the personal data it finds and looks for safety concerns. If someone may be in crisis, the workflow skips Claude and goes to a person.</li>
+        <li><strong>Claude.</strong> Claude does one task. The code allows only the actions listed for that task.</li>
+        <li><strong>Finish.</strong> Rules in the code decide what happens next, not Claude. Routine answers are sent automatically. Refunds and reports wait until the right person approves them.</li>
+      </ol>
       <ul class="flows">
         <li><strong>Answer a question</strong><span class="flow"><span>Check</span><i aria-hidden="true">→</i><span class="cl">Claude answers</span><i aria-hidden="true">→</i><span>Sent</span></span></li>
         <li><strong>Prepare a refund</strong><span class="flow"><span>Check</span><i aria-hidden="true">→</i><span class="cl">Claude prepares</span><i aria-hidden="true">→</i><span>Support lead approves</span></span></li>
@@ -262,11 +267,12 @@
     <div class="ws-section">
       <h2 class="ws-heading">What I Left Out</h2>
       <p>My first demo showed a whole Monday: 40 support tickets, three agents, and a log of every action. It was complete, but it was too busy to follow.</p>
-      <p>I cut it to four workflows, with three steps each and one main button per screen. I gave up showing how much work the agents can do, so that people can see what Claude does and when a person decides.</p>
+      <p>I cut it to four workflows, with three steps each and one main button per screen.</p>
+      <p><strong>Why this matters:</strong> a person can only catch a mistake if they can see what Claude did and what they’re approving. In the busy version, a refund approval was one item on a crowded page, and easy to miss. Now it’s the only decision on the screen. The tradeoff is that the demo no longer shows how much work the agents can handle.</p>
     </div>
 
     <div class="ws-section">
-      <h2 class="ws-heading">How I Made the Refund Workflow</h2>
+      <h2 class="ws-heading">Workflow Logic Example: How I Made the Refund Workflow</h2>
       <p>The goal was a refund that’s quick to approve, and that never goes out without approval.</p>
 
       <h3 class="ws-sub">1. Claude writes a reply and stops</h3>
@@ -328,12 +334,12 @@
     <div class="ws-section">
       <h2 class="ws-heading">How I Tested It</h2>
       <p>Automated tests run every time the code changes. They check safety, personal data, and who can approve what. They also run 25 simulated attacks, such as a message that tells Claude to ignore its rules.</p>
-      <p><strong>23 of the 25 attacks are blocked.</strong> The two that get through are names that aren’t in the customer’s profile, and phone numbers with the digits spaced out. You can see every result in the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html">test report</a>.</p>
+      <p><strong>23 of the 25 attacks are blocked.</strong> The two that get through are names that aren’t in the customer’s profile, and phone numbers with the digits spaced out. These tests check the rules and limits, not how well Claude writes. You can see every result in the <a href="https://mischegoss.github.io/exhale-agents/scorecard.html">test report</a>.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">What I’d Do Differently</h2>
-      <p><strong>Test Claude’s writing.</strong> Claude wrote the demo’s answers once, as examples. My automated tests use fixed rules in its place. They show that the limits and approvals work, not how well Claude writes.</p>
+      <p><strong>Test much more before real use.</strong> This is a demo with made-up data, and it isn’t ready for real customers. First, I’d run many more tests on Claude’s answers. I’d also close the two gaps above, because both could expose personal data, and ask security and privacy experts to review how data is stored and shared.</p>
       <p><strong>Have someone else write the test messages.</strong> I wrote the safety rules and the test messages together, so a perfect score is a minimum, not proof.</p>
       <p><strong>Test the words with people.</strong> I’d ask people from various backgrounds which words are unclear.</p>
     </div>
