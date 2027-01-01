@@ -543,6 +543,7 @@
 
         <h2 class="ws-heading">My Role</h2>
         <p>I launched three Docusaurus sites from scratch: docs, learning, and help. I handled the language, the mockups, and the design. I also built the sites and maintained them after launch.</p>
+        <p>I set the scope and timeline with our Senior Director of support and training.</p>
 
         <h2 class="ws-heading">The Problem</h2>
         <p><strong>For the business:</strong> the old site was hard to maintain. The docs had to keep up with every product release.</p>
@@ -550,13 +551,14 @@
         <p><strong>For the design:</strong> how might we help people start from what they need to do, and keep three sites consistent as they grow?</p>
 
         <h2 class="ws-heading">The Approach</h2>
-        <p>I started with an audit of all our product content. Then I designed the content system before I built the sites, so the docs, learning, and help content would follow the same rules. I built the sites with Docusaurus, React, and TypeScript, and published them through GitHub Actions.</p>
+        <p>I started with an audit of all our product content. Then I designed the content system before I built the sites, so the docs, learning, and help content would follow the same rules. At first, training was supposed to be part of the docs site. It later moved to a site of its own.</p>
+        <p>I built the sites with Docusaurus, React, and TypeScript, and published them through GitHub Actions.</p>
 
         <h2 class="ws-heading" id="mockups">Four Decisions That Shaped the Sites</h2>
         <div class="note"><p>The mockups on this page are recreated for this portfolio. I made them in 2026 from the live pages at <a href="https://help.resolve.io">help.resolve.io</a> and <a href="https://docs.resolve.io">docs.resolve.io</a> to show the decisions behind them. The screenshot at the top of this page is the site that shipped.</p></div>
 
-        <h3 class="ws-sub">Decision 1: Separate Products With Similar Names</h3>
-        <p>Three of our products had names that were easy to mix up: Actions, Actions Pro, and Actions Express. The right steps for one could be wrong for another. So people choose a product first, and the docs for each product stay separate.</p>
+        <h3 class="ws-sub">Decision 1: Give Each Product Its Own Front Page</h3>
+        <p>Three of our products had names that were easy to mix up: Actions, Actions Pro, and Actions Express. The right steps for one could be wrong for another. Most people used only one of them. So you choose your product first. Each product has its own landing page, with a clear path from there into its docs.</p>
         <figure class="shot">
           <a href="./images/docs-mockup-hub.png"><picture><source media="(max-width: 600px)" srcset="./images/docs-mockup-hub-phone.png"><img src="./images/docs-mockup-hub.png" width="2560" height="1680" loading="lazy" alt="Mockup of the Resolve Customer Resource Hub. The page asks How can we help and offers four cards. Documentation: Find product docs and guides. Learning Hub: Explore our training resources. Resolve Exchange: Discover workflows and activities. Support: Get help with product issues." /></picture></a>
           <figcaption><strong>One front door.</strong> The hub asks “How can we help?” and gives four choices. Each one has a short line that says what you’ll find. Mockup recreated for this portfolio.</figcaption>
@@ -600,12 +602,17 @@
         <p><strong>Ragasaurus is one version of that workflow.</strong> I built it as a prototype for a hackathon, where it won Best Crawler Agent. It suggests keywords and descriptions for each page, and a person approves every change. <a href="./ragasaurus.html">See how Ragasaurus works</a>.</p>
 
         <h2 class="ws-heading">What Stood in the Way</h2>
-        <p><strong>The docs weren’t ready for AI.</strong> A better assistant couldn’t fix that on its own, so the content had to come first.</p>
+        <p><strong>I couldn’t make more support docs public.</strong> I wanted to, but it wasn’t possible with our staffing and the way Zendesk captured tickets. My planned next step was a workflow to draft these docs from Zendesk tickets.</p>
+        <p><strong>I had to use Docusaurus.</strong> It keeps a full copy of the docs for each version, so some pages are exactly the same in several versions. I wanted less duplication, smaller pages, and more just-in-time learning, which means help at the moment you need it. Many pages are still longer than I’d like.</p>
+        <p><strong>We had open questions about access.</strong> They covered what should be public, what was proprietary, and whether to filter information by user level.</p>
 
         <h2 class="ws-heading">The Outcome</h2>
         <p>The three sites had 226,000 active user sessions in their first six months. Compared with the old site, more people stayed on a page long enough to read it, and more of them visited several pages. The sites had no downtime while I maintained them.</p>
         <p>These docs also gave RANI its answers, along with our support articles. Support escalations fell 30% after RANI launched.</p>
 
+        <h2 class="ws-heading">What I’d Do Differently</h2>
+        <p><strong>Simplify the design.</strong> I’d put less on each page, so the next step is easier to see.</p>
+        <p><strong>Add user paths.</strong> I’d guide people from one step to the next, instead of leaving them to find their own way through the menu.</p>
 
         <div class="ws-closing">Good docs help people find the next step, and help AI find the right answer.</div>
 
