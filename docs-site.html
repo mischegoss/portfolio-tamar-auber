@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Documentation sites | Tamar Auber</title>
-    <meta name="description" content="A case study about rebuilding a hard-to-search docs site as three sites: the problem, four decisions, and the results." />
+    <meta name="description" content="A case study about rebuilding a hard-to-search docs site as three sites: the problem, five decisions, and the results." />
     <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="./images/apple-touch-icon.png?v=2" />
@@ -554,7 +554,7 @@
         <p>I started with an audit of all our product content. Then I designed the content system before I built the sites, so the docs, learning, and help content would follow the same rules. At first, training was supposed to be part of the docs site. It moved to a site of its own because most of it was behind a paywall.</p>
         <p>I built the sites with Docusaurus, React, and TypeScript, and published them through GitHub Actions.</p>
 
-        <h2 class="ws-heading" id="mockups">Four Decisions That Shaped the Sites</h2>
+        <h2 class="ws-heading" id="mockups">Five Decisions That Shaped the Sites</h2>
         <div class="note"><p>The mockups on this page are recreated for this portfolio. I made them in 2026 from the live pages at <a href="https://help.resolve.io">help.resolve.io</a> and <a href="https://docs.resolve.io">docs.resolve.io</a> to show the decisions behind them. The screenshot at the top of this page is the site that shipped.</p></div>
 
         <h3 class="ws-sub">Decision 1: Give Each Product Its Own Front Page</h3>
@@ -586,7 +586,11 @@
           <figcaption><strong>The same page on a phone.</strong> The side menu moves behind a button and the page sections fold into “On this page,” so you see the steps first. Mockup recreated for this portfolio.</figcaption>
         </figure>
 
-        <h3 class="ws-sub">Decision 3: Build Patterns, Not Pages</h3>
+        <h3 class="ws-sub">Decision 3: Use Plain Language That’s Easy to Translate</h3>
+        <p>I handled the language on the sites, and I used the same plain language I used for RANI. Many of our customers had IT teams outside the US, so people came to the docs from many language backgrounds. I wanted the steps to be clear to all of them, and easy to translate.</p>
+        <p>That meant short sentences, common words, and one name for each thing. If a button or a product has two names, a reader has to stop and work out if they’re the same, and so does a translator.</p>
+
+        <h3 class="ws-sub">Decision 4: Build Patterns, Not Pages</h3>
         <p>Checking every page by hand doesn’t work across three sites. So I built the rules into the system:</p>
         <ul>
           <li><strong>A style guide</strong> keeps names, labels, and tone the same across the sites.</li>
@@ -596,7 +600,7 @@
           <li><strong>An approval process with version control</strong> shows what changed and who approved it.</li>
         </ul>
 
-        <h3 class="ws-sub">Decision 4: Make the Docs Work for AI Too</h3>
+        <h3 class="ws-sub">Decision 5: Make the Docs Work for AI Too</h3>
         <p>RANI, the AI assistant I built, appeared on these pages and answered questions from them. It used the page you were on to work out which product and version you meant. <a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">Read the RANI case study</a>.</p>
         <p>At first, our docs weren’t ready for AI. RANI worked well only after the docs had other updates and metadata, which is information that tells search and AI what a page is about. So I built an AI workflow to help add the metadata, and every new article went through it before it reached RANI.</p>
         <p><strong>Ragasaurus is one version of that workflow.</strong> I built it as a prototype for a hackathon, where it won Best Crawler Agent. It suggests keywords and descriptions for each page, and a person approves every change. <a href="./ragasaurus.html">See how Ragasaurus works</a>.</p>
