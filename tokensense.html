@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Token Sense case study | Tamar Auber</title>
+    <meta name="description" content="A case study about teaching engineers to spend AI tokens wisely: a sample with four content design decisions, six mockups, and the wording rules behind them." />
+    <link rel="icon" href="./favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png?v=2" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #080d1a;
+        color: #fff;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
+      }
+
+      nav {
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: #4ecfea;
+      }
+      nav a svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s;
+      }
+      nav a:hover svg {
+        transform: translateX(-3px);
+      }
+      nav .divider {
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.875rem;
+      }
+      nav .current {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
+
+      .hero {
+        padding: 3rem 4rem 2.5rem;
+        max-width: 960px;
+      }
+
+      .winner-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(78, 207, 234, 0.1);
+        border: 1px solid rgba(78, 207, 234, 0.3);
+        color: #4ecfea;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+      }
+
+      .hero-tag {
+        font-size: 0.875rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 span {
+        color: #4ecfea;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-label {
+        font-size: 0.875rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 600;
+      }
+      .meta-value {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+
+      /* Stats bar */
+      .stat-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.06);
+        margin: 0 4rem;
+      }
+
+      .stat-cell {
+        background: #0f1628;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .stat-number {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #4ecfea;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.3;
+      }
+
+      .stat-note {
+        margin: 0.75rem 4rem 2.5rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.45);
+        letter-spacing: 0.02em;
+      }
+
+      /* White section */
+      .white-section {
+        background: #fff;
+        padding: 3.5rem 0 5rem;
+      }
+      .white-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .ws-heading {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0a6a80;
+        margin-bottom: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .ws-heading:first-child {
+        margin-top: 0;
+      }
+
+      .white-section p {
+        font-size: 1rem;
+        line-height: 1.78;
+        color: #333;
+        margin-bottom: 0.9rem;
+      }
+      .white-section p:last-child {
+        margin-bottom: 0;
+      }
+      .white-section strong {
+        color: #111;
+        font-weight: 600;
+      }
+
+      /* Agent grid */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .agent-card {
+        background: #f4fcfe;
+        border-top: 2px solid #4ecfea;
+        padding: 1rem 1.1rem;
+      }
+
+      .agent-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #4ecfea;
+        margin-bottom: 0.3rem;
+      }
+
+      .agent-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .agent-desc {
+        font-size: 0.875rem;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Before/after */
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+
+      .score-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        background: #f7f7f9;
+        padding: 1rem 1.5rem;
+        border-top: 2px solid #e0e0e8;
+        min-width: 100px;
+      }
+
+      .score-block.after {
+        border-top-color: #4ecfea;
+        background: #f4fcfe;
+      }
+
+      .score-num {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #5b616d;
+        line-height: 1;
+      }
+
+      .score-block.after .score-num {
+        color: #0a8fa8;
+      }
+
+      .score-lbl {
+        font-size: 0.875rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #5b616d;
+        font-weight: 700;
+      }
+
+      .score-arrow {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.5rem;
+        color: #ccc;
+        font-weight: 700;
+      }
+
+      .score-delta {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #0a8fa8;
+        letter-spacing: 0.02em;
+      }
+
+      /* CTA */
+      .launch-row {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid #ebebeb;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .launch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #4ecfea;
+        color: #022028;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          gap 0.2s;
+      }
+
+      .launch-btn:hover {
+        background: #7adff0;
+        gap: 0.85rem;
+      }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
+      .launch-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .launch-note {
+        font-size: 0.875rem;
+        color: #5b616d;
+        letter-spacing: 0.03em;
+      }
+
+      @media (max-width: 768px) {
+        nav,
+        .hero {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+        .stat-bar {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-note {
+          margin-left: 1.5rem;
+          margin-right: 1.5rem;
+        }
+        .white-inner {
+          padding: 0 1.5rem;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+      /* Count charts */
+      .chart {
+        margin: 1rem 0 1.5rem;
+        border-top: 2px solid #4ecfea;
+        background: #f4fcfe;
+        padding: 1.1rem 1.25rem 1.2rem;
+      }
+      .chart-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0f1628;
+        margin-bottom: 0.2rem;
+      }
+      .chart-note {
+        font-size: 0.875rem;
+        color: #5b616d;
+        margin-bottom: 0.85rem;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 11rem 1fr 4.5rem;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.28rem 0;
+      }
+      .bar-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.875rem;
+        color: #333;
+      }
+      .bar-track {
+        height: 0.7rem;
+        background: #e3f3f7;
+      }
+      .bar-fill {
+        height: 100%;
+        background: #0a8fa8;
+      }
+      .bar-value {
+        font-size: 0.875rem;
+        color: #333;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-value span {
+        color: #5b616d;
+      }
+
+      /* Lists */
+      .white-section ul {
+        margin: 0 0 1rem 1.2rem;
+      }
+      .white-section li {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+
+      /* Clean terminal panel */
+      .term {
+        background: #0f1628;
+        color: rgba(255, 255, 255, 0.85);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.875rem;
+        line-height: 1.7;
+        padding: 1rem 1.25rem;
+        margin: 1rem 0 1.25rem;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .term .ok { color: #4ecfa0; }
+      .term .dim { color: rgba(255, 255, 255, 0.4); }
+      .term .hl { color: #4ecfea; }
+
+      @media (max-width: 768px) {
+        .bar-row {
+          grid-template-columns: 8.5rem 1fr 4rem;
+        }
+        .bar-label { font-size: 0.875rem; }
+      }
+    
+      /* Docs site page */
+      .ws-heading { color: #0a6a80; }
+      .white-section a { color: #0050c7; }
+      .shot { width: min(1180px, calc(100vw - 3rem)); margin: 1.5rem 0 2.75rem 50%; transform: translateX(-50%); }
+      .shot a { display: block; border: 1px solid #d4dae5; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { max-width: 656px; margin-left: auto; margin-right: auto; margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
+      .shot.phone { width: min(390px, calc(100vw - 3rem)); }
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+
+  .pan { overflow-x: auto; }
+  .pan-hint { display: none; }
+  @media (max-width: 720px) {
+    .pan img { width: var(--pan, 1000px) !important; max-width: none !important; }
+    .pan-hint { display: block; font-size: 0.875rem; color: #5b616d; margin: 0.5rem 0 0; }
+  }
+  @media (min-width: 1000px) {
+    .wide-shot { width: min(1100px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
+  }
+
+      .ws-sub { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: #111; margin: 2.5rem 0 0.75rem; }
+      .note { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: #f4f7ff; border: 1px solid #c9d8f5; }
+      .white-section .note p { margin: 0; }
+      .ws-closing { font-family: "Barlow Condensed", sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: #0f1628; border-left: 3px solid #6b9fff; padding: 0.75rem 1.25rem; background: #f4f7ff; margin-top: 2.5rem; }
+
+      .pairs { margin: 1rem 0 1.5rem; }
+      .white-section .pairs > div { padding: 1rem 0; border-top: 1px solid #d4dae5; }
+      .pairs dt { font-weight: 600; color: #111; line-height: 1.5; }
+      .pairs dd { margin-top: 0.3rem; line-height: 1.65; color: #333; }
+</style>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb">
+      <a href="./index.html">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 7H1M6 2L1 7l5 5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Portfolio
+      </a>
+      <span class="divider" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Token Sense</span>
+    </nav>
+
+<main>
+
+    <div class="hero">
+      <div class="hero-tag">Sample Case Study · Content Design · Learning Design</div>
+      <h1>Teaching engineers<br /><span>to spend AI tokens wisely</span></h1>
+      <div class="meta-row">
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Content design, learning design, and build</span></div>
+        <div class="meta-item"><span class="meta-label">Sample</span><span class="meta-value">12 short lessons at three levels, a home page, and a learning path</span></div>
+      </div>
+    </div>
+
+    <div class="white-section">
+      <div class="white-inner">
+        <div class="note"><p><strong>This is a sample.</strong> Details have been changed to provide a client-safe example of my work.</p></div>
+
+        <figure class="shot">
+          <a href="./images/tokensense-sample-1-home.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-1-home-phone.png"><img src="./images/tokensense-sample-1-home.png" width="2360" height="1538" alt="Mockup of the Token Sense home page. Two cards offer Learn the basics, 8 minutes, and Follow the full path, 12 lessons. Below, What do you want to know? lists four questions with their levels, such as Why did a small change use so many tokens?" /></picture></a>
+          <figcaption><strong>Two ways in.</strong> Follow the full path, or go straight to the question you have. The mockups on this page were made with Claude.</figcaption>
+        </figure>
+        <h2 class="ws-heading">My Role</h2>
+        <p>On projects like this, I design the course from start to finish: how it’s organized, the page template, the wording, and how people move from one page to the next. I also build it, with Claude as a design and build partner. Subject-matter experts review the content.</p>
+
+        <h2 class="ws-heading">The Problem</h2>
+        <p><strong>For the business:</strong> AI coding assistants are paid for by use, and that use is measured in tokens, the small pieces of text an AI model reads and writes. As more engineers use an assistant, the cost grows. It’s hard to see why one task costs more than another.</p>
+        <p><strong>For the people using it:</strong> they’re busy, and some know AI better than others. They want something they can try today, without a lesson on billing.</p>
+        <p><strong>For the design:</strong> how might we teach cost-aware habits at the moment someone has the question, without slowing them down?</p>
+
+        <h2 class="ws-heading">The Approach</h2>
+        <p>I build the course around the questions engineers ask. Each lesson answers one of them in about 10 minutes, and each one stands on its own.</p>
+        <p>AI models, names, and features change often. So the lessons teach people how to choose, and use the vendor’s own materials for the details that change.</p>
+
+        <h2 class="ws-heading" id="mockups">Four Decisions That Shape the Course</h2>
+
+        <h3 class="ws-sub">Decision 1: Lead With the Question</h3>
+        <p>A topic name like “Context management” only helps if you already know the term. A question helps you recognize your own problem. So every lesson title is a question, written the way an engineer would ask it: “Why does a long chat cost more?”</p>
+        <p>The home page lists questions with their level, so you can find the one that matches your day. Nobody has to start at the beginning.</p>
+
+        <h3 class="ws-sub">Decision 2: Use One Template for Every Lesson</h3>
+        <p>People should know what they’re getting before they start. So every lesson has the same parts, in the same order:</p>
+        <ul>
+          <li><strong>The answer first.</strong> One bold line answers the question. If you stop reading there, you still have the main idea.</li>
+          <li><strong>The time.</strong> You can see how long each part takes.</li>
+          <li><strong>A rule of thumb.</strong> One question to ask yourself, and what to do for each answer.</li>
+          <li><strong>An official video.</strong> A few minutes from the vendor, with what to listen for.</li>
+          <li><strong>Practice.</strong> Two questions to check yourself.</li>
+        </ul>
+        <figure class="shot">
+          <a href="./images/tokensense-sample-2-lesson.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-2-lesson-phone.png"><img src="./images/tokensense-sample-2-lesson.png" width="2360" height="1258" loading="lazy" alt="Mockup of lesson 4, Why does a long chat cost more? The answer, Start a new chat for each task, is in bold. Labels show the time to read, watch an official video, and check yourself. A panel asks: does my next message need anything from this chat? If most of it, stay in this chat. If only a few details, ask for a short summary and paste it into a new chat. If no, start a new chat." /></picture></a>
+          <figcaption><strong>Turn advice into a decision.</strong> The lesson gives people one question to ask themselves, and what to do for each answer.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 3: Be Honest About Shortcuts</h3>
+        <p>The cheapest choice isn’t always a good one. Some ways to save tokens skip a step that protects people. In this sample, the shortcut is skipping tests.</p>
+        <p>I check every tip for what it leaves out. If a shortcut has a cost, the lesson says so, tells you when it’s OK to use, and gives you a safer way to save.</p>
+        <figure class="shot">
+          <a href="./images/tokensense-sample-3-wording.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-3-wording-phone.png"><img src="./images/tokensense-sample-3-wording.png" width="2360" height="984" loading="lazy" alt="Mockup of two content cards. Give a clear starting point compares Make the page faster with a request that names the page, the file, and what done means. Know what a shortcut skips says to run only the tests that cover your change while you work, and the full set before you share your work." /></picture></a>
+          <figcaption><strong>Be specific, and be honest about the trade-off.</strong> One card compares a vague request with a clear one. The other says what a shortcut skips and when not to use it.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 4: Offer a Path and Keep the Shortcut</h3>
+        <p>Some people want one answer. Others want to learn everything in order. Both use the same lessons.</p>
+        <p>A list of related lessons at the end of each page would pull people off the path. So each lesson ends with one message that works for both: “Taking all 12 lessons? Next:” and then the next question. If you came for one answer, you can ignore it.</p>
+        <figure class="shot">
+          <a href="./images/tokensense-sample-4-path.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-4-path-phone.png"><img src="./images/tokensense-sample-4-path.png" width="2360" height="1462" loading="lazy" alt="Mockup of the full path page, with 12 lessons at three levels. Under Level 1: New to AI coding, lessons 1 to 3 each show a number, the time, a question, what you’ll learn, and a button such as Start lesson 1." /></picture></a>
+          <figcaption><strong>Let people start at their level.</strong> Each lesson lists its question and what you’ll learn, so people can skip what they already know.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="./images/tokensense-sample-5-next-lesson.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-5-next-lesson-phone.png"><img src="./images/tokensense-sample-5-next-lesson.png" width="2360" height="652" loading="lazy" alt="Mockup of the end of a lesson. It says: Lesson 4 of 12. Taking all 12 lessons? Next: How do I check the assistant’s work? A note says it’s the first lesson in level 2. The button says Start lesson 5. Links say Go back to lesson 3, See all 12 lessons, and See all questions." /></picture></a>
+          <figcaption><strong>Say where you are and what’s next.</strong> The button names the lesson it opens. The links below it lead to the previous lesson, the full path, or the list of questions.</figcaption>
+        </figure>
+        <h2 class="ws-heading">Attention to Language</h2>
+        <p>A course like this is mostly words, so I check every one, down to the buttons. I ask three things. Is it simple? Is it direct? Does it sound like a person? I also ask if it still makes sense when it’s translated, or read by someone whose first language isn’t English.</p>
+        <p>These examples compare an early draft of this sample with the final wording.</p>
+        <dl class="pairs">
+          <div><dt>Say exactly what you mean.</dt><dd><strong>Before:</strong> “Why did a tiny change use so much?”<br /><strong>After:</strong> “Why did a small change use so many tokens?”<br />So much of what? The new title answers that.</dd></div>
+          <div><dt>Use words that translate.</dt><dd><strong>Before:</strong> “Start fresh for each task.”<br /><strong>After:</strong> “Start a new chat for each task.”<br />“Start fresh” is an idiom. “Start a new chat” is the action.</dd></div>
+          <div><dt>Use one name for each thing.</dt><dd><strong>Before:</strong> “conversation,” “chat,” and “history”<br /><strong>After:</strong> “chat”<br />Three names could make people look for three things.</dd></div>
+          <div><dt>Start a button with a verb, and say where it goes.</dt><dd><strong>Instead of:</strong> “Next”<br /><strong>Use:</strong> “Start lesson 5”<br />People know what will happen before they select it.</dd></div>
+          <div><dt>Explain the problem, then help people try again.</dt><dd><strong>Before:</strong> “Not quite.”<br /><strong>After:</strong> “This uses more tokens than you need.”<br />The feedback is about the choice, not the person. It gives the reason, then invites another try.</dd></div>
+        </dl>
+        <figure class="shot">
+          <a href="./images/tokensense-sample-6-check.png"><picture><source media="(max-width: 600px)" srcset="./images/tokensense-sample-6-check-phone.png"><img src="./images/tokensense-sample-6-check.png" width="2360" height="944" loading="lazy" alt="Mockup of a practice question: You just fixed a bug. Now you want to build a new feature. What should you do? The selected answer, Keep working in the same chat, is labeled Your answer and shows: This uses more tokens than you need. The assistant rereads the whole bug fix every time you send a message. Try another answer. The other choices are Start a new chat for the feature and Switch to a larger model." /></picture></a>
+          <figcaption><strong>Explain a wrong answer.</strong> The feedback gives the reason, so a wrong answer still teaches something.</figcaption>
+        </figure>
+        <h2 class="ws-heading">How I Use AI</h2>
+        <p>I choose the questions, the order, the tone, and what to leave out. Claude helps with three jobs:</p>
+        <ul>
+          <li><strong>Building.</strong> I write the template and design rules once. Claude builds each page from them, so the pages match.</li>
+          <li><strong>Drafting.</strong> Claude drafts from my outlines and sources. I cut what doesn’t serve the question and rewrite for voice.</li>
+          <li><strong>Checking.</strong> I have each page checked against the official docs, and check that the links follow the path.</li>
+        </ul>
+
+        <h2 class="ws-heading">What Changed Along the Way</h2>
+        <p>On the real project, three needs changed the design.</p>
+        <p><strong>People were at different levels.</strong> Some were new to AI, and others used it all the time. One set of basics couldn’t serve everyone, so I organized the lessons by level.</p>
+        <p><strong>Teams needed clear paths and a way to track progress.</strong> That led to a library of lessons. Each lesson stands on its own, so the same library can supply a different path for each team. Teams that need to track who finished can use a version in a learning management system.</p>
+        <p><strong>AI changed faster than I could rewrite lessons.</strong> So I used the vendor’s docs and videos for the details that change. My lessons focus on what lasts: the question, the decision, and the habit.</p>
+
+        <h2 class="ws-heading">How I’d Measure It</h2>
+        <p>I’d track three things: which questions people open most, how many people go on to the next lesson, and whether their usage habits change after a lesson.</p>
+
+        <h2 class="ws-heading">What I’ve Learned</h2>
+        <p><strong>Test the questions early.</strong> Before writing every lesson, I’d ask a few engineers to pick their question from the home page. That would show me if the wording matches how they think.</p>
+        <p><strong>Meet with teams early.</strong> Learning what each team needs should come before building. It shapes which lessons each audience gets and how their paths fit together.</p>
+
+        <div class="ws-closing">Good habits start with the right question.</div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
